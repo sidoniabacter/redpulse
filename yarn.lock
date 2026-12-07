@@ -561,20 +561,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"redpulse-ai-agent-template@workspace:.":
-  version: 0.0.0-use.local
-  resolution: "redpulse-ai-agent-template@workspace:."
-  dependencies:
-    "@playwright/test": "npm:^1.64.1"
-    "@tailwindcss/vite": "npm:^4.3.4"
-    "@vitejs/plugin-vue": "npm:^6.0.11"
-    bootstrap-icons: "npm:^1.13.2"
-    tailwindcss: "npm:^4.3.4"
-    vite: "npm:^8.3.5"
-    vue: "npm:^3.5.46"
-  languageName: unknown
-  linkType: soft
-
 "bootstrap-icons@npm:^1.13.2":
   version: 1.13.2
   resolution: "bootstrap-icons@npm:1.13.2"
@@ -940,6 +926,20 @@ __metadata:
   checksum: 10c0/b89c2d862604f35fec795477b0c7e376feab3ba0d4f4d291c4e959567442697cf451ac557d0623c1cc38af45a78128b983410f397a10c5d3a67f76c33de4754b
   languageName: node
   linkType: hard
+
+"redpulse-ai-agent-template@workspace:.":
+  version: 0.0.0-use.local
+  resolution: "redpulse-ai-agent-template@workspace:."
+  dependencies:
+    "@playwright/test": "npm:^1.64.1"
+    "@tailwindcss/vite": "npm:^4.3.4"
+    "@vitejs/plugin-vue": "npm:^6.0.11"
+    bootstrap-icons: "npm:^1.13.2"
+    tailwindcss: "npm:^4.3.4"
+    vite: "npm:^8.3.5"
+    vue: "npm:^3.5.46"
+  languageName: unknown
+  linkType: soft
 
 "rolldown@npm:~1.2.16":
   version: 1.2.16
