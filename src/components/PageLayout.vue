@@ -1,5 +1,5 @@
 <script setup>
-// The full two-panel page shell shared by every Blood Bank page.
+// The full two-panel page shell shared by every RedPulse page.
 // Pages only pass their unique copy and put their card content in the slot.
 
 import WelcomePanel from "./WelcomePanel.vue";
@@ -39,7 +39,7 @@ defineProps({
         <slot></slot>
         <slot name="card-foot"></slot>
       </div>
-      <p class="copyright">Blood Bank · Making every donation count</p>
+      <p class="copyright">RedPulse · Making every donation count</p>
     </section>
   </main>
 </template>

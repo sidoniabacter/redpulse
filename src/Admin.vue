@@ -12,7 +12,7 @@ import { DEMO_LOGIN_NOTICE } from "./lib/app-config.js";
     welcome-eyebrow="Staff area"
     welcome-title="Sign in to the staff area."
     welcome-title-id="staff-title"
-    welcome-description="This page is for Blood Bank administrators. Donors and patients use the public login page."
+    welcome-description="This page is for RedPulse administrators. Donors and patients use the public login page."
     card-eyebrow="Admin sign in"
     card-title="Sign in as administrator"
     card-title-id="admin-login-title"
@@ -26,7 +26,7 @@ import { DEMO_LOGIN_NOTICE } from "./lib/app-config.js";
       note-title="Demo admin account"
       details-label="Demo admin account details"
     >
-      <span>E-mail: <code>admin@bloodbank.test</code></span>
+      <span>E-mail: <code>admin@redpulse.test</code></span>
       <span>Password: <code>StaffArea2026</code></span>
     </DemoAccount>
 

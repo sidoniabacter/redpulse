@@ -23,7 +23,7 @@ const email = ref(readDemoEmail(SIGNUP_EMAIL_KEY));
     card-eyebrow="Bine ai venit"
     card-title="Cont creat"
     card-title-id="signup-success-title"
-    card-description="Bun venit în comunitatea Blood Bank."
+    card-description="Bun venit în comunitatea RedPulse."
     :card-notice="DEMO_LOGIN_NOTICE"
   >
     <p class="success-badge">

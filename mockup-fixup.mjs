@@ -1,8 +1,8 @@
 // Applies final layout adjustments to the donor/admin Excalidraw mockups.
-// Reads and rewrites docs/mockups/blood_bank.excalidraw.
+// Reads and rewrites docs/mockups/redpulse.excalidraw.
 import { readFileSync, writeFileSync } from "node:fs";
 
-const PATH = "docs/mockups/blood_bank.excalidraw";
+const PATH = "docs/mockups/redpulse.excalidraw";
 const doc = JSON.parse(readFileSync(PATH, "utf8"));
 const largeScreenLabels = doc.elements.filter(
   (element) =>

@@ -1,8 +1,8 @@
 // Updates the donor/admin login mockups to match the current app design.
-// Reads and rewrites docs/mockups/blood_bank.excalidraw.
+// Reads and rewrites docs/mockups/redpulse.excalidraw.
 import { readFileSync, writeFileSync } from "node:fs";
 
-const PATH = "docs/mockups/blood_bank.excalidraw";
+const PATH = "docs/mockups/redpulse.excalidraw";
 const doc = JSON.parse(readFileSync(PATH, "utf8"));
 const updateIds = Array.from({ length: 81 }, (_, index) =>
   "mock-" + String(index + 1).padStart(3, "0"),
@@ -188,7 +188,7 @@ const INK = "#27211f",
   DEMO_BG = "#faf6f4",
   FOOT = "#716a67";
 
-const FOOTER = "Blood Bank · Making every donation count";
+const FOOTER = "RedPulse · Making every donation count";
 const PROTO_NOTE = "This prototype checks credentials in your browser only.";
 
 // ---------- 1. Donor login, desktop: add role row, admin link, demo box, reflow ----------
@@ -200,7 +200,7 @@ editSel(D, "Password", { y: 522 });
 editSel(D, "Enter your password", { y: 558 });
 editSel(D, "Show password", { y: 558 });
 editSel(D, "Show demo account", { y: 716, width: 520, textAlign: "center" });
-editSel(D, "Blood Bank - Making every donation count", { y: 846, t: FOOTER });
+editSel(D, "RedPulse - Making every donation count", { y: 846, t: FOOTER });
 // input boxes and button are rectangles; select them by position
 for (const el of doc.elements) {
   if (el.type !== "rectangle" || el.isDeleted) continue;
@@ -255,7 +255,7 @@ doc.elements.push(
     y: 769,
     w: 480,
     h: 16,
-    t: "Donator: donor@bloodbank.test",
+    t: "Donator: donor@redpulse.test",
     fs: 12,
     color: MUTED,
   }),
@@ -264,7 +264,7 @@ doc.elements.push(
     y: 785,
     w: 480,
     h: 16,
-    t: "Pacient: pacient@bloodbank.test",
+    t: "Pacient: pacient@redpulse.test",
     fs: 12,
     color: MUTED,
   }),
@@ -273,7 +273,7 @@ doc.elements.push(
     y: 801,
     w: 480,
     h: 16,
-    t: "Apartinator: apartinator@bloodbank.test",
+    t: "Apartinator: apartinator@redpulse.test",
     fs: 12,
     color: MUTED,
   }),
@@ -309,7 +309,7 @@ editSel(PH, "Show demo account", {
   width: 334,
   textAlign: "center",
 });
-editSel(PH, "Blood Bank - Making every donation count", { t: FOOTER });
+editSel(PH, "RedPulse - Making every donation count", { t: FOOTER });
 for (const el of doc.elements) {
   if (el.type !== "rectangle" || el.isDeleted) continue;
   if (el.x > 92.9 && el.x < 93.1 && el.y === 1572) {
@@ -364,7 +364,7 @@ doc.elements.push(
     y: 1849,
     w: 334,
     h: 13,
-    t: "Donator: donor@bloodbank.test",
+    t: "Donator: donor@redpulse.test",
     fs: 10,
     align: "center",
     color: MUTED,
@@ -374,7 +374,7 @@ doc.elements.push(
     y: 1862,
     w: 334,
     h: 13,
-    t: "Pacient: pacient@bloodbank.test",
+    t: "Pacient: pacient@redpulse.test",
     fs: 10,
     align: "center",
     color: MUTED,
@@ -384,7 +384,7 @@ doc.elements.push(
     y: 1875,
     w: 334,
     h: 13,
-    t: "Apartinator: apartinator@bloodbank.test",
+    t: "Apartinator: apartinator@redpulse.test",
     fs: 10,
     align: "center",
     color: MUTED,
@@ -435,7 +435,7 @@ doc.elements.push(
     y: B(102),
     w: 250,
     h: 36,
-    t: "Blood Bank",
+    t: "RedPulse",
     fs: 24,
     color: "#ffffff",
   }),
@@ -463,7 +463,7 @@ doc.elements.push(
     y: B(492),
     w: 458,
     h: 78,
-    t: "This page is for Blood Bank administrators. Donors\nand patients use the public login page.",
+    t: "This page is for RedPulse administrators. Donors\nand patients use the public login page.",
     fs: 19,
     color: PINK,
   }),
@@ -587,7 +587,7 @@ doc.elements.push(
     y: B(740),
     w: 480,
     h: 17,
-    t: "E-mail: admin@bloodbank.test",
+    t: "E-mail: admin@redpulse.test",
     fs: 12,
     color: MUTED,
   }),
@@ -646,7 +646,7 @@ doc.elements.push(
     y: Q(26),
     w: 250,
     h: 24,
-    t: "Blood Bank",
+    t: "RedPulse",
     fs: 17,
     color: "#ffffff",
   }),
@@ -674,7 +674,7 @@ doc.elements.push(
     y: Q(169),
     w: 334,
     h: 48,
-    t: "This page is for Blood Bank administrators. Donors\nand patients use the public login page.",
+    t: "This page is for RedPulse administrators. Donors\nand patients use the public login page.",
     fs: 12,
     color: PINK,
   }),
@@ -790,7 +790,7 @@ doc.elements.push(
     y: Q(638),
     w: 334,
     h: 13,
-    t: "E-mail: admin@bloodbank.test",
+    t: "E-mail: admin@redpulse.test",
     fs: 10,
     align: "center",
     color: MUTED,

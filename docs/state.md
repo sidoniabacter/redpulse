@@ -7,6 +7,18 @@ Update it at the end of a work session. Delete what is finished.
 
 ## In progress
 
+- Renamed the app from "Blood Bank" to "RedPulse" (2026-12-07 session):
+  all variants (Blood Bank, BloodBank, Blood-Bank, bloodbank, blood_bank)
+  across 99 tracked files — pages, src, js, tests, tooling, docs, both
+  excalidraw mockups (docs/mockups/redpulse.excalidraw, renamed from
+  blood_bank.excalidraw via git mv) and the regenerated preview/ SVG+PNG
+  set. Storage keys and demo e-mails are now redpulse_role /
+  *@redpulse.test. docs/ai-log.md untouched (hard rule 1), so it keeps the
+  historical name. Verified: vite build green, 28 Playwright tests pass;
+  bin/check's Docker browser tests couldn't run (Docker Desktop was off).
+  The repo folder is still named "Proiect- Blood_Bank" — the owner will
+  rename it outside the session.
+
 - Sign-up and recovery pages (2026-12-04 session): signup.html,
   signup-success.html, recovery.html, recovery-sent.html render
   src/Signup.vue, SignupSuccess.vue, Recovery.vue, RecoverySent.vue (entries

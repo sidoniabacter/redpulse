@@ -62,7 +62,7 @@ test("the admin link opens the admin login with labeled fields", async ({
   await expect(email).toBeVisible();
   await expect(password).toBeVisible();
   await expect(loginButton).toBeDisabled();
-  await email.fill("admin@bloodbank.test");
+  await email.fill("admin@redpulse.test");
   await expect(loginButton).toBeDisabled();
   await password.fill("StaffArea2026");
   await expect(loginButton).toBeEnabled();
@@ -105,7 +105,7 @@ test("shows an inline error when the e-mail is missing", async ({ page }) => {
 
 test("shows an inline error when the password is missing", async ({ page }) => {
   await page.goto("/admin-login.html");
-  await page.getByLabel("E-mail address").fill("admin@bloodbank.test");
+  await page.getByLabel("E-mail address").fill("admin@redpulse.test");
   await page.locator("#admin-login-form").evaluate((form) =>
     form.requestSubmit(),
   );
@@ -152,7 +152,7 @@ test("signs in with the demo admin account and opens the staff area", async ({
   page,
 }) => {
   await page.goto("/admin-login.html");
-  await page.getByLabel("E-mail address").fill("ADMIN@BloodBank.Test");
+  await page.getByLabel("E-mail address").fill("ADMIN@RedPulse.Test");
   await page.getByLabel("Password").fill("StaffArea2026");
   await page.getByRole("button", { name: "Login" }).click();
 
@@ -177,7 +177,7 @@ test("reveals and hides the demo admin account details", async ({ page }) => {
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await toggle.click();
   await expect(details).toBeVisible();
-  await expect(details).toContainText("admin@bloodbank.test");
+  await expect(details).toContainText("admin@redpulse.test");
   await expect(details).toContainText("StaffArea2026");
   await expect(
     page.getByRole("button", { name: "Hide demo admin account" }),

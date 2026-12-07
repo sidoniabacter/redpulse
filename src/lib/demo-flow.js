@@ -3,8 +3,8 @@
 // in sessionStorage and the success page reads it back for display only.
 // Both fall back to the mockup address when opened directly.
 
-export const SIGNUP_EMAIL_KEY = "bloodbank_signup_email";
-export const RECOVERY_EMAIL_KEY = "bloodbank_recovery_email";
+export const SIGNUP_EMAIL_KEY = "redpulse_signup_email";
+export const RECOVERY_EMAIL_KEY = "redpulse_recovery_email";
 
 export const FALLBACK_EMAIL = "nume@exemplu.ro";
 

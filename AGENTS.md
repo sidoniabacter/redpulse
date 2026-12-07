@@ -1,6 +1,6 @@
-# Blood Bank
+# RedPulse
 
-Blood-Bank project: an app that facilitate the bonding between the blood donator and the pacient for whom he or she wants to donate blood. This app uses plain HTML, JavaScript, and CSS with Vite, Tailwind CSS, and
+RedPulse project: an app that facilitate the bonding between the blood donator and the pacient for whom he or she wants to donate blood. This app uses plain HTML, JavaScript, and CSS with Vite, Tailwind CSS, and
 Bootstrap Icons. Playwright is used for browser tests. Give me the plan first.
 
 ## Non-standard

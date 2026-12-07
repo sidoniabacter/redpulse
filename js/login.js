@@ -5,9 +5,9 @@
 const DEMO_PASSWORD = "GiveLife2026";
 // The demo accounts acceptable as the e-mail field's value, per role.
 const DEMO_ACCOUNTS = [
-  { role: "Donator", email: "donor@bloodbank.test" },
-  { role: "Pacient", email: "pacient@bloodbank.test" },
-  { role: "Apartinator", email: "apartinator@bloodbank.test" },
+  { role: "Donator", email: "donor@redpulse.test" },
+  { role: "Pacient", email: "pacient@redpulse.test" },
+  { role: "Apartinator", email: "apartinator@redpulse.test" },
 ];
 
 // The exact element IDs this script binds to; the Vue components render

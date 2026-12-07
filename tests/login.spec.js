@@ -50,7 +50,7 @@ test("opens the root at login and loads Bootstrap Icons", async ({ page }) => {
     "rgb(255, 255, 255)",
   );
   await expect(
-    page.getByRole("heading", { name: "Welcome to Blood Bank" }),
+    page.getByRole("heading", { name: "Welcome to RedPulse" }),
   ).toBeVisible();
 });
 
@@ -60,13 +60,13 @@ test("enables Login only when both fields contain text", async ({ page }) => {
   const loginButton = page.getByRole("button", { name: "Login" });
 
   await expect(loginButton).toBeDisabled();
-  await email.fill("donor@bloodbank.test");
+  await email.fill("donor@redpulse.test");
   await expect(loginButton).toBeDisabled();
   await password.fill("GiveLife2026");
   await expect(loginButton).toBeEnabled();
   await email.fill("");
   await expect(loginButton).toBeDisabled();
-  await email.fill("donor@bloodbank.test");
+  await email.fill("donor@redpulse.test");
   await password.fill("");
   await expect(loginButton).toBeDisabled();
 });
@@ -81,7 +81,7 @@ test("shows an inline error when the e-mail is missing", async ({ page }) => {
 });
 
 test("shows an inline error when the password is missing", async ({ page }) => {
-  await page.getByLabel("E-mail address").fill("donor@bloodbank.test");
+  await page.getByLabel("E-mail address").fill("donor@redpulse.test");
   await page.locator("#login-form").evaluate((form) => form.requestSubmit());
 
   await expect(page.locator("#password-error")).toHaveText(
@@ -102,7 +102,7 @@ test("clears inline validation errors when the affected field is edited", async 
 
   await form.evaluate((element) => element.requestSubmit());
   await expect(page.locator("#email-error")).toBeVisible();
-  await email.fill("donor@bloodbank.test");
+  await email.fill("donor@redpulse.test");
   await expect(page.locator("#email-error")).toBeHidden();
   await expect(email).not.toHaveAttribute("aria-invalid", "true");
 
@@ -150,13 +150,13 @@ test("shows and clears the incorrect-credentials message while staying on login"
 test("signs in with the demo account and returns to login from index", async ({
   page,
 }) => {
-  await page.getByLabel("E-mail address").fill("DONOR@BloodBank.Test");
+  await page.getByLabel("E-mail address").fill("DONOR@RedPulse.Test");
   await page.getByLabel("Password").fill("GiveLife2026");
   await page.getByRole("button", { name: "Login" }).click();
 
   await expect(page).toHaveURL(/\/index\.html$/);
   await expect(
-    page.getByRole("heading", { name: "Welcome to Blood Bank" }),
+    page.getByRole("heading", { name: "Welcome to RedPulse" }),
   ).toBeVisible();
   await page.getByRole("link", { name: "Return to login" }).click();
   await expect(page).toHaveURL(/\/login\.html$/);
@@ -168,7 +168,7 @@ test("signs in with the demo account and returns to login from index", async ({
 test("signs in with the pacient and apartinator demo accounts", async ({
   page,
 }) => {
-  for (const email of ["pacient@bloodbank.test", "APARTINATOR@BloodBank.Test"]) {
+  for (const email of ["pacient@redpulse.test", "APARTINATOR@RedPulse.Test"]) {
     await page.goto("/");
     await page.getByLabel("E-mail address").fill(email);
     await page.getByLabel("Password").fill("GiveLife2026");
@@ -176,7 +176,7 @@ test("signs in with the pacient and apartinator demo accounts", async ({
 
     await expect(page).toHaveURL(/\/index\.html$/);
     await expect(
-      page.getByRole("heading", { name: "Welcome to Blood Bank" }),
+      page.getByRole("heading", { name: "Welcome to RedPulse" }),
     ).toBeVisible();
     await page.getByRole("link", { name: "Return to login" }).click();
     await expect(page).toHaveURL(/\/login\.html$/);
@@ -190,7 +190,7 @@ test("shows the picked role on the home page after signing in", async ({
   await page.getByRole("combobox", { name: "Login role" }).selectOption({
     label: "Pacient",
   });
-  await page.getByLabel("E-mail address").fill("donor@bloodbank.test");
+  await page.getByLabel("E-mail address").fill("donor@redpulse.test");
   await page.getByLabel("Password").fill("GiveLife2026");
   await page.getByRole("button", { name: "Login" }).click();
 
@@ -207,7 +207,7 @@ test("reveals and hides the demo account details", async ({ page }) => {
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await toggle.click();
   await expect(details).toBeVisible();
-  await expect(details).toContainText("donor@bloodbank.test");
+  await expect(details).toContainText("donor@redpulse.test");
   await expect(details).toContainText("GiveLife2026");
   await expect(
     page.getByRole("button", { name: "Hide demo account" }),

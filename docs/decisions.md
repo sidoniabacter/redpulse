@@ -51,7 +51,7 @@ one that replaces them.
 
 ## 2026-10-31: Docker for local development
 
-- Decision: Use Docker with Yarn 4.18.1 for local Blood Bank development.
+- Decision: Use Docker with Yarn 4.18.1 for local RedPulse development.
 
 - Why: Docker container isolates the environment, avoiding Windows EPERM errors when Corepack tries to write to `C:\Program Files\nodejs`. This allows Yarn 4.18.1 and Vite to work correctly without admin rights. Cost: slightly more complex setup, but provides consistent cross-platform behavior.
 
@@ -62,7 +62,7 @@ one that replaces them.
 
 ## 2026-10-31: Dual development environment support
 
-- Decision: Support both direct file access and Docker container for Blood Bank development.
+- Decision: Support both direct file access and Docker container for RedPulse development.
 
 - Why: Provides flexibility — direct access for quick testing/preview, Docker for consistent environment and dependency isolation (avoiding Windows Corepack permission issues). Cost: maintaining two methods in documentation.
 
@@ -110,13 +110,13 @@ one that replaces them.
 
 - Rejected: Making index.html redirect to login, because successful login also needs to open index.html; keeping a separate home.html was unnecessary.
 
-## 2026-11-06: Blood Bank README guidance
+## 2026-11-06: RedPulse README guidance
 
-- Decision: Keep the “Set up your project,” “What is inside,” and “Rules of thumb” sections in `README.md`, but tailor them to the current Blood Bank application.
+- Decision: Keep the “Set up your project,” “What is inside,” and “Rules of thumb” sections in `README.md`, but tailor them to the current RedPulse application.
 
 - Why: The README should remain a useful entry point while accurately describing the app’s Vite workflow, project structure, testing, Docker option, and demo-login behavior. The cost is maintaining some setup guidance in both the README and the more detailed development and testing docs.
 
-- Rejected: Keeping the generic template setup instructions, because they describe creating a new repository rather than using this Blood Bank project; removing the three sections, because the project owner wanted to retain them.
+- Rejected: Keeping the generic template setup instructions, because they describe creating a new repository rather than using this RedPulse project; removing the three sections, because the project owner wanted to retain them.
 
 ## 2026-11-13: Desktop and phone login mockups
 
@@ -241,7 +241,7 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
 
 ## 2026-11-30: Gap-filling screens in the Excalidraw blueprint
 
-- Decision: Add 12 screens to docs/mockups/blood_bank.excalidraw covering the blueprint's gaps — donor profile (large+phone), patient close-request (confirmation dialog + closed state), patient edit-request (large+phone),
+- Decision: Add 12 screens to docs/mockups/redpulse.excalidraw covering the blueprint's gaps — donor profile (large+phone), patient close-request (confirmation dialog + closed state), patient edit-request (large+phone),
   password-reset and sign-up success states, donor empty results state (large+phone), and admin user-actions and request-close confirmations.
 - Why: The existing screens promised these flows (menu links, buttons) without showing them; a developer would have had to invent the UI. All screens are appended below the existing ones as clones of existing screens, append-only, verified against a pre-write backup (0 old elements modified, 0 overlaps).
 - Rejected: Screens 9-11 (center detail on map, English header, 404 page) —
@@ -250,7 +250,7 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
 ## 2026-12-02: Phone screens for the desktop-only screens
 
 - Decision: Add 6 phone screens (390x844) below all existing content in
-  docs/mockups/blood_bank.excalidraw for the large screens that had no phone
+  docs/mockups/redpulse.excalidraw for the large screens that had no phone
   counterpart — Pacient close-request confirmation dialog and closed state,
   Admin user-actions panel and request-close confirmation, and the sign-up
   and password-reset success states.
@@ -259,7 +259,7 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
   layout has a reference for every screen. The append was verified against a
   pre-write backup (183 elements added, 0 old elements modified, 0 overlaps).
   The cost is a larger canvas and one more row to navigate; the backup file
-  (blood_bank.backup-2026-12-02-phone-gap-screens.excalidraw) can be deleted
+  (redpulse.backup-2026-12-02-phone-gap-screens.excalidraw) can be deleted
   after the visual check.
 
 - Rejected: Partial coverage (dialogs only, skipping the near-empty success
@@ -308,3 +308,29 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
 - Why: The owner is reworking the post-login home page and did not want the prototype in the way; the screens were a demo of the mockups, and the Excalidraw blueprint still documents those behaviors. The cost: the v-if screen-switching demo and its 10 Playwright tests are gone, so the spec behaviors in docs/specs/ are no longer exercised in code, and the 2026-12-04 "Prototype app screens with v-if switching" decision is now superseded for the removed parts (the v-model part of that decision stays, since AuthForm.vue keeps it).
 
 - Rejected: Hiding the button instead of deleting (the owner explicitly chose deletion, and a dead page behind a hidden link would rot); also deleting src/App.vue (rejected because it renders login.html — the donor login page — and removing it would break the login flow); deleting the three specs in docs/specs/ and the historical entries in docs/decisions.md (rejected: specs describe mockup behaviors that may be rebuilt, and old decision entries are never rewritten).
+
+## 2026-12-07: Rename the app to RedPulse
+
+- Decision: Rename the app everywhere from "Blood Bank" to "RedPulse" —
+  all five variants (Blood Bank, BloodBank, Blood-Bank, bloodbank,
+  blood_bank), case-aware, across 99 tracked files including the Excalidraw
+  blueprint (renamed on disk to docs/mockups/redpulse.excalidraw), the
+  storage key (redpulse_role), the demo e-mails (\*@redpulse.test), the
+  package name, and the regenerated preview/ SVG and PNG set.
+
+- Why: The owner chose a new brand name for the app; leaving any old-name
+  mention would make the two names drift apart in the UI, tests, and docs.
+  The cost is that the historical record keeps the old name by design
+  (docs/ai-log.md is never edited per hard rule 1, so it still says Blood
+  Bank), and the repository folder itself is still "Proiect- Blood_Bank"
+  until it is renamed by hand outside the agent session.
+
+- Rejected: Renaming docs/ai-log.md's mentions too — forbidden by hard
+  rule 1 (it is the human's own account of AI use); hand-editing the
+  tracked preview/ PNGs — binary files, so they were re-rendered from the
+  renamed SVGs instead of pixel-edited; keeping slogans like "GIVE BLOOD.
+  GIVE LIFE." as-is — kept deliberately, since they describe the domain,
+  not the app name; fixing preview.mjs in the same task — out of the
+  approved scope, and it was already broken before the rename (expects
+  13+13 screens, the mockup holds 43/11), so it is left as a separate
+  issue; keeping the repository folder name — it is outside the agent's control and can be renamed by hand later.

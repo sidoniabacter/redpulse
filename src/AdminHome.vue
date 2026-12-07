@@ -9,7 +9,7 @@ import PageLayout from "./components/PageLayout.vue";
     welcome-eyebrow="Staff area"
     welcome-title="Welcome, administrator."
     welcome-title-id="staff-home-title"
-    welcome-description="This is the staff area of the Blood Bank. Admin tools for managing donations will live here in future versions of the prototype."
+    welcome-description="This is the staff area of the RedPulse. Admin tools for managing donations will live here in future versions of the prototype."
     card-eyebrow="Admin login complete"
     card-title="Welcome to the staff area"
     card-title-id="staff-home-message"

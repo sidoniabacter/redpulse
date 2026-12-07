@@ -1,6 +1,6 @@
-# Blood Bank
+# RedPulse
 
-Blood Bank is a front-end prototype for connecting blood donors with the
+RedPulse is a front-end prototype for connecting blood donors with the
 patients they want to support. It uses HTML, CSS, and JavaScript, with Vite
 for development and builds.
 

@@ -4,7 +4,7 @@
 // The public demo admin credentials. Prototype values checked in
 // client-side JavaScript, not real authentication.
 const ADMIN_ACCOUNT = {
-  email: "admin@bloodbank.test",
+  email: "admin@redpulse.test",
   password: "StaffArea2026",
 };
 

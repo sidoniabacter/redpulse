@@ -58,9 +58,9 @@ onMounted(() => {
       note-title="Demo accounts"
       details-label="Demo account details"
     >
-      <span>Donator: <code>donor@bloodbank.test</code></span>
-      <span>Pacient: <code>pacient@bloodbank.test</code></span>
-      <span>Apartinator: <code>apartinator@bloodbank.test</code></span>
+      <span>Donator: <code>donor@redpulse.test</code></span>
+      <span>Pacient: <code>pacient@redpulse.test</code></span>
+      <span>Apartinator: <code>apartinator@redpulse.test</code></span>
       <span>Password for all: <code>GiveLife2026</code></span>
     </DemoAccount>
 

@@ -9,7 +9,7 @@ import { chromium } from "playwright";
 
 // Load the mockup data and prepare the folder for generated previews.
 const doc = JSON.parse(
-  readFileSync("docs/mockups/blood_bank.excalidraw", "utf8"),
+  readFileSync("docs/mockups/redpulse.excalidraw", "utf8"),
 );
 mkdirSync("preview", { recursive: true });
 

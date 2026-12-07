@@ -37,8 +37,8 @@ processed. To check the login prototype manually:
    e-mail validation message appears next to the e-mail field.
 5. Enter a valid-formatted but incorrect e-mail or password, submit, and
    confirm a general error appears without leaving the page.
-6. Sign in with `donor@bloodbank.test` (or the per-role demo accounts
-   `pacient@bloodbank.test` / `apartinator@bloodbank.test`) and
+6. Sign in with `donor@redpulse.test` (or the per-role demo accounts
+   `pacient@redpulse.test` / `apartinator@redpulse.test`) and
    `GiveLife2026`; confirm `index.html` opens.
 7. After an error appears, edit either field and confirm the error clears.
 8. Confirm the demo credentials are hidden initially, **Show demo account**

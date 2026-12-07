@@ -4,7 +4,7 @@ Status: draft · Owner: project owner
 
 ## Goal
 
-Users can use a login form to enter the Blood Bank prototype. Public demo
+Users can use a login form to enter the RedPulse prototype. Public demo
 accounts, one per role (Donator, Pacient, Apartinator), are checked in
 client-side JavaScript; this is not real account authentication.
 
@@ -39,8 +39,8 @@ client-side JavaScript; this is not real account authentication.
       public demo account, when I submit the form, then an incorrect-credentials
       message is shown and I remain on the login page.
 - [ ] Given I enter any of the public demo account e-mails
-      (donor@bloodbank.test, pacient@bloodbank.test, or
-      apartinator@bloodbank.test) with the demo password, when I submit the
+      (donor@redpulse.test, pacient@redpulse.test, or
+      apartinator@redpulse.test) with the demo password, when I submit the
       form, then I am navigated to `index.html`.
 - [ ] When I open `index.html` directly, I see the prototype welcome page and
       can return to the login page.

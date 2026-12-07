@@ -10,7 +10,7 @@ export const ROLE_LABELS = {
 };
 
 // Key under which the chosen role is remembered between pages.
-export const STORAGE_KEY = "bloodbank_role";
+export const STORAGE_KEY = "redpulse_role";
 
 // Shown on both sign-in pages to make the browser-only prototype explicit.
 export const DEMO_LOGIN_NOTICE =

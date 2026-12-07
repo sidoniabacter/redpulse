@@ -3,7 +3,7 @@
 Status: draft · Owner: project owner
 
 This screen follows the "Pacient – creare cerere" mockup in
-docs/mockups/blood_bank.excalidraw. It is one screen of the prototype app
+docs/mockups/redpulse.excalidraw. It is one screen of the prototype app
 page (`app.html`), switched with `v-if` from the screen menu — no Vue Router.
 
 ## Goal
