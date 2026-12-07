@@ -7,6 +7,19 @@ Update it at the end of a work session. Delete what is finished.
 
 ## In progress
 
+- 2026-12-07 session, Pages/verification fixes (commit 2a2e5c8): moved
+  google38514f9b28a15b2f.html and favicon.svg into public/ (Vite copies
+  public/ verbatim into dist; both were unreachable from the deployed
+  Pages site at the repo root) and changed the favicon href in all 8
+  pages from /favicon.svg to ./favicon.svg (an absolute path resolves to
+  the domain root on a project Pages site). Verified: yarn build puts
+  both files in dist, 28 Playwright tests pass in the container. The
+  Safe Browsing "Dangerous site" flag on the Pages URL is a known false
+  positive for static login demos (documented in the 2026-12-04
+  decision); the owner is running the Google Search Console
+  verification + review request to clear it. Remote renamed by the
+  owner to github.com/sidoniabacter/redpulse.
+
 - Fixed CI's `corepack yarn install --immutable` failure (YN0028): the
   2026-12-07 rename hand-edited yarn.lock and left the workspace entry
   out of alphabetical order. Regenerated with `yarn install` in the
