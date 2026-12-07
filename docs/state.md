@@ -7,6 +7,12 @@ Update it at the end of a work session. Delete what is finished.
 
 ## In progress
 
+- Fixed CI's `corepack yarn install --immutable` failure (YN0028): the
+  2026-12-07 rename hand-edited yarn.lock and left the workspace entry
+  out of alphabetical order. Regenerated with `yarn install` in the
+  Docker app container; no dependency versions changed; `--immutable`
+  verified green in the container. Committed as dce2950.
+
 - Renamed the app from "Blood Bank" to "RedPulse" (2026-12-07 session):
   all variants (Blood Bank, BloodBank, Blood-Bank, bloodbank, blood_bank)
   across 99 tracked files — pages, src, js, tests, tooling, docs, both
