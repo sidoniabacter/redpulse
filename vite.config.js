@@ -6,33 +6,9 @@ import vue from "@vitejs/plugin-vue";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 
-function redirectRootToLogin() {
-  const redirect = (request, response, next) => {
-    if (request.url?.split("?")[0] !== "/") {
-      next();
-      return;
-    }
-
-    response.statusCode = 302;
-    response.setHeader("Location", "/login.html");
-    response.end();
-  };
-
-  return {
-    name: "redirect-root-to-login",
-    configureServer(server) {
-      server.middlewares.use(redirect);
-    },
-    configurePreviewServer(server) {
-      server.middlewares.use(redirect);
-    },
-  };
-}
-
 export default defineConfig({
   base: "./",
   plugins: [
-    redirectRootToLogin(),
     tailwindcss(),
     vue({ features: { optionsAPI: false } }),
   ],
@@ -40,6 +16,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         root: resolve(root, "index.html"),
+        home: resolve(root, "home.html"),
         login: resolve(root, "login.html"),
         adminLogin: resolve(root, "admin-login.html"),
         adminHome: resolve(root, "admin-home.html"),

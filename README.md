@@ -22,9 +22,9 @@ corepack yarn install
 corepack yarn dev --host 127.0.0.1
 ```
 
-Open [http://localhost:5173/](http://localhost:5173/) in your browser. The
-site root redirects to the login page. Use the Vite URL instead of opening
-an HTML file directly with `file://`.
+Open [http://localhost:5173/](http://localhost:5173/) in your browser to see
+the public landing page. Use the Vite URL instead of opening an HTML file
+directly with `file://`.
 
 ### Run browser tests
 
@@ -43,9 +43,9 @@ corepack yarn build
 corepack yarn preview
 ```
 
-Open [http://localhost:5173/](http://localhost:5173/) to view the production
-build from `dist/`. The root redirects to the login page. Stop another
-server using port 5173 before starting the preview.
+Open [http://localhost:5173/](http://localhost:5173/) to view the public
+landing page in the production build from `dist/`. Stop another server using
+port 5173 before starting the preview.
 
 ### Docker (optional)
 
@@ -55,8 +55,8 @@ docker compose exec app yarn install
 docker compose exec app yarn dev --host
 ```
 
-Open [http://localhost:5173/](http://localhost:5173/). Stop the container
-with:
+Open [http://localhost:5173/](http://localhost:5173/) to see the public
+landing page. Stop the container with:
 
 ```sh
 docker compose down
@@ -69,11 +69,11 @@ For detailed setup and troubleshooting instructions, see
 
 | File or folder                   | Purpose                                                                        |
 | -------------------------------- | ------------------------------------------------------------------------------ |
-| `index.html`, `login.html`       | Welcome page and login page                                                    |
+| `index.html`, `login.html`, `home.html` | Public landing, login, and signed-in welcome pages                    |
 | `css/`                           | Page-specific styles                                                           |
 | `js/`                            | Page-specific JavaScript, including demo login behavior                        |
 | `src/`                           | Shared Vite entry point and style imports                                      |
-| `vite.config.js`                 | Vite, Tailwind CSS, and root-to-login redirect setup                           |
+| `vite.config.js`                 | Vite, Tailwind CSS, and multi-page build setup                                |
 | `playwright.config.js`, `tests/` | Browser-test configuration and tests                                           |
 | `package.json`                   | Dependencies and development, test, build, and preview scripts                 |
 | `compose.yaml`, `.docker/`       | Optional containerized development setup                                       |
@@ -85,8 +85,9 @@ For detailed setup and troubleshooting instructions, see
 
 - Run the site through Vite; opening HTML files with `file://` will not
   process Tailwind CSS or load the Vite-managed assets correctly.
-- The Vite root URL redirects to `login.html`. Successful demo login opens
-  `index.html`, which is the prototype welcome page.
+- The Vite root URL serves the public landing page. Role choices open the
+  existing login with that role selected; successful demo login opens
+  `home.html`.
 - Demo credentials are checked in client-side JavaScript. This is not real
   authentication, and no account or session is stored.
 - Browser tests use port 4174; development and production preview use port

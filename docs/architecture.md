@@ -7,17 +7,18 @@ parts talk to each other. Describe the shape, not every file.
 
 TODO: one line per part: what it is responsible for.
 
-- **Pages**: Root HTML files (index.html, login.html, admin-login.html,
-  admin-home.html, signup.html, signup-success.html, recovery.html,
-  recovery-sent.html) – Vite pages
-- **Styles**: css/ holds one standalone stylesheet per page (index.css,
-  login.css, admin-login.css, admin-home.css; complete copies of each other —
-  keep shared changes in sync — and signup-recovery.css, one shared file for
-  the four sign-up and recovery pages); src/style.css defines the design
-  tokens (@theme block) that css/ references; src/ imports Tailwind and icons
+- **Pages**: Root HTML files (index.html, login.html, home.html,
+  admin-login.html, admin-home.html, signup.html, signup-success.html,
+  recovery.html, recovery-sent.html) – Vite pages
+- **Styles**: css/ holds standalone page styles (index.css for the public
+  landing page, home.css for the signed-in home, login.css, admin-login.css,
+  admin-home.css, and signup-recovery.css for the four sign-up/recovery pages);
+  src/style.css defines the design tokens (@theme block) that css/ references;
+  src/ imports Tailwind and icons
 - **Pages (Vue)**: src/*.js entry points mount one Vue component per page;
-  src/App.vue, Index.vue, Admin.vue, AdminHome.vue hold only page-specific
-  copy, as do Signup.vue, SignupSuccess.vue, Recovery.vue and RecoverySent.vue
+  src/Index.vue, App.vue, Home.vue, Admin.vue, AdminHome.vue hold
+  page-specific copy, as do Signup.vue, SignupSuccess.vue, Recovery.vue and
+  RecoverySent.vue
 - **Shared components**: src/components/ – PageLayout (the two-panel page
   shell) wraps WelcomePanel and BrandHeader; AuthForm and DemoAccount render
   the shared form and demo-note markup (they keep the element IDs that the
@@ -37,7 +38,9 @@ TODO: one line per part: what it is responsible for.
 
 TODO: who calls whom, and through what (HTTP, a function call, a queue, a file).
 
-- Vite redirects the server root to login.html; successful login opens index.html
+- Vite serves index.html at the site root. Its Donor, Patient, and Relative
+  links open login.html with that role selected; the Admin link opens
+  admin-login.html. Successful public demo login opens home.html.
 - login.html links to signup.html ("Nu ai cont? Creează un cont") and, through
   the shared AuthForm, to recovery.html ("Ai uitat parola?"); each form page
   navigates to its success page (signup-success.html, recovery-sent.html),

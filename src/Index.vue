@@ -1,34 +1,73 @@
-<!-- Prototype home page for donors and patients; displays the saved role. -->
-
-<script setup>
-import { onMounted, ref } from "vue";
-import PageLayout from "./components/PageLayout.vue";
-import { ROLE_LABELS, getSavedRole } from "./lib/app-config.js";
-
-const roleLabel = ref("Donator");
-
-onMounted(() => {
-  const savedRole = getSavedRole();
-  if (savedRole && ROLE_LABELS[savedRole]) {
-    roleLabel.value = ROLE_LABELS[savedRole];
-  }
-});
-</script>
-
 <template>
-  <PageLayout
-    welcome-eyebrow="Thank you for being here"
-    welcome-title="Your generosity can change a life."
-    welcome-title-id="home-title"
-    welcome-description="You are signed in to the RedPulse. Every donation brings hope a little closer."
-    card-eyebrow="Login complete"
-    card-title="Welcome to RedPulse"
-    card-title-id="home-message"
-    card-description="This is a prototype home page. No account or session data is stored."
-  >
-    <p class="role-note" aria-label="Signed in role">
-      Signed in as: <strong>{{ roleLabel }}</strong>
-    </p>
-    <a class="secondary-link" href="login.html">Return to login</a>
-  </PageLayout>
+  <main class="landing-page">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="RedPulse home">
+        <span class="brand-mark" aria-hidden="true">
+          <i class="bi bi-heart-pulse-fill"></i>
+        </span>
+        <span>RedPulse</span>
+      </a>
+      <a class="admin-link" href="admin-login.html">
+        <i class="bi bi-shield-lock" aria-hidden="true"></i>
+        Admin sign in
+      </a>
+    </header>
+
+    <section class="landing-content" aria-labelledby="landing-title">
+      <p class="eyebrow">Give blood. Give life.</p>
+      <h1 id="landing-title">Every drop can make a difference.</h1>
+      <p class="landing-intro">
+        Choose how you would like to connect with the RedPulse community.
+      </p>
+
+      <nav class="role-grid" aria-label="Choose how to sign in">
+        <a class="role-card" href="login.html?role=donator">
+          <span class="role-icon" aria-hidden="true">
+            <i class="bi bi-heart-pulse"></i>
+          </span>
+          <span class="role-title">Donor</span>
+          <span class="role-description">
+            Help patients by giving blood when you can.
+          </span>
+          <span class="role-action">
+            Continue as a donor
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </span>
+        </a>
+
+        <a class="role-card" href="login.html?role=pacient">
+          <span class="role-icon" aria-hidden="true">
+            <i class="bi bi-person-heart"></i>
+          </span>
+          <span class="role-title">Patient</span>
+          <span class="role-description">
+            Find support from generous blood donors.
+          </span>
+          <span class="role-action">
+            Continue as a patient
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </span>
+        </a>
+
+        <a class="role-card" href="login.html?role=apartinator">
+          <span class="role-icon" aria-hidden="true">
+            <i class="bi bi-people"></i>
+          </span>
+          <span class="role-title">Relative</span>
+          <span class="role-description">
+            Support a patient and help coordinate their request.
+          </span>
+          <span class="role-action">
+            Continue as a relative
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </span>
+        </a>
+      </nav>
+    </section>
+
+    <footer class="site-footer">
+      <span>RedPulse · Making every donation count</span>
+      <span>Together, we can help save lives.</span>
+    </footer>
+  </main>
 </template>

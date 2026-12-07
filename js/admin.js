@@ -115,7 +115,7 @@ loginForm.addEventListener("submit", (event) => {
     email.toLowerCase() === ADMIN_ACCOUNT.email &&
     passwordInput.value === ADMIN_ACCOUNT.password
   ) {
-    window.location.href = "/admin-home.html";
+    window.location.href = "admin-home.html";
     return;
   }
 

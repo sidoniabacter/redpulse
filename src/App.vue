@@ -7,6 +7,7 @@ import AuthForm from "./components/AuthForm.vue";
 import DemoAccount from "./components/DemoAccount.vue";
 import {
   DEMO_LOGIN_NOTICE,
+  ROLE_LABELS,
   getSavedRole,
   saveRole,
 } from "./lib/app-config.js";
@@ -15,9 +16,15 @@ onMounted(() => {
   const roleSelect = document.querySelector("#role");
   if (!roleSelect) return;
 
-  const savedRole = getSavedRole();
-  if (savedRole) {
-    roleSelect.value = savedRole;
+  const requestedRole = new URLSearchParams(window.location.search).get("role");
+  if (requestedRole && ROLE_LABELS[requestedRole]) {
+    roleSelect.value = requestedRole;
+    saveRole(requestedRole);
+  } else {
+    const savedRole = getSavedRole();
+    if (savedRole && ROLE_LABELS[savedRole]) {
+      roleSelect.value = savedRole;
+    }
   }
 
   roleSelect.addEventListener("change", () => {

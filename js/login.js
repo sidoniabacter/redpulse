@@ -119,7 +119,7 @@ loginForm.addEventListener("submit", (event) => {
 
   // Correct demo credential pair: sign in by navigating to the home page.
   if (demoAccount && passwordInput.value === DEMO_PASSWORD) {
-    window.location.href = "/index.html";
+    window.location.href = "home.html";
     return;
   }
 

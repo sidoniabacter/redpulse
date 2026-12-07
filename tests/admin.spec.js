@@ -19,7 +19,7 @@ test.afterEach(() => {
 test("the donor login links to admin and keeps its own role dropdown", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/login.html");
   await expect(page).toHaveURL(/\/login\.html$/);
 
   const roleSelect = page.locator("#role");
@@ -48,7 +48,7 @@ test("the admin link opens the admin login with labeled fields", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Sign in as admin" }).click();
+  await page.getByRole("link", { name: "Admin sign in" }).click();
 
   await expect(page).toHaveURL(/\/admin-login\.html$/);
   await expect(

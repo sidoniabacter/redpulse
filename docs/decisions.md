@@ -15,6 +15,20 @@ one that replaces them.
 
 ## Entries
 
+## 2026-12-07: Public landing page and signed-in home
+
+- Decision: Serve the public role-selection page from index.html, link its
+  three public roles to login.html with the chosen role preselected, link
+  Admin to admin-login.html, and use home.html for the post-login welcome.
+
+- Why: The site root should be the general entry point on Vite and GitHub
+  Pages, while keeping the existing signed-in welcome behavior. The cost is
+  maintaining a separate signed-in page and role-prefill behavior.
+
+- Rejected: Redirecting the root to login.html, because the public landing
+  page should be the site entry point; reusing index.html after login, because
+  that would return users to the public role choices.
+
 ## 2026-10-17: Demo credential visibility
 
 - Decision: Provide controls to reveal and hide the demo credentials and password.
@@ -334,3 +348,11 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
   approved scope, and it was already broken before the rename (expects
   13+13 screens, the mockup holds 43/11), so it is left as a separate
   issue; keeping the repository folder name — it is outside the agent's control and can be renamed by hand later.
+
+# 2026-12-07: Public landing page and signed-in home
+
+- Decision: Serve the public landing page from index.html, preselect the chosen role on the existing login page, and use home.html for the post-login welcome page.
+
+- Why: The site root should be the general entry point on Vite and GitHub Pages while preserving the signed-in welcome behavior. The cost is maintaining a separate signed-in page and role-prefill behavior.
+
+- Rejected: Redirecting the root to login, because that hides the public landing page; reusing index.html after login, because it would return users to the role choices; creating separate login pages per role, because the existing login form supports all three.

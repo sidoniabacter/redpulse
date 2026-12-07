@@ -10,15 +10,37 @@ test.beforeEach(async ({ page }) => {
       browserErrors.push(message.text());
     }
   });
-  await page.goto("/");
+  await page.goto("/login.html");
 });
 
 test.afterEach(() => {
   expect(browserErrors).toEqual([]);
 });
 
-test("opens the root at login and loads Bootstrap Icons", async ({ page }) => {
-  await expect(page).toHaveURL(/\/login\.html$/);
+test("opens the public landing page at root and loads page icons", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/$/);
+  await expect(
+    page.getByRole("heading", {
+      name: "Every drop can make a difference.",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /Continue as a donor/ }),
+  ).toHaveAttribute("href", "login.html?role=donator");
+  await expect(
+    page.getByRole("link", { name: /Continue as a patient/ }),
+  ).toHaveAttribute("href", "login.html?role=pacient");
+  await expect(
+    page.getByRole("link", { name: /Continue as a relative/ }),
+  ).toHaveAttribute("href", "login.html?role=apartinator");
+  await expect(
+    page.getByRole("link", { name: "Admin sign in" }),
+  ).toHaveAttribute("href", "admin-login.html");
+
+  await page.goto("/login.html");
   await expect(
     page.getByRole("heading", { name: "Sign in to your account" }),
   ).toBeVisible();
@@ -44,7 +66,7 @@ test("opens the root at login and loads Bootstrap Icons", async ({ page }) => {
     )
     .toContain("bootstrap-icons");
 
-  await page.goto("/index.html");
+  await page.goto("/home.html");
   await expect(page.locator(".brand .bi-heart-pulse")).toHaveCSS(
     "color",
     "rgb(255, 255, 255)",
@@ -52,6 +74,22 @@ test("opens the root at login and loads Bootstrap Icons", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Welcome to RedPulse" }),
   ).toBeVisible();
+});
+
+test("role buttons preselect the matching login role", async ({ page }) => {
+  const roleButtons = [
+    { label: /Continue as a donor/, role: "donator" },
+    { label: /Continue as a patient/, role: "pacient" },
+    { label: /Continue as a relative/, role: "apartinator" },
+  ];
+
+  for (const { label, role } of roleButtons) {
+    await page.goto("/");
+    await page.getByRole("link", { name: label }).click();
+
+    await expect(page).toHaveURL(new RegExp(`/login\\.html\\?role=${role}$`));
+    await expect(page.locator("#role")).toHaveValue(role);
+  }
 });
 
 test("enables Login only when both fields contain text", async ({ page }) => {
@@ -147,14 +185,14 @@ test("shows and clears the incorrect-credentials message while staying on login"
   await expect(message).toBeHidden();
 });
 
-test("signs in with the demo account and returns to login from index", async ({
+test("signs in with the demo account and returns to login from home", async ({
   page,
 }) => {
   await page.getByLabel("E-mail address").fill("DONOR@RedPulse.Test");
   await page.getByLabel("Password").fill("GiveLife2026");
   await page.getByRole("button", { name: "Login" }).click();
 
-  await expect(page).toHaveURL(/\/index\.html$/);
+  await expect(page).toHaveURL(/\/home\.html$/);
   await expect(
     page.getByRole("heading", { name: "Welcome to RedPulse" }),
   ).toBeVisible();
@@ -169,12 +207,12 @@ test("signs in with the pacient and apartinator demo accounts", async ({
   page,
 }) => {
   for (const email of ["pacient@redpulse.test", "APARTINATOR@RedPulse.Test"]) {
-    await page.goto("/");
+    await page.goto("/login.html");
     await page.getByLabel("E-mail address").fill(email);
     await page.getByLabel("Password").fill("GiveLife2026");
     await page.getByRole("button", { name: "Login" }).click();
 
-    await expect(page).toHaveURL(/\/index\.html$/);
+    await expect(page).toHaveURL(/\/home\.html$/);
     await expect(
       page.getByRole("heading", { name: "Welcome to RedPulse" }),
     ).toBeVisible();
@@ -186,7 +224,7 @@ test("signs in with the pacient and apartinator demo accounts", async ({
 test("shows the picked role on the home page after signing in", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/login.html");
   await page.getByRole("combobox", { name: "Login role" }).selectOption({
     label: "Pacient",
   });
@@ -194,7 +232,7 @@ test("shows the picked role on the home page after signing in", async ({
   await page.getByLabel("Password").fill("GiveLife2026");
   await page.getByRole("button", { name: "Login" }).click();
 
-  await expect(page).toHaveURL(/\/index\.html$/);
+  await expect(page).toHaveURL(/\/home\.html$/);
   await expect(page.getByText("Signed in as:")).toBeVisible();
   await expect(page.getByText("Signed in as:")).toContainText("Pacient");
 });

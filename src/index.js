@@ -1,4 +1,4 @@
-// Starts the donor and patient home page and loads its shared styles and icons.
+// Starts the public landing page and loads its styles and icons.
 
 import "./style.css";
 import "bootstrap-icons/font/bootstrap-icons.css";

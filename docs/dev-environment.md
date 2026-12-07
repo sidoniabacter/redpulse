@@ -28,9 +28,9 @@ TODO: the address where it opens (for example http://localhost:5173).
 corepack yarn install
 corepack yarn dev --host 127.0.0.1
 ```
-Open **http://localhost:5173/** in your browser. The root redirects to the
-login page. Vite processes Tailwind CSS and Bootstrap Icons; do not open the
-HTML files through `file://`.
+Open **http://localhost:5173/** in your browser to see the public landing
+page. Vite processes Tailwind CSS and Bootstrap Icons; do not open the HTML
+files through `file://`.
 
 ### Browser tests:
 ```sh
@@ -45,8 +45,8 @@ automatically, or reuses one already running on port 4174.
 corepack yarn build
 corepack yarn preview
 ```
-Open **http://localhost:5173/** in your browser. The preview serves the
-production build from `dist/`, and the root redirects to the login page.
+Open **http://localhost:5173/** in your browser to see the public landing
+page. The preview serves the production build from `dist/`.
 Stop the development server first if it is already using port 5173. Playwright
 tests are separate; run `docker compose exec app yarn test` to execute them.
 
@@ -56,7 +56,7 @@ docker compose up -d                                  # Start container
 docker compose exec app yarn install                  # Install dependencies
 docker compose exec app yarn dev --host              # Start Vite server
 ```
-Open **http://localhost:5173/** in your browser; it redirects to the login
+Open **http://localhost:5173/** in your browser to see the public landing
 page. Run `docker compose exec app yarn test` to run Playwright tests in the
 container.
 

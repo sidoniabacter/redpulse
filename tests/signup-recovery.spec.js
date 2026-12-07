@@ -19,7 +19,7 @@ test.afterEach(() => {
 test("the login page links to sign-up and password recovery", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/login.html");
 
   const signupLink = page.getByRole("link", {
     name: "Nu ai cont? Creează un cont",
@@ -32,7 +32,7 @@ test("the login page links to sign-up and password recovery", async ({
     page.getByRole("heading", { name: "Creează un cont" }),
   ).toBeVisible();
 
-  await page.goto("/");
+  await page.goto("/login.html");
   await page.getByRole("link", { name: "Ai uitat parola?" }).click();
   await expect(page).toHaveURL(/\/recovery\.html$/);
   await expect(

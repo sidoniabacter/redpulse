@@ -17,7 +17,12 @@ client-side JavaScript; this is not real account authentication.
 
 ## Behavior
 
-- [ ] When I open the site root, I am redirected to the login page.
+- [ ] When I open the site root, I see the public landing page with choices
+      for Donor, Patient, Relative, and Admin sign-in.
+- [ ] Given I choose Donor, Patient, or Relative on the landing page, when the
+      public login page opens, then the matching role is selected.
+- [ ] Given I choose Admin on the landing page, when I follow the link, then
+      the admin login page opens.
 - [ ] When I open the login page, I see labeled fields for my email address and
       password, and the Login button is disabled until both fields contain
       text.
@@ -26,8 +31,8 @@ client-side JavaScript; this is not real account authentication.
       default; there is no Admin option.
 - [ ] Given I pick a role, when I visit the login page again, then the dropdown
       shows the role I last picked.
-- [ ] Given I picked a role and then sign in, when the home page
-      (`index.html`) opens, then it shows "Signed in as:" with the role I
+- [ ] Given I picked a role and then sign in, when the post-login home page
+      (`home.html`) opens, then it shows "Signed in as:" with the role I
       picked; if I never picked a role, it shows the default (Donator).
 - [ ] Given I submit without an email address, when the form is submitted, then
       an inline email error is shown.
@@ -41,8 +46,8 @@ client-side JavaScript; this is not real account authentication.
 - [ ] Given I enter any of the public demo account e-mails
       (donor@redpulse.test, pacient@redpulse.test, or
       apartinator@redpulse.test) with the demo password, when I submit the
-      form, then I am navigated to `index.html`.
-- [ ] When I open `index.html` directly, I see the prototype welcome page and
+      form, then I am navigated to `home.html`.
+- [ ] When I open `home.html` directly, I see the prototype welcome page and
       can return to the login page.
 - [ ] The demo credentials are hidden initially and can be revealed or hidden
       using the demo-account control.
