@@ -3,13 +3,16 @@
 // Pages only pass their unique copy and put their card content in the slot.
 
 import WelcomePanel from "./WelcomePanel.vue";
+import { useLanguage } from "../lib/language.js";
+
+const { t } = useLanguage();
 
 defineProps({
   welcomeEyebrow: { type: String, required: true },
   welcomeTitle: { type: String, required: true },
   welcomeTitleId: { type: String, required: true },
   welcomeDescription: { type: String, required: true },
-  welcomeNote: { type: String, default: "Together, we can help save lives." },
+  welcomeNote: { type: String, default: "" },
   cardEyebrow: { type: String, required: true },
   cardTitle: { type: String, required: true },
   cardTitleId: { type: String, required: true },
@@ -27,7 +30,7 @@ defineProps({
       :title="welcomeTitle"
       :title-id="welcomeTitleId"
       :description="welcomeDescription"
-      :note="welcomeNote"
+      :note="welcomeNote || t('common.welcomeNote')"
     />
 
     <section class="login-panel" :aria-labelledby="cardTitleId">
@@ -39,7 +42,7 @@ defineProps({
         <slot></slot>
         <slot name="card-foot"></slot>
       </div>
-      <p class="copyright">RedPulse · Making every donation count</p>
+      <p class="copyright">{{ t("common.copyright") }}</p>
     </section>
   </main>
 </template>

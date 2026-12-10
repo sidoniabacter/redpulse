@@ -18,7 +18,11 @@ client-side JavaScript; this is not real account authentication.
 ## Behavior
 
 - [ ] When I open the site root, I see the public landing page with choices
-      for Donor, Patient, Relative, and Admin sign-in.
+      for Donor, Patient, Relative, and Admin sign-in, and a language selector
+      with Romanian (RO) selected by default and English (EN) available.
+- [ ] Given I choose RO or EN on the landing page, when I visit any current
+      project page or return later, then the page copy and document language
+      use my saved choice.
 - [ ] Given I choose Donor, Patient, or Relative on the landing page, when the
       public login page opens, then the matching role is selected.
 - [ ] Given I choose Admin on the landing page, when I follow the link, then
@@ -52,6 +56,8 @@ client-side JavaScript; this is not real account authentication.
 - [ ] The demo credentials are hidden initially and can be revealed or hidden
       using the demo-account control.
 - [ ] I can show or hide the password without changing its value.
+- [ ] Landing, login, signed-in home, admin login/home, sign-up, and
+      password-recovery pages display in the selected language.
 - [ ] I do not see an “Forgot password” link or password-recovery flow on the
       login page.
 

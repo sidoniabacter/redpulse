@@ -10,6 +10,10 @@ test.beforeEach(async ({ page }) => {
       browserErrors.push(message.text());
     }
   });
+  await page.goto("/");
+  await page.evaluate(() => {
+    localStorage.setItem("redpulse_language", "en");
+  });
   await page.goto("/login.html");
 });
 
@@ -39,6 +43,7 @@ test("opens the public landing page at root and loads page icons", async ({
   await expect(
     page.getByRole("link", { name: "Admin sign in" }),
   ).toHaveAttribute("href", "admin-login.html");
+  await expect(page.locator("#language-select")).toHaveValue("en");
 
   await page.goto("/login.html");
   await expect(
@@ -74,6 +79,100 @@ test("opens the public landing page at root and loads page icons", async ({
   await expect(
     page.getByRole("heading", { name: "Welcome to RedPulse" }),
   ).toBeVisible();
+});
+
+test("language selection persists and translates every project page", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.evaluate(() => {
+    localStorage.removeItem("redpulse_language");
+  });
+  await page.reload();
+
+  const languageSelect = page.locator("#language-select");
+  await expect(languageSelect).toHaveValue("ro");
+  await expect(
+    page.getByRole("heading", {
+      name: "Fiecare picătură poate face diferența.",
+    }),
+  ).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "ro");
+
+  const romanianPages = [
+    ["/login.html", "Autentifică-te în cont"],
+    ["/home.html", "Bun venit la RedPulse"],
+    ["/admin-login.html", "Autentificare ca administrator"],
+    ["/admin-home.html", "Bun venit în zona personalului"],
+    ["/signup.html", "Creează un cont"],
+    ["/signup-success.html", "Cont creat"],
+    ["/recovery.html", "Resetează parola"],
+    ["/recovery-sent.html", "Resetează parola"],
+  ];
+
+  for (const [path, heading] of romanianPages) {
+    await page.goto(path);
+    await expect(page.locator("html")).toHaveAttribute("lang", "ro");
+    await expect(page.getByRole("heading", { name: heading })).toBeVisible();
+  }
+
+  await page.goto("/");
+  await languageSelect.selectOption("en");
+  await expect(
+    page.getByRole("heading", {
+      name: "Every drop can make a difference.",
+    }),
+  ).toBeVisible();
+  await expect(page).toHaveTitle("RedPulse | Give blood. Give life.");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+
+  const pages = [
+    ["/login.html", "Sign in to your account"],
+    ["/home.html", "Welcome to RedPulse"],
+    ["/admin-login.html", "Sign in as administrator"],
+    ["/admin-home.html", "Welcome to the staff area"],
+    ["/signup.html", "Create an account"],
+    ["/signup-success.html", "Account created"],
+    ["/recovery.html", "Reset your password"],
+    ["/recovery-sent.html", "Reset your password"],
+  ];
+
+  for (const [path, heading] of pages) {
+    await page.goto(path);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.getByRole("heading", { name: heading })).toBeVisible();
+  }
+
+  await page.goto("/");
+  await expect(languageSelect).toHaveValue("en");
+  await languageSelect.selectOption("ro");
+  await expect(page).toHaveTitle("RedPulse | Donează sânge. Oferă viață.");
+  await page.goto("/login.html");
+  await page.locator("#login-form").evaluate((form) => form.requestSubmit());
+  await expect(page.locator("#email-error")).toHaveText(
+    "Introdu adresa de e-mail.",
+  );
+});
+
+test("the language selector fits the landing page on a 320px screen", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/");
+
+  await expect(page.locator("#language-select")).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Admin sign in" }),
+  ).toBeVisible();
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          document.documentElement.scrollWidth <=
+          document.documentElement.clientWidth,
+      ),
+    )
+    .toBe(true);
 });
 
 test("role buttons preselect the matching login role", async ({ page }) => {
@@ -226,7 +325,7 @@ test("shows the picked role on the home page after signing in", async ({
 }) => {
   await page.goto("/login.html");
   await page.getByRole("combobox", { name: "Login role" }).selectOption({
-    label: "Pacient",
+    label: "Patient",
   });
   await page.getByLabel("E-mail address").fill("donor@redpulse.test");
   await page.getByLabel("Password").fill("GiveLife2026");
@@ -234,7 +333,7 @@ test("shows the picked role on the home page after signing in", async ({
 
   await expect(page).toHaveURL(/\/home\.html$/);
   await expect(page.getByText("Signed in as:")).toBeVisible();
-  await expect(page.getByText("Signed in as:")).toContainText("Pacient");
+  await expect(page.getByText("Signed in as:")).toContainText("Patient");
 });
 
 test("reveals and hides the demo account details", async ({ page }) => {

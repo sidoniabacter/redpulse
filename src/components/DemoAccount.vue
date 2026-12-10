@@ -3,6 +3,9 @@
 // toggle behaviour (they set the "Hide ..." text by replacing the button
 // textContent), so keep toggleLabel in sync with those scripts and do not
 // add Vue handlers here.
+import { useLanguage } from "../lib/language.js";
+
+const { t } = useLanguage();
 
 defineProps({
   toggleLabel: { type: String, required: true },
@@ -30,7 +33,7 @@ defineProps({
     >
       <strong>{{ noteTitle }}</strong>
       <slot></slot>
-      <small>This prototype checks credentials in your browser only.</small>
+      <small>{{ t("form.prototypeNote") }}</small>
     </aside>
   </section>
 </template>

@@ -5,34 +5,38 @@
 <script setup>
 import { ref } from "vue";
 import PageLayout from "./components/PageLayout.vue";
-import { DEMO_LOGIN_NOTICE } from "./lib/app-config.js";
 import {
   SIGNUP_EMAIL_KEY,
   readDemoEmail,
 } from "./lib/demo-flow.js";
+import { useLanguage } from "./lib/language.js";
 
+const { t } = useLanguage();
 const email = ref(readDemoEmail(SIGNUP_EMAIL_KEY));
+document.title = t("title.signupSuccess");
 </script>
 
 <template>
   <PageLayout
-    welcome-eyebrow="Give blood. Give life."
-    welcome-title="A safer way to support patients."
+    :welcome-eyebrow="t('signup.welcomeEyebrow')"
+    :welcome-title="t('signup.welcomeTitle')"
     welcome-title-id="signup-success-welcome-title"
-    welcome-description="Conectăm donatorii cu oamenii care au nevoie de sprijin."
-    card-eyebrow="Bine ai venit"
-    card-title="Cont creat"
+    :welcome-description="t('signup.welcomeDescription')"
+    :card-eyebrow="t('signupSuccess.cardEyebrow')"
+    :card-title="t('signupSuccess.cardTitle')"
     card-title-id="signup-success-title"
-    card-description="Bun venit în comunitatea RedPulse."
-    :card-notice="DEMO_LOGIN_NOTICE"
+    :card-description="t('signupSuccess.cardDescription')"
+    :card-notice="t('common.demoNotice')"
   >
     <p class="success-badge">
       <span class="bi bi-check-circle" aria-hidden="true"></span>
-      <span>Cont creat pentru {{ email }}</span>
+      <span>{{ t("signupSuccess.createdFor", { email }) }}</span>
     </p>
-    <p class="form-note">Autentifică-te cu e-mailul și parola alese.</p>
+    <p class="form-note">{{ t("signupSuccess.nextStep") }}</p>
 
-    <a class="secondary-link" href="login.html">Mergi la autentificare</a>
+    <a class="secondary-link" href="login.html">
+      {{ t("signupSuccess.loginLink") }}
+    </a>
   </PageLayout>
 </template>
 

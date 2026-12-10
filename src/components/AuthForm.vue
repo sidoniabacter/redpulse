@@ -5,6 +5,7 @@
 // Vue handlers are used only for the optional live-preview readout, enabled
 // per page with the live-preview prop.
 import { ref } from "vue";
+import { useLanguage } from "../lib/language.js";
 
 defineProps({
   formId: { type: String, required: true },
@@ -15,6 +16,7 @@ defineProps({
 // scripts read the fields from the DOM and never read these refs.
 const emailTyped = ref("");
 const passwordTyped = ref("");
+const { t } = useLanguage();
 </script>
 
 <template>
@@ -24,13 +26,13 @@ const passwordTyped = ref("");
     <slot name="before-fields"></slot>
 
     <div class="field">
-      <label for="email">E-mail address</label>
+      <label for="email">{{ t("form.email") }}</label>
       <input
         id="email"
         name="email"
         type="email"
         autocomplete="username"
-        placeholder="you@example.com"
+        :placeholder="t('form.emailPlaceholder')"
         aria-describedby="email-error"
         required
         v-model.trim="emailTyped"
@@ -40,20 +42,20 @@ const passwordTyped = ref("");
         class="mt-1 text-sm text-slate-500"
         aria-live="polite"
       >
-        Signing in as: {{ emailTyped }}
+        {{ t("form.signingInAs", { email: emailTyped }) }}
       </p>
       <p class="field-error" id="email-error" aria-live="polite" hidden></p>
     </div>
 
     <div class="field">
-      <label for="password">Password</label>
+      <label for="password">{{ t("form.password") }}</label>
       <div class="password-control">
         <input
           id="password"
           name="password"
           type="password"
           autocomplete="current-password"
-          placeholder="Enter your password"
+          :placeholder="t('form.passwordPlaceholder')"
           aria-describedby="password-error"
           required
           v-model="passwordTyped"
@@ -65,7 +67,7 @@ const passwordTyped = ref("");
           aria-controls="password"
           aria-pressed="false"
         >
-          Show password
+          {{ t("form.showPassword") }}
         </button>
       </div>
       <p
@@ -73,10 +75,16 @@ const passwordTyped = ref("");
         class="mt-1 text-sm text-slate-500"
         aria-live="polite"
       >
-        {{ passwordTyped.length >= 8 ? "Long password" : "Short password" }}
+        {{
+          passwordTyped.length >= 8
+            ? t("form.longPassword")
+            : t("form.shortPassword")
+        }}
       </p>
       <p class="field-error" id="password-error" aria-live="polite" hidden></p>
-      <a class="forgot-link" href="recovery.html">Ai uitat parola?</a>
+      <a class="forgot-link" href="recovery.html">
+        {{ t("form.forgotPassword") }}
+      </a>
     </div>
 
     <p
@@ -87,7 +95,7 @@ const passwordTyped = ref("");
       hidden
     ></p>
     <button class="login-button" id="login-button" type="submit" disabled>
-      Login
+      {{ t("form.login") }}
     </button>
   </form>
 </template>

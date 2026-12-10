@@ -26,7 +26,8 @@ TODO: one line per part: what it is responsible for.
 - **Shared logic**: src/lib/app-config.js – role labels and the
   localStorage helpers every page uses; src/lib/demo-flow.js – the
   sessionStorage handoff from the sign-up/recovery forms to their success
-  pages (display only; nothing is stored or sent)
+  pages (display only; nothing is stored or sent); src/lib/language.js – the
+  shared Romanian/English messages and saved language preference
 - **Scripts**: js/ contains page behavior (login validation, admin login);
   js/login.js and js/admin.js are intentionally separate copies
 - **Tests**: tests/ directory – Playwright browser tests
@@ -48,6 +49,8 @@ TODO: who calls whom, and through what (HTTP, a function call, a queue, a file).
 - Each page loads its own stylesheet (css/<page>.css) and its entry script
   (src/<page>.js to mount Vue; js/login.js or js/admin.js additionally load
   form behavior on the two login pages)
+- The landing page's language selector stores the choice in localStorage;
+  every page uses the shared translations and sets its document language
 - Vite processes Tailwind CSS and Bootstrap Icons for development and builds
 - js/login.js handles client-side validation and navigation
 - Playwright tests the pages served by Vite

@@ -5,12 +5,11 @@ import { onMounted } from "vue";
 import PageLayout from "./components/PageLayout.vue";
 import AuthForm from "./components/AuthForm.vue";
 import DemoAccount from "./components/DemoAccount.vue";
-import {
-  DEMO_LOGIN_NOTICE,
-  ROLE_LABELS,
-  getSavedRole,
-  saveRole,
-} from "./lib/app-config.js";
+import { ROLE_LABELS, getSavedRole, saveRole } from "./lib/app-config.js";
+import { useLanguage } from "./lib/language.js";
+
+const { t } = useLanguage();
+document.title = t("title.login");
 
 onMounted(() => {
   const roleSelect = document.querySelector("#role");
@@ -35,43 +34,51 @@ onMounted(() => {
 
 <template>
   <PageLayout
-    welcome-eyebrow="Give blood. Give life."
-    welcome-title="Every drop can make a difference."
+    :welcome-eyebrow="t('login.welcomeEyebrow')"
+    :welcome-title="t('login.welcomeTitle')"
     welcome-title-id="welcome-title"
-    welcome-description="Sign in to stay connected with your community and the lives your generosity can touch."
-    card-eyebrow="Welcome back"
-    card-title="Sign in to your account"
+    :welcome-description="t('login.welcomeDescription')"
+    :card-eyebrow="t('login.cardEyebrow')"
+    :card-title="t('login.cardTitle')"
     card-title-id="login-title"
-    card-description="Enter your details to continue."
-    :card-notice="DEMO_LOGIN_NOTICE"
+    :card-description="t('login.cardDescription')"
+    :card-notice="t('common.demoNotice')"
   >
     <AuthForm form-id="login-form" live-preview>
       <template #before-fields>
         <div class="field">
-          <label for="role">I am logging in as</label>
-          <select id="role" name="role" aria-label="Login role">
-            <option value="donator" selected>Donator</option>
-            <option value="pacient">Pacient</option>
-            <option value="apartinator">Apartinator</option>
+          <label for="role">{{ t("form.roleLabel") }}</label>
+          <select id="role" name="role" :aria-label="t('form.loginRole')">
+            <option value="donator">{{ t("role.donator") }}</option>
+            <option value="pacient">{{ t("role.pacient") }}</option>
+            <option value="apartinator">{{ t("role.apartinator") }}</option>
           </select>
         </div>
       </template>
     </AuthForm>
 
-    <a class="secondary-link" href="admin-login.html">Sign in as admin</a>
+    <a class="secondary-link" href="admin-login.html">
+      {{ t("login.adminDemoLink") }}
+    </a>
 
     <DemoAccount
-      toggle-label="Show demo account"
-      note-title="Demo accounts"
-      details-label="Demo account details"
+      :toggle-label="t('form.demoToggle')"
+      :note-title="t('form.demoAccounts')"
+      :details-label="t('form.demoAccountDetails')"
     >
-      <span>Donator: <code>donor@redpulse.test</code></span>
-      <span>Pacient: <code>pacient@redpulse.test</code></span>
-      <span>Apartinator: <code>apartinator@redpulse.test</code></span>
-      <span>Password for all: <code>GiveLife2026</code></span>
+      <span>{{ t("form.demoDonator") }} <code>donor@redpulse.test</code></span>
+      <span>{{ t("form.demoPacient") }} <code>pacient@redpulse.test</code></span>
+      <span>
+        {{ t("form.demoApartinator") }} <code>apartinator@redpulse.test</code>
+      </span>
+      <span>
+        {{ t("form.demoPassword") }} <code>GiveLife2026</code>
+      </span>
     </DemoAccount>
 
-    <a class="secondary-link" href="signup.html">Nu ai cont? Creează un cont</a>
+    <a class="secondary-link" href="signup.html">
+      {{ t("form.noAccount") }}
+    </a>
   </PageLayout>
 </template>
 

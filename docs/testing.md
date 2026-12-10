@@ -62,7 +62,9 @@ compose.yaml); the Chromium that Playwright downloads does not run on
 Alpine.
 The suite verifies that `/` serves the public landing page, that role links
 prefill the public login form, and that successful demo login opens
-`/home.html`.
+`/home.html`. It also verifies the default Romanian selection, language
+persistence and translations across every current page, localized form
+validation, and the landing header at a 320 px viewport.
 
 The credentials are public demo values checked in client-side JavaScript, not
 real authentication. The tests do not represent production authentication.

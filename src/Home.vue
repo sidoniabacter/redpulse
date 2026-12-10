@@ -4,33 +4,36 @@
 import { onMounted, ref } from "vue";
 import PageLayout from "./components/PageLayout.vue";
 import { ROLE_LABELS, getSavedRole } from "./lib/app-config.js";
+import { useLanguage } from "./lib/language.js";
 
-const roleLabel = ref("Donator");
+const { t } = useLanguage();
+const roleLabel = ref(t("role.donator"));
+document.title = t("title.home");
 
 onMounted(() => {
   const savedRole = getSavedRole();
   if (savedRole && ROLE_LABELS[savedRole]) {
-    roleLabel.value = ROLE_LABELS[savedRole];
+    roleLabel.value = t(`role.${savedRole}`);
   }
 });
 </script>
 
 <template>
   <PageLayout
-    welcome-eyebrow="Thank you for being here"
-    welcome-title="Your generosity can change a life."
+    :welcome-eyebrow="t('home.welcomeEyebrow')"
+    :welcome-title="t('home.welcomeTitle')"
     welcome-title-id="home-title"
-    welcome-description="You are signed in to the RedPulse. Every donation
-      brings hope a little closer."
-    card-eyebrow="Login complete"
-    card-title="Welcome to RedPulse"
+    :welcome-description="t('home.welcomeDescription')"
+    :card-eyebrow="t('home.cardEyebrow')"
+    :card-title="t('home.cardTitle')"
     card-title-id="home-message"
-    card-description="This is a prototype home page. No account or session
-      data is stored."
+    :card-description="t('home.cardDescription')"
   >
-    <p class="role-note" aria-label="Signed in role">
-      Signed in as: <strong>{{ roleLabel }}</strong>
+    <p class="role-note" :aria-label="t('common.signedInRole')">
+      {{ t("home.signedIn") }} <strong>{{ roleLabel }}</strong>
     </p>
-    <a class="secondary-link" href="login.html">Return to login</a>
+    <a class="secondary-link" href="login.html">
+      {{ t("form.returnLogin") }}
+    </a>
   </PageLayout>
 </template>

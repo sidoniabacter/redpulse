@@ -10,6 +10,10 @@ test.beforeEach(async ({ page }) => {
       browserErrors.push(message.text());
     }
   });
+  await page.goto("/");
+  await page.evaluate(() => {
+    localStorage.setItem("redpulse_language", "en");
+  });
 });
 
 test.afterEach(() => {
@@ -26,13 +30,13 @@ test("the donor login links to admin and keeps its own role dropdown", async ({
 
   await expect(roleSelect).toBeVisible();
   await expect(
-    roleSelect.getByRole("option", { name: "Donator" }),
+    roleSelect.getByRole("option", { name: "Donor" }),
   ).toHaveCount(1);
   await expect(
-    roleSelect.getByRole("option", { name: "Pacient" }),
+    roleSelect.getByRole("option", { name: "Patient" }),
   ).toHaveCount(1);
   await expect(
-    roleSelect.getByRole("option", { name: "Apartinator" }),
+    roleSelect.getByRole("option", { name: "Relative" }),
   ).toHaveCount(1);
   await expect(
     roleSelect.getByRole("option", { name: /admin/i }),
@@ -82,6 +86,32 @@ test("labels admin sign-in as a demo prototype", async ({ page }) => {
   await expect(page.locator(".login-notice")).toContainText(
     "no credentials are sent to a server",
   );
+});
+
+test("localizes admin login validation and demo toggle in Romanian", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.locator("#language-select").selectOption("ro");
+  await page.goto("/admin-login.html");
+
+  await page.locator("#admin-login-form").evaluate((form) =>
+    form.requestSubmit(),
+  );
+  await expect(page.locator("#email-error")).toHaveText(
+    "Introdu adresa de e-mail.",
+  );
+
+  await page
+    .getByRole("button", {
+      name: "Afișează contul demonstrativ de administrator",
+    })
+    .click();
+  await expect(
+    page.getByRole("button", {
+      name: "Ascunde contul demonstrativ de administrator",
+    }),
+  ).toBeVisible();
 });
 
 test("the admin page has no role dropdown", async ({ page }) => {

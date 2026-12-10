@@ -7,12 +7,15 @@ Update it at the end of a work session. Delete what is finished.
 
 ## In progress
 
-- 2026-12-07: Public landing page now serves from `/` and provides
-  preselected Donor, Patient, and Relative login links plus Admin sign-in.
-  The signed-in welcome page is `home.html`; desktop and phone layouts are
-  in `docs/mockups/redpulse.excalidraw`. Build and all 29 Playwright tests
-  pass. `bin/check.cmd` static checks pass; its Docker browser check could
-  not run because Docker Desktop is unavailable.
+- None.
+
+## Current behavior
+
+- The public landing page offers Donor, Patient, Relative, and Admin sign-in.
+  Romanian is the default language; the landing-page RO/EN selector saves the
+  preference for all current pages. Desktop and phone mockups are in
+  `docs/mockups/redpulse.excalidraw`. The build, 32 Playwright tests, and
+  `bin/check.cmd` pass.
 
 - 2026-12-07 session, Pages/verification fixes (commit 2a2e5c8): moved
   google38514f9b28a15b2f.html and favicon.svg into public/ (Vite copies

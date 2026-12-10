@@ -1,36 +1,51 @@
 <template>
   <main class="landing-page">
     <header class="site-header">
-      <a class="brand" href="./" aria-label="RedPulse home">
+      <a class="brand" href="./" :aria-label="t('brand.home')">
         <span class="brand-mark" aria-hidden="true">
           <i class="bi bi-heart-pulse-fill"></i>
         </span>
         <span>RedPulse</span>
       </a>
-      <a class="admin-link" href="admin-login.html">
-        <i class="bi bi-shield-lock" aria-hidden="true"></i>
-        Admin sign in
-      </a>
+      <div class="header-actions">
+        <label class="sr-only" for="language-select">
+          {{ t("language.label") }}
+        </label>
+        <select
+          id="language-select"
+          class="language-select"
+          :aria-label="t('language.label')"
+          :value="language"
+          @change="changeLanguage($event.target.value)"
+        >
+          <option value="ro">RO</option>
+          <option value="en">EN</option>
+        </select>
+        <a class="admin-link" href="admin-login.html">
+          <i class="bi bi-shield-lock" aria-hidden="true"></i>
+          <span class="admin-link-label">
+            {{ t("landing.adminSignIn") }}
+          </span>
+        </a>
+      </div>
     </header>
 
     <section class="landing-content" aria-labelledby="landing-title">
-      <p class="eyebrow">Give blood. Give life.</p>
-      <h1 id="landing-title">Every drop can make a difference.</h1>
-      <p class="landing-intro">
-        Choose how you would like to connect with the RedPulse community.
-      </p>
+      <p class="eyebrow">{{ t("landing.eyebrow") }}</p>
+      <h1 id="landing-title">{{ t("landing.title") }}</h1>
+      <p class="landing-intro">{{ t("landing.intro") }}</p>
 
-      <nav class="role-grid" aria-label="Choose how to sign in">
+      <nav class="role-grid" :aria-label="t('landing.navLabel')">
         <a class="role-card" href="login.html?role=donator">
           <span class="role-icon" aria-hidden="true">
             <i class="bi bi-heart-pulse"></i>
           </span>
-          <span class="role-title">Donor</span>
+          <span class="role-title">{{ t("landing.donor") }}</span>
           <span class="role-description">
-            Help patients by giving blood when you can.
+            {{ t("landing.donorDescription") }}
           </span>
           <span class="role-action">
-            Continue as a donor
+            {{ t("landing.continueDonor") }}
             <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </span>
         </a>
@@ -39,12 +54,12 @@
           <span class="role-icon" aria-hidden="true">
             <i class="bi bi-person-heart"></i>
           </span>
-          <span class="role-title">Patient</span>
+          <span class="role-title">{{ t("landing.patient") }}</span>
           <span class="role-description">
-            Find support from generous blood donors.
+            {{ t("landing.patientDescription") }}
           </span>
           <span class="role-action">
-            Continue as a patient
+            {{ t("landing.continuePatient") }}
             <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </span>
         </a>
@@ -53,12 +68,12 @@
           <span class="role-icon" aria-hidden="true">
             <i class="bi bi-people"></i>
           </span>
-          <span class="role-title">Relative</span>
+          <span class="role-title">{{ t("landing.relative") }}</span>
           <span class="role-description">
-            Support a patient and help coordinate their request.
+            {{ t("landing.relativeDescription") }}
           </span>
           <span class="role-action">
-            Continue as a relative
+            {{ t("landing.continueRelative") }}
             <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </span>
         </a>
@@ -66,8 +81,20 @@
     </section>
 
     <footer class="site-footer">
-      <span>RedPulse · Making every donation count</span>
-      <span>Together, we can help save lives.</span>
+      <span>{{ t("landing.footerBrand") }}</span>
+      <span>{{ t("common.footerNote") }}</span>
     </footer>
   </main>
 </template>
+
+<script setup>
+import { useLanguage } from "./lib/language.js";
+
+const { language, setLanguage, t } = useLanguage();
+document.title = t("title.landing");
+
+function changeLanguage(nextLanguage) {
+  setLanguage(nextLanguage);
+  document.title = t("title.landing");
+}
+</script>

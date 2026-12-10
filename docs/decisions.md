@@ -356,3 +356,17 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
 - Why: The site root should be the general entry point on Vite and GitHub Pages while preserving the signed-in welcome behavior. The cost is maintaining a separate signed-in page and role-prefill behavior.
 
 - Rejected: Redirecting the root to login, because that hides the public landing page; reusing index.html after login, because it would return users to the role choices; creating separate login pages per role, because the existing login form supports all three.
+
+## 2026-12-10: Shared language module name
+
+- Decision: Name the shared translations and language-preference module `src/lib/language.js`.
+- Why: `language.js` is easier to recognize than the shorthand `i18n.js` and describes the module’s purpose. The cost is that the name is broad, though its location under `src/lib/` provides context.
+- Rejected:
+  - `lgButton` or `language-button.js`: these imply a UI component, but the file contains shared translation and preference logic; the dropdown is in `src/Index.vue`.
+  - `localization.js`: considered, but `language.js` was preferred as the simpler name.
+
+## 2026-12-10: Project-wide language preference
+
+- Decision: Default the app to Romanian, offer RO/EN selection on the landing page, and persist the choice across all current pages.
+- Why: Users can use the project in either language without repeating their choice on each page. The cost is maintaining translations across pages; changing the choice requires returning to the landing page.
+- Rejected: Translating only the landing page, because the requested language choice should apply throughout the project.
