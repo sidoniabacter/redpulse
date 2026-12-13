@@ -78,6 +78,7 @@ function toggleRequest(id) {
 
     <div class="donor-content-grid">
       <section
+        id="matched-requests"
         class="matched-request-list"
         :aria-label="t('dashboard.requests')"
       >

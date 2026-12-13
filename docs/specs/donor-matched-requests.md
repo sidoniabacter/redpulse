@@ -20,7 +20,8 @@ in a responsive dashboard.
 ## Behavior
 
 - [ ] Opening `#/donor` while signed in as a donor shows the matched-requests
-      dashboard.
+      dashboard with Home selected in navigation.
+- [ ] Requests navigation scrolls to the matched-request list.
 - [ ] On desktop, the dashboard shows the top bar, side navigation, blood
       group and distance filters, request cards, and nearby-center panel.
 - [ ] Changing the blood group or distance filter updates the visible

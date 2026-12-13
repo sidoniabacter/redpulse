@@ -40,6 +40,28 @@ test("donor mockup filters matched requests and opens request details", async ({
   await expect(centerDistances).toHaveCount(2);
 });
 
+test("donor opens on Home and Requests jumps to the request list", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "donator");
+  });
+  await page.goto("/#/donor");
+
+  const sidebar = page.locator(".mockup-sidebar nav");
+  const homeLink = sidebar.getByRole("link", { name: "Home" });
+  const requestsLink = sidebar.getByRole("link", { name: "Requests" });
+
+  await expect(homeLink).toHaveClass(/active/);
+  await expect(requestsLink).not.toHaveClass(/active/);
+  await requestsLink.click();
+  await expect(page.locator("#matched-requests")).toBeInViewport();
+  await expect(requestsLink).toHaveClass(/active/);
+
+  await homeLink.click();
+  await expect(homeLink).toHaveClass(/active/);
+});
+
 test("dashboard language selector updates the whole mockup screen", async ({
   page,
 }) => {
@@ -133,7 +155,42 @@ test("patient and donor mockups fit phone and desktop widths", async ({
   await expect(
     page.getByRole("heading", { name: "Matched requests for you" }),
   ).toBeVisible();
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          document.documentElement.scrollWidth <=
+          document.documentElement.clientWidth,
+      ),
+    )
+    .toBe(true);
+  await expect
+    .poll(() =>
+      page.locator(".donor-content-grid").evaluate(
+        (element) =>
+          getComputedStyle(element).gridTemplateColumns.split(" ").length,
+      ),
+    )
+    .toBe(1);
+
   await page.setViewportSize({ width: 1280, height: 900 });
   await expect(page.locator(".mockup-sidebar")).toBeVisible();
   await expect(page.locator(".donor-content-grid")).toBeVisible();
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          document.documentElement.scrollWidth <=
+          document.documentElement.clientWidth,
+      ),
+    )
+    .toBe(true);
+  await expect
+    .poll(() =>
+      page.locator(".donor-content-grid").evaluate(
+        (element) =>
+          getComputedStyle(element).gridTemplateColumns.split(" ").length,
+      ),
+    )
+    .toBe(2);
 });

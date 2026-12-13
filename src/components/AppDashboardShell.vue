@@ -1,6 +1,6 @@
 <script setup>
 import "../../css/mockup-dashboard.css";
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import { RouterLink, useRoute, useRouter } from "vue-router";
 import { clearAuth } from "../lib/app-config.js";
 import { useLanguage } from "../lib/language.js";
@@ -12,14 +12,13 @@ const props = defineProps({
 const route = useRoute();
 const router = useRouter();
 const { language, setLanguage, t } = useLanguage();
+const activeAnchor = ref(null);
 const baseRoute = computed(() => {
   if (props.role === "donator") return "/donor";
   if (props.role === "apartinator") return "/relative";
   return "/patient";
 });
-const activeKey = computed(() =>
-  props.role === "donator" ? "requests" : "home",
-);
+const activeKey = "home";
 const navItems = computed(() => {
   if (props.role === "donator") {
     return [
@@ -32,7 +31,7 @@ const navItems = computed(() => {
       {
         key: "requests",
         label: t("dashboard.requests"),
-        href: "/donor",
+        href: "#matched-requests",
         icon: "bi-droplet",
       },
       {
@@ -88,21 +87,23 @@ const mobileNavItems = computed(() => {
 
 function isActive(item) {
   if (item.href === baseRoute.value) {
-    return item.key === activeKey.value;
+    return item.key === activeKey && activeAnchor.value === null;
   }
   return item.href.startsWith("#")
-    ? route.hash === item.href
+    ? activeAnchor.value === item.href
     : route.path === item.href;
 }
 
 function handleNavigation(event, href) {
   if (href.startsWith("#")) {
     event.preventDefault();
+    activeAnchor.value = href;
     document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
     return;
   }
 
   event.preventDefault();
+  activeAnchor.value = null;
   router.push(href);
 }
 </script>
