@@ -395,3 +395,11 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
 - Rejected:
   - A single screen with a role selector: separate routes better match the role-specific pages.
   - Server-backed requests and authentication: outside the current client-side prototype’s scope.
+
+## 2026-12-13: Separate role Home and Requests pages
+
+- Decision: Give each role a dedicated Home route (`#/donor`, `#/patient`, `#/relative`) and keep its full Requests screen at the corresponding `/requests` route; Patient and Relative share one Home overview.
+
+- Why: Each role gets a useful landing page while the mockup-based request workflows remain available. The cost is maintaining extra routes, localized UI, and tests; existing patient and relative root links now open Home.
+
+- Rejected: Keeping the request panel as Home and making Requests only scroll to it, because Home and Requests would not be distinct destinations.
