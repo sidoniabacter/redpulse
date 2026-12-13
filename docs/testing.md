@@ -49,8 +49,8 @@ processed. To check the login prototype manually:
    the value stays unchanged and its visibility toggles.
 11. On the donor dashboard, filter by blood group and distance, expand a
    request, and reveal the additional demo center.
-12. On the patient and relative dashboards, edit the active request, view the
-   donor response, and close the request.
+12. On patient and relative Home, confirm the active-request and donor
+   response summaries appear, then open Requests to edit or close it.
 13. Confirm donor login opens Home, its overview uses demo data, and Requests
    opens the matched-requests mockup screen.
 14. At 375 px, confirm the dashboard side navigation is replaced with the

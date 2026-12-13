@@ -15,14 +15,14 @@ document.title = t("dashboard.donorHomeTitle");
 
 <template>
   <AppDashboardShell role="donator">
-    <div class="donor-home-page">
-      <header class="donor-home-hero">
-        <div class="donor-home-copy">
-          <p class="donor-home-eyebrow">
+    <div class="dashboard-home-page">
+      <header class="dashboard-home-hero">
+        <div class="dashboard-home-copy">
+          <p class="dashboard-home-eyebrow">
             {{ t("dashboard.donorHomeEyebrow") }}
           </p>
           <h1>{{ t("dashboard.donorHomeTitle") }}</h1>
-          <p class="donor-home-intro">
+          <p class="dashboard-home-intro">
             {{ t("dashboard.donorHomeIntro") }}
           </p>
           <RouterLink class="mockup-button primary" to="/donor/requests">
@@ -30,26 +30,26 @@ document.title = t("dashboard.donorHomeTitle");
             {{ t("dashboard.browseRequests") }}
           </RouterLink>
         </div>
-        <div class="donor-home-art" aria-hidden="true">
-          <span class="donor-home-art-ring">
+        <div class="dashboard-home-art" aria-hidden="true">
+          <span class="dashboard-home-art-ring">
             <i class="bi bi-heart-pulse"></i>
           </span>
         </div>
       </header>
 
-      <div class="donor-home-grid">
+      <div class="dashboard-home-grid">
         <section
-          class="donor-home-card donor-home-matches"
+          class="dashboard-home-card dashboard-home-count-card"
           aria-labelledby="donor-home-matches-title"
         >
-          <span class="donor-home-card-icon" aria-hidden="true">
+          <span class="dashboard-home-card-icon" aria-hidden="true">
             <i class="bi bi-droplet-half"></i>
           </span>
-          <p id="donor-home-matches-title" class="donor-home-card-label">
+          <p id="donor-home-matches-title" class="dashboard-home-card-label">
             {{ t("dashboard.openRequests") }}
           </p>
           <strong>{{ openRequestCount }}</strong>
-          <p class="donor-home-card-copy">
+          <p class="dashboard-home-card-copy">
             {{ t("dashboard.openRequestsHint") }}
           </p>
           <RouterLink class="mockup-button" to="/donor/requests">
@@ -59,19 +59,19 @@ document.title = t("dashboard.donorHomeTitle");
 
         <section
           id="nearby-centers"
-          class="donor-home-card donor-home-center"
+          class="dashboard-home-card dashboard-home-center"
           aria-labelledby="donor-home-center-title"
         >
-          <span class="donor-home-card-icon" aria-hidden="true">
+          <span class="dashboard-home-card-icon" aria-hidden="true">
             <i class="bi bi-geo-alt"></i>
           </span>
-          <p class="donor-home-card-label">
+          <p class="dashboard-home-card-label">
             {{ t("dashboard.nearestCenter") }}
           </p>
           <h2 id="donor-home-center-title">
             {{ t("dashboard.centerDistance") }}
           </h2>
-          <p class="donor-home-card-copy">
+          <p class="dashboard-home-card-copy">
             {{ t("dashboard.chooseCenter") }}
           </p>
           <RouterLink class="mockup-button" to="/donor/requests">
@@ -80,7 +80,7 @@ document.title = t("dashboard.donorHomeTitle");
         </section>
       </div>
 
-      <aside class="donor-home-note">
+      <aside class="dashboard-home-note">
         <i class="bi bi-heart-pulse" aria-hidden="true"></i>
         <div>
           <h2>{{ t("dashboard.donorHomeNextStep") }}</h2>

@@ -175,6 +175,14 @@ const messages = {
     "dashboard.donorHomeSafety":
       "Review a request, then confirm your eligibility with medical staff.",
     "dashboard.nearestCenter": "Nearby donation center",
+    "dashboard.patientHomeTitle": "Your request, at a glance",
+    "dashboard.relativeHomeTitle": "The patient's request, at a glance",
+    "dashboard.patientHomeIntro":
+      "Track request progress, donor interest, and the next step from one place.",
+    "dashboard.relativeHomeIntro":
+      "Follow the patient's request, updates, and next steps in one place.",
+    "dashboard.homeRequestLabel": "Request overview",
+    "dashboard.viewMyRequest": "View my request",
     "dashboard.donorTitle": "Matched requests for you",
     "dashboard.donorSubtitle":
       "Suggested matches · final eligibility is confirmed at the donation center.",
@@ -410,6 +418,14 @@ const messages = {
     "dashboard.donorHomeSafety":
       "Consultă o cerere, apoi confirmă eligibilitatea cu personalul medical.",
     "dashboard.nearestCenter": "Centru de donare apropiat",
+    "dashboard.patientHomeTitle": "Cererea ta, pe scurt",
+    "dashboard.relativeHomeTitle": "Cererea pacientului, pe scurt",
+    "dashboard.patientHomeIntro":
+      "Urmărește progresul cererii, interesul donatorilor și pașii următori într-un singur loc.",
+    "dashboard.relativeHomeIntro":
+      "Urmărește cererea pacientului, actualizările și pașii următori într-un singur loc.",
+    "dashboard.homeRequestLabel": "Rezumatul cererii",
+    "dashboard.viewMyRequest": "Vezi cererea mea",
     "dashboard.donorTitle": "Cereri potrivite pentru tine",
     "dashboard.donorSubtitle":
       "Recomandări orientative · confirmă compatibilitatea la centrul de donare.",

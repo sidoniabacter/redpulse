@@ -13,6 +13,7 @@ import RecoveryView from "./views/RecoveryView.vue";
 import RecoverySentView from "./views/RecoverySentView.vue";
 import DonorHomeView from "./views/DonorHomeView.vue";
 import DonorDashboardView from "./views/DonorDashboardView.vue";
+import PatientRelativeHomeView from "./views/PatientRelativeHomeView.vue";
 import PatientDashboardView from "./views/PatientDashboardView.vue";
 import RelativeDashboardView from "./views/RelativeDashboardView.vue";
 import { getAuth } from "./lib/app-config.js";
@@ -31,8 +32,18 @@ const router = createRouter({
     { path: "/recovery-sent", component: RecoverySentView },
     { path: "/donor", component: DonorHomeView },
     { path: "/donor/requests", component: DonorDashboardView },
-    { path: "/patient", component: PatientDashboardView },
-    { path: "/relative", component: RelativeDashboardView },
+    {
+      path: "/patient",
+      component: PatientRelativeHomeView,
+      props: { role: "pacient" },
+    },
+    { path: "/patient/requests", component: PatientDashboardView },
+    {
+      path: "/relative",
+      component: PatientRelativeHomeView,
+      props: { role: "apartinator" },
+    },
+    { path: "/relative/requests", component: RelativeDashboardView },
     { path: "/admin-requests", component: AdminHomeView },
   ],
 });
@@ -41,7 +52,9 @@ const roleRoutes = {
   "/donor": "donator",
   "/donor/requests": "donator",
   "/patient": "pacient",
+  "/patient/requests": "pacient",
   "/relative": "apartinator",
+  "/relative/requests": "apartinator",
 };
 
 router.beforeEach((to) => {

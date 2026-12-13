@@ -59,7 +59,7 @@ const navItems = computed(() => {
     {
       key: "requests",
       label: t("dashboard.requests"),
-      href: "#my-request",
+      href: `${baseRoute.value}/requests`,
       icon: "bi-file-earmark-medical",
     },
     {

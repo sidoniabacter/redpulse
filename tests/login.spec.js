@@ -104,8 +104,10 @@ test("language selection persists and translates every project page", async ({
     ["#/home", "Bun venit la RedPulse"],
     ["#/donor", "Următoarea ta donație începe aici"],
     ["#/donor/requests", "Cereri potrivite pentru tine"],
-    ["#/patient", "Cererea mea"],
-    ["#/relative", "Cererea mea"],
+    ["#/patient", "Cererea ta, pe scurt"],
+    ["#/patient/requests", "Cererea mea"],
+    ["#/relative", "Cererea pacientului, pe scurt"],
+    ["#/relative/requests", "Cererea mea"],
     ["#/admin-login", "Autentificare ca administrator"],
     ["#/admin-home", "Bun venit în zona personalului"],
     ["#/signup", "Creează un cont"],
@@ -118,7 +120,9 @@ test("language selection persists and translates every project page", async ({
     "#/donor": "donator",
     "#/donor/requests": "donator",
     "#/patient": "pacient",
+    "#/patient/requests": "pacient",
     "#/relative": "apartinator",
+    "#/relative/requests": "apartinator",
   };
 
   for (const [path, heading] of romanianPages) {
@@ -149,8 +153,10 @@ test("language selection persists and translates every project page", async ({
     ["#/home", "Welcome to RedPulse"],
     ["#/donor", "Your next donation starts here"],
     ["#/donor/requests", "Matched requests for you"],
-    ["#/patient", "My request"],
-    ["#/relative", "My request"],
+    ["#/patient", "Your request, at a glance"],
+    ["#/patient/requests", "My request"],
+    ["#/relative", "The patient's request, at a glance"],
+    ["#/relative/requests", "My request"],
     ["#/admin-login", "Sign in as administrator"],
     ["#/admin-home", "Welcome to the staff area"],
     ["#/signup", "Create an account"],
@@ -334,16 +340,18 @@ test("signs in as a donor and returns to login from the dashboard", async ({
 test("routes patient and relative logins to their matching dashboards", async ({
   page,
 }) => {
-  for (const { email, role, route } of [
+  for (const { email, role, route, heading } of [
     {
       email: "pacient@redpulse.test",
       role: "pacient",
       route: "patient",
+      heading: "Your request, at a glance",
     },
     {
       email: "APARTINATOR@RedPulse.Test",
       role: "apartinator",
       route: "relative",
+      heading: "The patient's request, at a glance",
     },
   ]) {
     await page.goto("/#\/login");
@@ -354,7 +362,7 @@ test("routes patient and relative logins to their matching dashboards", async ({
 
     await expect(page).toHaveURL(new RegExp(`#\\/${route}$`));
     await expect(
-      page.getByRole("heading", { name: "My request" }),
+      page.getByRole("heading", { name: heading }),
     ).toBeVisible();
     await page.getByRole("link", { name: "Sign out" }).click();
     await expect(page).toHaveURL(/#\/login$/);
@@ -374,7 +382,7 @@ test("sends users to the selected role dashboard after signing in", async ({
 
   await expect(page).toHaveURL(/#\/patient$/);
   await expect(
-    page.getByRole("heading", { name: "My request" }),
+    page.getByRole("heading", { name: "Your request, at a glance" }),
   ).toBeVisible();
   await expect(page.locator(".mockup-profile")).toContainText(
     "Patient · Profile",

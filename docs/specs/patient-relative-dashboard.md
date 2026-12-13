@@ -20,8 +20,12 @@ activity, and donor responses in a responsive dashboard.
 
 ## Behavior
 
-- [ ] Opening `#/patient` as a patient or `#/relative` as a relative shows
-      the shared request dashboard.
+- [ ] Opening `#/patient` or `#/relative` shows the matching Home overview
+      with a summary of the active request, activity, and donor response.
+- [ ] The Home overview links to the shared request panel at
+      `#/patient/requests` or `#/relative/requests`.
+- [ ] Opening the role-specific `/requests` route shows the shared request
+      dashboard.
 - [ ] On desktop, the dashboard shows the active request and progress,
       recent activity, and donor response panels.
 - [ ] The patient can edit the active request; saving updates its blood group,

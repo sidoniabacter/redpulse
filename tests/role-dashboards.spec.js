@@ -56,13 +56,14 @@ test("donor Home previews activity and links to matched requests", async ({
   await expect(
     page.getByRole("heading", { name: "Your next donation starts here" }),
   ).toBeVisible();
-  await expect(page.locator(".donor-home-matches > strong")).toHaveText("2");
+  await expect(page.locator(".dashboard-home-count-card > strong"))
+    .toHaveText("2");
   await expect(homeLink).toHaveClass(/active/);
   await expect(requestsLink).not.toHaveClass(/active/);
   await expect(page.locator(".mockup-sidebar")).toBeVisible();
   await expect
     .poll(() =>
-      page.locator(".donor-home-grid").evaluate(
+      page.locator(".dashboard-home-grid").evaluate(
         (element) =>
           getComputedStyle(element).gridTemplateColumns.split(" ").length,
       ),
@@ -85,7 +86,7 @@ test("donor Home previews activity and links to matched requests", async ({
     .toBe(true);
   await expect
     .poll(() =>
-      page.locator(".donor-home-grid").evaluate(
+      page.locator(".dashboard-home-grid").evaluate(
         (element) =>
           getComputedStyle(element).gridTemplateColumns.split(" ").length,
       ),
@@ -135,7 +136,7 @@ test("patient mockup edits request details and shows a donor response", async ({
   await page.evaluate(() => {
     sessionStorage.setItem("redpulse_auth", "pacient");
   });
-  await page.goto("/#/patient");
+  await page.goto("/#/patient/requests");
   await expect(
     page.getByRole("heading", { name: "My request" }),
   ).toBeVisible();
@@ -151,6 +152,89 @@ test("patient mockup edits request details and shows a donor response", async ({
   await expect(page.getByText(/The donor is interested/)).toBeVisible();
   await page.getByRole("button", { name: "Close request" }).click();
   await expect(page.getByText("This request is closed.")).toBeVisible();
+});
+
+test("patient and relative Home summaries link to their request panels", async ({
+  page,
+}) => {
+  for (const { role, homeRoute, requestRoute, title } of [
+    {
+      role: "pacient",
+      homeRoute: "patient",
+      requestRoute: "patient/requests",
+      title: "Your request, at a glance",
+    },
+    {
+      role: "apartinator",
+      homeRoute: "relative",
+      requestRoute: "relative/requests",
+      title: "The patient's request, at a glance",
+    },
+  ]) {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.evaluate((authRole) => {
+      sessionStorage.setItem("redpulse_auth", authRole);
+    }, role);
+    await page.goto(`/#/${homeRoute}`);
+    await expect(page.getByRole("heading", { name: title })).toBeVisible();
+    await expect(
+      page.getByRole("region", { name: "Request overview" }),
+    ).toContainText("Active request · A+");
+    await expect(
+      page.getByRole("region", { name: "A donor viewed your request." }),
+    ).toContainText("Interested donor");
+    await expect(page.locator(".mockup-bottom-nav a.active")).toHaveText(
+      "Home",
+    );
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            document.documentElement.scrollWidth <=
+            document.documentElement.clientWidth,
+        ),
+      )
+      .toBe(true);
+    await expect
+      .poll(() =>
+        page.locator(".dashboard-home-grid").evaluate(
+          (element) =>
+            getComputedStyle(element).gridTemplateColumns.split(" ").length,
+        ),
+      )
+      .toBe(1);
+
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await expect(page.locator(".mockup-sidebar")).toBeVisible();
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            document.documentElement.scrollWidth <=
+            document.documentElement.clientWidth,
+        ),
+      )
+      .toBe(true);
+    await expect
+      .poll(() =>
+        page.locator(".mockup-sidebar nav a.active").first().innerText(),
+      )
+      .toBe("Home");
+    await expect
+      .poll(() =>
+        page.locator(".dashboard-home-grid").evaluate(
+          (element) =>
+            getComputedStyle(element).gridTemplateColumns.split(" ").length,
+        ),
+      )
+      .toBe(2);
+
+    await page.getByRole("link", { name: "View my request" }).first().click();
+    await expect(page).toHaveURL(new RegExp(`#\\/${requestRoute}$`));
+    await expect(
+      page.getByRole("heading", { name: "My request" }),
+    ).toBeVisible();
+  }
 });
 
 test("admin dashboard filters and closes requests", async ({ page }) => {
@@ -173,7 +257,7 @@ test("patient and donor mockups fit phone and desktop widths", async ({
   await page.evaluate(() => {
     sessionStorage.setItem("redpulse_auth", "apartinator");
   });
-  await page.goto("/#/relative");
+  await page.goto("/#/relative/requests");
   await expect(
     page.getByRole("heading", { name: "My request" }),
   ).toBeVisible();
