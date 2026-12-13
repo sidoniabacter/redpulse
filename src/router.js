@@ -11,6 +11,7 @@ import SignupView from "./views/SignupView.vue";
 import SignupSuccessView from "./views/SignupSuccessView.vue";
 import RecoveryView from "./views/RecoveryView.vue";
 import RecoverySentView from "./views/RecoverySentView.vue";
+import DonorHomeView from "./views/DonorHomeView.vue";
 import DonorDashboardView from "./views/DonorDashboardView.vue";
 import PatientDashboardView from "./views/PatientDashboardView.vue";
 import RelativeDashboardView from "./views/RelativeDashboardView.vue";
@@ -28,7 +29,8 @@ const router = createRouter({
     { path: "/signup-success", component: SignupSuccessView },
     { path: "/recovery", component: RecoveryView },
     { path: "/recovery-sent", component: RecoverySentView },
-    { path: "/donor", component: DonorDashboardView },
+    { path: "/donor", component: DonorHomeView },
+    { path: "/donor/requests", component: DonorDashboardView },
     { path: "/patient", component: PatientDashboardView },
     { path: "/relative", component: RelativeDashboardView },
     { path: "/admin-requests", component: AdminHomeView },
@@ -37,6 +39,7 @@ const router = createRouter({
 
 const roleRoutes = {
   "/donor": "donator",
+  "/donor/requests": "donator",
   "/patient": "pacient",
   "/relative": "apartinator",
 };

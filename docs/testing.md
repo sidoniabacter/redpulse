@@ -51,7 +51,9 @@ processed. To check the login prototype manually:
    request, and reveal the additional demo center.
 12. On the patient and relative dashboards, edit the active request, view the
    donor response, and close the request.
-13. At 375 px, confirm the dashboard side navigation is replaced with the
+13. Confirm donor login opens Home, its overview uses demo data, and Requests
+   opens the matched-requests mockup screen.
+14. At 375 px, confirm the dashboard side navigation is replaced with the
    bottom navigation and the page has no horizontal overflow. At 1280 px,
    confirm the desktop sidebar and multi-panel layouts are visible.
 

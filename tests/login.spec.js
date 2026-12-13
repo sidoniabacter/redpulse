@@ -102,7 +102,8 @@ test("language selection persists and translates every project page", async ({
   const romanianPages = [
     ["#/login", "Autentifică-te în cont"],
     ["#/home", "Bun venit la RedPulse"],
-    ["#/donor", "Cereri potrivite pentru tine"],
+    ["#/donor", "Următoarea ta donație începe aici"],
+    ["#/donor/requests", "Cereri potrivite pentru tine"],
     ["#/patient", "Cererea mea"],
     ["#/relative", "Cererea mea"],
     ["#/admin-login", "Autentificare ca administrator"],
@@ -115,6 +116,7 @@ test("language selection persists and translates every project page", async ({
 
   const protectedRole = {
     "#/donor": "donator",
+    "#/donor/requests": "donator",
     "#/patient": "pacient",
     "#/relative": "apartinator",
   };
@@ -145,7 +147,8 @@ test("language selection persists and translates every project page", async ({
   const pages = [
     ["#/login", "Sign in to your account"],
     ["#/home", "Welcome to RedPulse"],
-    ["#/donor", "Matched requests for you"],
+    ["#/donor", "Your next donation starts here"],
+    ["#/donor/requests", "Matched requests for you"],
     ["#/patient", "My request"],
     ["#/relative", "My request"],
     ["#/admin-login", "Sign in as administrator"],
@@ -319,7 +322,7 @@ test("signs in as a donor and returns to login from the dashboard", async ({
 
   await expect(page).toHaveURL(/#\/donor$/);
   await expect(
-    page.getByRole("heading", { name: "Matched requests for you" }),
+    page.getByRole("heading", { name: "Your next donation starts here" }),
   ).toBeVisible();
   await page.getByRole("link", { name: "Sign out" }).click();
   await expect(page).toHaveURL(/#\/login$/);

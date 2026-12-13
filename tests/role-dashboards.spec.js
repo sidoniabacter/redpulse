@@ -13,8 +13,8 @@ test("donor mockup filters matched requests and opens request details", async ({
   await page.evaluate(() => {
     sessionStorage.setItem("redpulse_auth", "donator");
   });
-  await page.goto("/#/donor");
-  await expect(page).toHaveURL(/#\/donor$/);
+  await page.goto("/#/donor/requests");
+  await expect(page).toHaveURL(/#\/donor\/requests$/);
   await expect(
     page.getByRole("heading", { name: "Matched requests for you" }),
   ).toBeVisible();
@@ -40,9 +40,10 @@ test("donor mockup filters matched requests and opens request details", async ({
   await expect(centerDistances).toHaveCount(2);
 });
 
-test("donor opens on Home and Requests jumps to the request list", async ({
+test("donor Home previews activity and links to matched requests", async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.evaluate(() => {
     sessionStorage.setItem("redpulse_auth", "donator");
   });
@@ -52,14 +53,58 @@ test("donor opens on Home and Requests jumps to the request list", async ({
   const homeLink = sidebar.getByRole("link", { name: "Home" });
   const requestsLink = sidebar.getByRole("link", { name: "Requests" });
 
+  await expect(
+    page.getByRole("heading", { name: "Your next donation starts here" }),
+  ).toBeVisible();
+  await expect(page.locator(".donor-home-matches > strong")).toHaveText("2");
   await expect(homeLink).toHaveClass(/active/);
   await expect(requestsLink).not.toHaveClass(/active/);
-  await requestsLink.click();
-  await expect(page.locator("#matched-requests")).toBeInViewport();
-  await expect(requestsLink).toHaveClass(/active/);
+  await expect(page.locator(".mockup-sidebar")).toBeVisible();
+  await expect
+    .poll(() =>
+      page.locator(".donor-home-grid").evaluate(
+        (element) =>
+          getComputedStyle(element).gridTemplateColumns.split(" ").length,
+      ),
+    )
+    .toBe(2);
 
-  await homeLink.click();
-  await expect(homeLink).toHaveClass(/active/);
+  await page.setViewportSize({ width: 375, height: 812 });
+  await expect(page.locator(".mockup-bottom-nav")).toBeVisible();
+  await expect(page.locator(".mockup-bottom-nav a.active")).toHaveText(
+    "Home",
+  );
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          document.documentElement.scrollWidth <=
+          document.documentElement.clientWidth,
+      ),
+    )
+    .toBe(true);
+  await expect
+    .poll(() =>
+      page.locator(".donor-home-grid").evaluate(
+        (element) =>
+          getComputedStyle(element).gridTemplateColumns.split(" ").length,
+      ),
+    )
+    .toBe(1);
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.getByRole("link", { name: "Browse matched requests" }).first()
+    .click();
+  await expect(page).toHaveURL(/#\/donor\/requests$/);
+  await expect(
+    page.getByRole("heading", { name: "Matched requests for you" }),
+  ).toBeVisible();
+  await expect(requestsLink).toHaveClass(/active/);
+});
+
+test("donor requests route requires a donor session", async ({ page }) => {
+  await page.goto("/#/donor/requests");
+  await expect(page).toHaveURL(/#\/login$/);
 });
 
 test("dashboard language selector updates the whole mockup screen", async ({
@@ -68,7 +113,7 @@ test("dashboard language selector updates the whole mockup screen", async ({
   await page.evaluate(() => {
     sessionStorage.setItem("redpulse_auth", "donator");
   });
-  await page.goto("/#/donor");
+  await page.goto("/#/donor/requests");
 
   const language = page.locator(".mockup-language select");
   await language.selectOption("ro");
@@ -149,7 +194,7 @@ test("patient and donor mockups fit phone and desktop widths", async ({
   await page.evaluate(() => {
     sessionStorage.setItem("redpulse_auth", "donator");
   });
-  await page.goto("/#/donor");
+  await page.goto("/#/donor/requests");
   await page.setViewportSize({ width: 375, height: 812 });
   await expect(page.locator(".mockup-bottom-nav")).toBeVisible();
   await expect(

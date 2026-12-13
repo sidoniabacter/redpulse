@@ -14,10 +14,10 @@ Update it at the end of a work session. Delete what is finished.
   match their desktop and phone mockups. Donors get request filters/cards and
   an approximate nearby-center map; patient/relative routes share the active
   request, activity, and donor-response layout. Successful public demo login
-  now routes by role. Donor dashboard opens with Home selected, and Requests
-  scrolls to the request list. Demo data remains in memory. Vite build and all
-  38 Playwright tests pass; bin/check is green with six existing documentation
-  warnings.
+  now routes by role. Donor Home is a separate overview at `#/donor`, with the
+  mockup-matched requests page at `#/donor/requests`. Demo data remains in
+  memory. Vite build and all 39 Playwright tests pass; bin/check is green with
+  six existing documentation warnings.
 
 - 2026-12-10 session, two steps. (1) Reorganized src/ after the task-list
   reference project: the 9 page components moved from src/ into src/views/

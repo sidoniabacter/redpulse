@@ -23,8 +23,9 @@ TODO: one line per part: what it is responsible for.
   #/), LoginView (#/login), HomeView (#/home), AdminView (#/admin-login),
   AdminHomeView (#/admin-home), SignupView (#/signup),
   SignupSuccessView (#/signup-success), RecoveryView (#/recovery),
-  RecoverySentView (#/recovery-sent), DonorDashboardView (#/donor),
-  PatientDashboardView (#/patient), and RelativeDashboardView (#/relative).
+  RecoverySentView (#/recovery-sent), DonorHomeView (#/donor),
+  DonorDashboardView (#/donor/requests), PatientDashboardView (#/patient),
+  and RelativeDashboardView (#/relative).
   The patient and relative routes share the same request-panel design.
   The layout follows the task-list reference project (main.js + router.js +
   App.vue shell, views/ for pages, components/ for reusable pieces)
@@ -66,6 +67,8 @@ TODO: who calls whom, and through what (HTTP, a function call, a queue, a file).
   through the shared AuthForm, to #/recovery ("Ai uitat parola?"); each form
   navigates to its success route (#/signup-success, #/recovery-sent), which
   links back to #/login
+- Donor sign-in opens the donor overview at #/donor; its Requests navigation
+  opens the mockup-matched request screen at #/donor/requests
 - Each view imports its stylesheet; dashboard views share the responsive
   mockup shell and CSS
 - The landing page's language selector stores the choice in localStorage;

@@ -198,6 +198,169 @@
   font-size: 0.85rem;
 }
 
+.donor-home-page {
+  display: grid;
+  gap: 22px;
+}
+
+.donor-home-hero {
+  display: grid;
+  min-height: 250px;
+  grid-template-columns: minmax(0, 1.3fr) minmax(180px, 0.7fr);
+  align-items: center;
+  gap: 24px;
+  padding: clamp(24px, 4vw, 46px);
+  border: 1px solid color-mix(in srgb, var(--color-brand) 12%, white);
+  border-radius: 14px;
+  background:
+    radial-gradient(
+      circle at 84% 50%,
+      color-mix(in srgb, var(--color-brand-light) 35%, white),
+      transparent 31%
+    ),
+    var(--color-surface);
+}
+
+.donor-home-copy {
+  max-width: 620px;
+}
+
+.donor-home-eyebrow,
+.donor-home-card-label {
+  margin: 0;
+  color: var(--color-brand-dark);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.donor-home-hero h1 {
+  margin: 9px 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.donor-home-intro {
+  max-width: 480px;
+  margin: 0 0 20px;
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.donor-home-hero .mockup-button {
+  gap: 8px;
+  min-height: 44px;
+}
+
+.donor-home-art {
+  display: grid;
+  min-height: 180px;
+  place-items: center;
+}
+
+.donor-home-art-ring {
+  display: grid;
+  width: 150px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--color-brand) 15%, white);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-brand-light) 22%, white);
+  color: var(--color-brand);
+  font-size: 4rem;
+  box-shadow:
+    0 0 0 18px color-mix(in srgb, var(--color-brand-light) 10%, white),
+    0 0 0 38px color-mix(in srgb, var(--color-brand-light) 6%, white);
+}
+
+.donor-home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.donor-home-card {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  justify-items: start;
+  gap: 10px;
+  padding: 22px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.donor-home-card-icon {
+  display: grid;
+  width: 38px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-brand-light) 15%, white);
+  color: var(--color-brand-dark);
+  font-size: 1.1rem;
+}
+
+.donor-home-matches > strong {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 3.2rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.donor-home-card-copy {
+  margin: 0 0 4px;
+  color: var(--color-ink-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.donor-home-center h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.donor-home-card .mockup-button {
+  min-height: 40px;
+  margin-top: 4px;
+}
+
+.donor-home-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 18px 20px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--color-brand-light) 9%, white);
+  color: var(--color-brand-dark);
+}
+
+.donor-home-note > i {
+  margin-top: 2px;
+  font-size: 1.1rem;
+}
+
+.donor-home-note h2 {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.donor-home-note p {
+  margin: 5px 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
 .donor-filter-row {
   display: grid;
   grid-template-columns: minmax(180px, 250px) minmax(180px, 250px) auto 1fr;
@@ -676,6 +839,42 @@
 
   .mockup-page-heading h1 {
     font-size: 1.7rem;
+  }
+
+  .donor-home-hero {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 24px;
+  }
+
+  .donor-home-hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .donor-home-art {
+    min-height: 100px;
+  }
+
+  .donor-home-art-ring {
+    width: 78px;
+    font-size: 2rem;
+    box-shadow:
+      0 0 0 10px color-mix(in srgb, var(--color-brand-light) 10%, white),
+      0 0 0 21px color-mix(in srgb, var(--color-brand-light) 6%, white);
+  }
+
+  .donor-home-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .donor-home-card {
+    padding: 18px;
+  }
+
+  .donor-home-note {
+    padding: 16px;
   }
 
   .donor-filter-row {

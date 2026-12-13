@@ -31,7 +31,7 @@ const navItems = computed(() => {
       {
         key: "requests",
         label: t("dashboard.requests"),
-        href: "#matched-requests",
+        href: "/donor/requests",
         icon: "bi-droplet",
       },
       {

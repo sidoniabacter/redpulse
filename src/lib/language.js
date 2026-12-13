@@ -163,6 +163,18 @@ const messages = {
     "dashboard.notifications": "Notifications",
     "dashboard.profile": "Profile",
     "dashboard.logout": "Sign out",
+    "dashboard.donorHomeEyebrow": "Your donor dashboard",
+    "dashboard.donorHomeTitle": "Your next donation starts here",
+    "dashboard.donorHomeIntro":
+      "Explore nearby blood requests and take the next step when you are ready.",
+    "dashboard.browseRequests": "Browse matched requests",
+    "dashboard.openRequests": "Open requests",
+    "dashboard.openRequestsHint":
+      "Demo requests currently available to review.",
+    "dashboard.donorHomeNextStep": "A simple next step",
+    "dashboard.donorHomeSafety":
+      "Review a request, then confirm your eligibility with medical staff.",
+    "dashboard.nearestCenter": "Nearby donation center",
     "dashboard.donorTitle": "Matched requests for you",
     "dashboard.donorSubtitle":
       "Suggested matches · final eligibility is confirmed at the donation center.",
@@ -386,6 +398,18 @@ const messages = {
     "dashboard.notifications": "Notificări",
     "dashboard.profile": "Profil",
     "dashboard.logout": "Ieșire",
+    "dashboard.donorHomeEyebrow": "Panoul tău de donator",
+    "dashboard.donorHomeTitle": "Următoarea ta donație începe aici",
+    "dashboard.donorHomeIntro":
+      "Explorează cererile de sânge din apropiere și fă următorul pas când ești pregătit.",
+    "dashboard.browseRequests": "Vezi cererile potrivite",
+    "dashboard.openRequests": "Cereri deschise",
+    "dashboard.openRequestsHint":
+      "Cereri demonstrative disponibile pentru consultare.",
+    "dashboard.donorHomeNextStep": "Un pas simplu",
+    "dashboard.donorHomeSafety":
+      "Consultă o cerere, apoi confirmă eligibilitatea cu personalul medical.",
+    "dashboard.nearestCenter": "Centru de donare apropiat",
     "dashboard.donorTitle": "Cereri potrivite pentru tine",
     "dashboard.donorSubtitle":
       "Recomandări orientative · confirmă compatibilitatea la centrul de donare.",
