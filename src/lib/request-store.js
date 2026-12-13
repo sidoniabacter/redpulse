@@ -3,19 +3,26 @@ import { ref } from "vue";
 export const requests = ref([
   {
     id: 1,
-    patient: "Ana Popescu",
+    patient: "A.M.",
     bloodGroup: "A+",
-    hospital: "Spitalul Municipal",
+    hospital: "Spitalul Județean",
     units: 2,
     status: "Open",
+    distanceKm: 3.2,
+    urgent: true,
+    updated: "2 hours ago",
   },
   {
     id: 2,
-    patient: "Mihai Ionescu",
+    patient: "M.D.",
     bloodGroup: "0-",
-    hospital: "Institutul Clinic",
-    units: 3,
-    status: "Matched",
+    hospital: "Spitalul Municipal",
+    units: 1,
+    status: "Open",
+    distanceKm: 8,
+    urgent: false,
+    updated: "yesterday",
+    note: "A similar request was already marked as seen.",
   },
   {
     id: 3,
@@ -51,5 +58,12 @@ export function closeRequest(id) {
   const request = requests.value.find((item) => item.id === id);
   if (request) {
     request.status = "Closed";
+  }
+}
+
+export function updateRequest(id, changes) {
+  const request = requests.value.find((item) => item.id === id);
+  if (request) {
+    Object.assign(request, changes);
   }
 }

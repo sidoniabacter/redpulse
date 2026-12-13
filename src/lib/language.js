@@ -2,6 +2,7 @@ import { ref } from "vue";
 
 const LANGUAGE_STORAGE_KEY = "redpulse_language";
 const SUPPORTED_LANGUAGES = ["ro", "en"];
+const currentLanguage = ref(getLanguage());
 
 const messages = {
   en: {
@@ -153,6 +154,79 @@ const messages = {
     "home.cardDescription":
       "This is a prototype home page. No account or session data is stored.",
     "home.signedIn": "Signed in as:",
+    "dashboard.search": "Search requests, centers or people...",
+    "dashboard.help": "Help",
+    "dashboard.navLabel": "Dashboard navigation",
+    "dashboard.home": "Home",
+    "dashboard.requests": "Requests",
+    "dashboard.centers": "Centers",
+    "dashboard.notifications": "Notifications",
+    "dashboard.profile": "Profile",
+    "dashboard.logout": "Sign out",
+    "dashboard.donorTitle": "Matched requests for you",
+    "dashboard.donorSubtitle":
+      "Suggested matches · final eligibility is confirmed at the donation center.",
+    "dashboard.patientTitle": "My request",
+    "dashboard.patientSubtitle":
+      "Follow its progress and donor responses.",
+    "dashboard.group": "Blood group",
+    "dashboard.distance": "Distance",
+    "dashboard.allGroups": "All groups",
+    "dashboard.anyDistance": "Any distance",
+    "dashboard.applyFilters": "Apply filters",
+    "dashboard.newRequests": "{count} new requests",
+    "dashboard.requestFor": "Blood request {group}",
+    "dashboard.distanceKm": "Within {distance} km",
+    "dashboard.city": "Cluj-Napoca",
+    "dashboard.patient": "Patient",
+    "dashboard.unitsNeeded": "{count} units needed",
+    "dashboard.preliminaryMatch":
+      "Preliminary match — final checks happen at the center.",
+    "dashboard.seeRequest": "View request",
+    "dashboard.urgent": "Urgent",
+    "dashboard.nearbyCenters": "Nearby centers",
+    "dashboard.chooseCenter": "Choose a center for details and hours.",
+    "dashboard.approxMap": "Map · approximate location",
+    "dashboard.centerDistance": "Regional Center · 3.2 km",
+    "dashboard.viewCenters": "View all centers",
+    "dashboard.secondCenter": "Municipal Center · 8 km",
+    "dashboard.noMatches": "No requests match these filters.",
+    "dashboard.requestActive": "Active request · {group}",
+    "dashboard.createdToday": "Cluj-Napoca · created today",
+    "dashboard.waiting": "Waiting",
+    "dashboard.progress": "Request progress",
+    "dashboard.published": "Published",
+    "dashboard.seenBy": "Seen by {count} donors",
+    "dashboard.responses": "Responses",
+    "dashboard.editRequest": "Edit request",
+    "dashboard.closeRequest": "Close request",
+    "dashboard.recentActivity": "Recent activity",
+    "dashboard.activityAbout": "Updates about your request.",
+    "dashboard.donorSawRequest": "A donor viewed your request.",
+    "dashboard.todayTime": "Today · 14:32",
+    "dashboard.responsesDonors": "Responses and donors",
+    "dashboard.privacyNote":
+      "Contact details are shared only after you choose to continue.",
+    "dashboard.interestedDonor": "Interested donor",
+    "dashboard.donorGroup": "Declared group: A+",
+    "dashboard.confirmAtCenter": "Availability is confirmed at the center.",
+    "dashboard.viewResponse": "View response",
+    "dashboard.responseDetails":
+      "The donor is interested. Eligibility is confirmed by medical staff.",
+    "dashboard.requestClosed": "This request is closed.",
+    "dashboard.noPatientRequest": "There is no active request right now.",
+    "dashboard.medicalNote":
+      "Matching and eligibility are confirmed by medical staff.",
+    "dashboard.editTitle": "Edit my request",
+    "dashboard.saveChanges": "Save changes",
+    "dashboard.cancel": "Cancel",
+    "dashboard.patientName": "Patient initials",
+    "dashboard.hospital": "Hospital",
+    "dashboard.units": "Units needed",
+    "dashboard.mobileNav": "Mobile navigation",
+    "status.Open": "Open",
+    "status.Matched": "Matched",
+    "status.Closed": "Closed",
   },
   ro: {
     "title.landing": "RedPulse | Donează sânge. Oferă viață.",
@@ -303,6 +377,80 @@ const messages = {
     "home.cardDescription":
       "Aceasta este o pagină demonstrativă. Datele contului și ale sesiunii nu sunt salvate.",
     "home.signedIn": "Autentificat ca:",
+    "dashboard.search": "Caută cereri, centre sau persoane...",
+    "dashboard.help": "Ajutor",
+    "dashboard.navLabel": "Navigare în panou",
+    "dashboard.home": "Acasă",
+    "dashboard.requests": "Cereri",
+    "dashboard.centers": "Centre",
+    "dashboard.notifications": "Notificări",
+    "dashboard.profile": "Profil",
+    "dashboard.logout": "Ieșire",
+    "dashboard.donorTitle": "Cereri potrivite pentru tine",
+    "dashboard.donorSubtitle":
+      "Recomandări orientative · confirmă compatibilitatea la centrul de donare.",
+    "dashboard.patientTitle": "Cererea mea",
+    "dashboard.patientSubtitle":
+      "Urmărește progresul și răspunsurile donatorilor.",
+    "dashboard.group": "Grupa de sânge",
+    "dashboard.distance": "Distanță",
+    "dashboard.allGroups": "Toate grupele",
+    "dashboard.anyDistance": "Orice distanță",
+    "dashboard.applyFilters": "Aplică filtrele",
+    "dashboard.newRequests": "{count} cereri noi",
+    "dashboard.requestFor": "Cerere pentru sânge {group}",
+    "dashboard.distanceKm": "În {distance} km",
+    "dashboard.city": "Cluj-Napoca",
+    "dashboard.patient": "Pacient",
+    "dashboard.unitsNeeded": "{count} unități necesare",
+    "dashboard.preliminaryMatch":
+      "Potrivire preliminară — verificarea finală se face la centru.",
+    "dashboard.seeRequest": "Vezi cererea",
+    "dashboard.urgent": "Urgentă",
+    "dashboard.nearbyCenters": "Centre apropiate",
+    "dashboard.chooseCenter": "Alege un centru pentru detalii și program.",
+    "dashboard.approxMap": "Hartă · locație aproximativă",
+    "dashboard.centerDistance": "Centrul Regional · 3,2 km",
+    "dashboard.viewCenters": "Vezi toate centrele",
+    "dashboard.secondCenter": "Centrul Municipal · 8 km",
+    "dashboard.noMatches": "Nicio cerere nu corespunde filtrelor.",
+    "dashboard.requestActive": "Cerere activă · {group}",
+    "dashboard.createdToday": "Cluj-Napoca · creată astăzi",
+    "dashboard.waiting": "În așteptare",
+    "dashboard.progress": "Progresul cererii",
+    "dashboard.published": "Publicată",
+    "dashboard.seenBy": "Văzută de {count} donatori",
+    "dashboard.responses": "Răspuns",
+    "dashboard.editRequest": "Editează cererea",
+    "dashboard.closeRequest": "Închide cererea",
+    "dashboard.recentActivity": "Activitate recentă",
+    "dashboard.activityAbout": "Actualizări despre cererea ta.",
+    "dashboard.donorSawRequest": "Un donator a văzut cererea ta.",
+    "dashboard.todayTime": "Astăzi · 14:32",
+    "dashboard.responsesDonors": "Răspunsuri și donatori",
+    "dashboard.privacyNote":
+      "Datele de contact se partajează doar după ce alegi să continui.",
+    "dashboard.interestedDonor": "Donator interesat",
+    "dashboard.donorGroup": "Grupa declarată: A+",
+    "dashboard.confirmAtCenter":
+      "Eligibilitatea se confirmă la centrul de donare.",
+    "dashboard.viewResponse": "Vezi răspunsul",
+    "dashboard.responseDetails":
+      "Donatorul este interesat. Personalul medical confirmă eligibilitatea.",
+    "dashboard.requestClosed": "Această cerere este închisă.",
+    "dashboard.noPatientRequest": "Momentan nu există o cerere activă.",
+    "dashboard.medicalNote":
+      "Potrivirea și eligibilitatea se confirmă de personalul medical.",
+    "dashboard.editTitle": "Editează cererea mea",
+    "dashboard.saveChanges": "Salvează modificările",
+    "dashboard.cancel": "Anulează",
+    "dashboard.patientName": "Inițialele pacientului",
+    "dashboard.hospital": "Spital",
+    "dashboard.units": "Unități necesare",
+    "dashboard.mobileNav": "Navigare mobilă",
+    "status.Open": "Deschisă",
+    "status.Matched": "Potrivită",
+    "status.Closed": "Închisă",
   },
 };
 
@@ -329,8 +477,11 @@ export function translate(key, language = getLanguage(), replacements = {}) {
 }
 
 export function useLanguage() {
-  const language = ref(getLanguage());
-  document.documentElement.lang = language.value;
+  const savedLanguage = getLanguage();
+  if (currentLanguage.value !== savedLanguage) {
+    currentLanguage.value = savedLanguage;
+  }
+  document.documentElement.lang = currentLanguage.value;
 
   function setLanguage(nextLanguage) {
     if (!SUPPORTED_LANGUAGES.includes(nextLanguage)) {
@@ -338,13 +489,14 @@ export function useLanguage() {
     }
 
     window.localStorage.setItem(LANGUAGE_STORAGE_KEY, nextLanguage);
-    language.value = nextLanguage;
+    currentLanguage.value = nextLanguage;
     document.documentElement.lang = nextLanguage;
   }
 
   return {
-    language,
+    language: currentLanguage,
     setLanguage,
-    t: (key, replacements) => translate(key, language.value, replacements),
+    t: (key, replacements) =>
+      translate(key, currentLanguage.value, replacements),
   };
 }

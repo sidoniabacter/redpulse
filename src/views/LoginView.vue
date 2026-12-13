@@ -113,7 +113,12 @@ function submitLogin({ email, password }) {
 
   saveRole(selectedRole.value);
   setAuth(selectedRole.value);
-  router.push("/home");
+  const dashboardRoutes = {
+    donator: "/donor",
+    pacient: "/patient",
+    apartinator: "/relative",
+  };
+  router.push(dashboardRoutes[selectedRole.value] || "/home");
 }
 </script>
 

@@ -1,39 +1,54 @@
 <script setup>
-import StatusBadge from "./StatusBadge.vue";
+import { useLanguage } from "../lib/language.js";
 
 defineProps({
   request: { type: Object, required: true },
 });
 
-const emit = defineEmits(["accept", "remove"]);
+const emit = defineEmits(["view"]);
+const { t } = useLanguage();
 </script>
 
 <template>
-  <article class="request-card">
-    <div>
-      <h3>{{ request.patient }}</h3>
-      <p>{{ request.hospital }}</p>
-    </div>
-    <div class="request-meta">
-      <strong>{{ request.bloodGroup }}</strong>
-      <span>{{ request.units }} units</span>
-      <StatusBadge :status="request.status" />
-    </div>
-    <div class="request-actions">
+  <article class="matched-request-card">
+    <header class="matched-request-heading">
+      <div>
+        <h2>{{ t("dashboard.requestFor", { group: request.bloodGroup }) }}</h2>
+        <p>
+          {{ request.hospital }} · {{ t("dashboard.city") }} ·
+          {{ request.updated }}
+        </p>
+      </div>
+      <span
+        v-if="request.urgent"
+        class="urgency-badge"
+      >
+        {{ t("dashboard.urgent") }}
+      </span>
+      <span v-else class="distance-badge">
+        {{ t("dashboard.distanceKm", { distance: request.distanceKm }) }}
+      </span>
+    </header>
+    <p class="matched-request-summary">
+      {{ t("dashboard.patient") }}: {{ request.patient }} ·
+      {{ t("dashboard.unitsNeeded", { count: request.units }) }}
+    </p>
+    <p class="matched-request-note">
+      {{
+        request.note ||
+        t("dashboard.preliminaryMatch")
+      }}
+    </p>
+    <slot></slot>
+    <footer class="matched-request-footer">
       <button
         type="button"
-        class="dashboard-button primary"
-        @click="emit('accept', request.id)"
+        class="mockup-button"
+        :class="{ primary: request.urgent }"
+        @click="emit('view', request.id)"
       >
-        Accept
+        {{ t("dashboard.seeRequest") }}
       </button>
-      <button
-        type="button"
-        class="dashboard-button"
-        @click="emit('remove', request.id)"
-      >
-        Remove
-      </button>
-    </div>
+    </footer>
   </article>
 </template>

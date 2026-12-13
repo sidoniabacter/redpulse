@@ -22,28 +22,30 @@ TODO: one line per part: what it is responsible for.
   routes to the page components in src/views/ — IndexView (the landing at
   #/), LoginView (#/login), HomeView (#/home), AdminView (#/admin-login),
   AdminHomeView (#/admin-home), SignupView (#/signup),
-  SignupSuccessView (#/signup-success), RecoveryView (#/recovery) and
-  RecoverySentView (#/recovery-sent) — each holding its page-specific copy.
+  SignupSuccessView (#/signup-success), RecoveryView (#/recovery),
+  RecoverySentView (#/recovery-sent), DonorDashboardView (#/donor),
+  PatientDashboardView (#/patient), and RelativeDashboardView (#/relative).
+  The patient and relative routes share the same request-panel design.
   The layout follows the task-list reference project (main.js + router.js +
   App.vue shell, views/ for pages, components/ for reusable pieces)
 - **Shared components**: src/components/ – PageLayout (the two-panel page
   shell) wraps WelcomePanel and BrandHeader; AuthForm and DemoAccount render
-  the shared form and demo-note markup (they keep the element IDs that the
-  js/ scripts query; the js/ scripts own the behavior)
+  the authentication UI; AppDashboardShell renders responsive mockup
+  navigation; RequestCard, RequestForm, RequestTable and StatusBadge render
+  reusable request UI
 - **Role dashboards**: DonorDashboardView, PatientDashboardView,
   RelativeDashboardView and the admin requests panel use shared
   `RequestCard`, `RequestForm`, `RequestTable`, `StatusBadge`, and
   `DashboardShell` components. Demo requests live in
   `src/lib/request-store.js` as reactive in-memory data.
-- **Shared logic**: src/lib/app-config.js – role labels and the
-  localStorage helpers every page uses; src/lib/demo-flow.js – the
+- **Shared logic**: src/lib/app-config.js – role labels and local/session
+  storage helpers; src/lib/request-store.js – reactive demo requests and
+  in-memory actions; src/lib/demo-flow.js – the
   sessionStorage handoff from the sign-up/recovery forms to their success
   pages (display only; nothing is stored or sent); src/lib/language.js – the
   shared Romanian/English messages and saved language preference
-- **Scripts**: js/ contains page behavior (login validation, admin login);
-  js/login.js and js/admin.js are intentionally separate copies. Each exports
-  an init function that the matching view calls in onMounted (the router can
-  remount a view without a page reload, so binding must be repeatable)
+- **Scripts**: the routed Vue login views own login validation and role
+  navigation; `js/` retains the earlier standalone demo scripts
 - **Tests**: tests/ directory – Playwright browser tests
 - **Build tooling**: Vite serves and builds the single-page app (one HTML
   input; vue-router runs as a project dependency)
@@ -57,26 +59,28 @@ TODO: who calls whom, and through what (HTTP, a function call, a queue, a file).
 - Vite serves index.html at the site root. The router shows IndexView there;
   its Donor, Patient, and Relative links open #/login with that role selected
   (as a hash query, read through the router) and the Admin link opens
-  #/admin-login. Successful public demo login opens #/home.
+  #/admin-login. Successful public demo login opens the matching role route
+  (#/donor, #/patient, or #/relative); successful admin demo login opens
+  #/admin-home.
 - The login route links to #/signup ("Nu ai cont? Creează un cont") and,
   through the shared AuthForm, to #/recovery ("Ai uitat parola?"); each form
   navigates to its success route (#/signup-success, #/recovery-sent), which
   links back to #/login
-- Each view imports its own stylesheet (css/<page>.css) and the router loads
-  it with the view; the two login views additionally call the init functions
-  from js/login.js / js/admin.js after mounting
+- Each view imports its stylesheet; dashboard views share the responsive
+  mockup shell and CSS
 - The landing page's language selector stores the choice in localStorage;
   every page uses the shared translations and sets its document language
 - Vite processes Tailwind CSS and Bootstrap Icons for development and builds
-- js/login.js handles client-side validation and navigation
 - Playwright tests the pages served by Vite
 
 ## Data
 
 TODO: where data lives and who is allowed to change it.
 
-- All data is client-side only (demo credentials in login.js)
+- All data is client-side only (demo credentials and reactive request data)
 - No server, database, or persistent storage
+- Dashboard route checks use sessionStorage for prototype gating only; they
+  are not production authentication
 
 ## What does not belong here
 

@@ -32,21 +32,28 @@ processed. To check the login prototype manually:
 2. Open `http://localhost:5173/` in a browser and confirm the public landing
    page appears with Donor, Patient, Relative, and Admin sign-in choices.
 3. Choose each public role and confirm the login page opens with that role
-   selected. Confirm Admin sign-in opens `admin-login.html`.
-4. Open `login.html` and confirm **Login** stays disabled while either field
-   is empty and enables when both fields contain text.
+   selected. Confirm Admin sign-in opens the admin login route.
+4. Confirm **Login** stays disabled while either field is empty and enables
+   when both fields contain text.
 5. Enter a malformed e-mail address and a password, submit, and confirm an
    e-mail validation message appears next to the e-mail field.
 6. Enter a valid-formatted but incorrect e-mail or password, submit, and
    confirm a general error appears without leaving the page.
-7. Sign in with `donor@redpulse.test` (or the per-role demo accounts
+7. Sign in with `donor@redpulse.test` (or the demo accounts
    `pacient@redpulse.test` / `apartinator@redpulse.test`) and
-   `GiveLife2026`; confirm `home.html` opens and shows the selected role.
+   `GiveLife2026`; confirm the selected role's dashboard opens.
 8. After an error appears, edit either field and confirm the error clears.
 9. Confirm the demo credentials are hidden initially, **Show demo account**
    reveals them, and **Hide demo account** hides them again.
 10. Enter a password and toggle **Show password** / **Hide password**; confirm
    the value stays unchanged and its visibility toggles.
+11. On the donor dashboard, filter by blood group and distance, expand a
+   request, and reveal the additional demo center.
+12. On the patient and relative dashboards, edit the active request, view the
+   donor response, and close the request.
+13. At 375 px, confirm the dashboard side navigation is replaced with the
+   bottom navigation and the page has no horizontal overflow. At 1280 px,
+   confirm the desktop sidebar and multi-panel layouts are visible.
 
 The credentials are public demo values checked in client-side JavaScript, not
 real authentication.
@@ -60,11 +67,11 @@ container, or reuses one already running on that port. The tests use the
 system chromium installed in the image (CHROMIUM_EXECUTABLE_PATH in
 compose.yaml); the Chromium that Playwright downloads does not run on
 Alpine.
-The suite verifies that `/` serves the public landing page, that role links
-prefill the public login form, and that successful demo login opens
-`/home.html`. It also verifies the default Romanian selection, language
-persistence and translations across every current page, localized form
-validation, and the landing header at a 320 px viewport.
+The suite verifies that `/` serves the public landing page, role links prefill
+the public login form, and successful demo login opens the selected role's
+dashboard. It also checks the responsive dashboard interactions, default
+Romanian selection, language persistence and translations across routes,
+localized form validation, and the landing header at a 320 px viewport.
 
 The credentials are public demo values checked in client-side JavaScript, not
 real authentication. The tests do not represent production authentication.

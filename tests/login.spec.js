@@ -102,6 +102,9 @@ test("language selection persists and translates every project page", async ({
   const romanianPages = [
     ["#/login", "Autentifică-te în cont"],
     ["#/home", "Bun venit la RedPulse"],
+    ["#/donor", "Cereri potrivite pentru tine"],
+    ["#/patient", "Cererea mea"],
+    ["#/relative", "Cererea mea"],
     ["#/admin-login", "Autentificare ca administrator"],
     ["#/admin-home", "Bun venit în zona personalului"],
     ["#/signup", "Creează un cont"],
@@ -110,7 +113,20 @@ test("language selection persists and translates every project page", async ({
     ["#/recovery-sent", "Resetează parola"],
   ];
 
+  const protectedRole = {
+    "#/donor": "donator",
+    "#/patient": "pacient",
+    "#/relative": "apartinator",
+  };
+
   for (const [path, heading] of romanianPages) {
+    await page.evaluate((role) => {
+      if (role) {
+        sessionStorage.setItem("redpulse_auth", role);
+      } else {
+        sessionStorage.removeItem("redpulse_auth");
+      }
+    }, protectedRole[path]);
     await page.goto(path);
     await expect(page.locator("html")).toHaveAttribute("lang", "ro");
     await expect(page.getByRole("heading", { name: heading })).toBeVisible();
@@ -129,6 +145,9 @@ test("language selection persists and translates every project page", async ({
   const pages = [
     ["#/login", "Sign in to your account"],
     ["#/home", "Welcome to RedPulse"],
+    ["#/donor", "Matched requests for you"],
+    ["#/patient", "My request"],
+    ["#/relative", "My request"],
     ["#/admin-login", "Sign in as administrator"],
     ["#/admin-home", "Welcome to the staff area"],
     ["#/signup", "Create an account"],
@@ -138,6 +157,13 @@ test("language selection persists and translates every project page", async ({
   ];
 
   for (const [path, heading] of pages) {
+    await page.evaluate((role) => {
+      if (role) {
+        sessionStorage.setItem("redpulse_auth", role);
+      } else {
+        sessionStorage.removeItem("redpulse_auth");
+      }
+    }, protectedRole[path]);
     await page.goto(path);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.getByRole("heading", { name: heading })).toBeVisible();
@@ -284,43 +310,55 @@ test("shows and clears the incorrect-credentials message while staying on login"
   await expect(message).toBeHidden();
 });
 
-test("signs in with the demo account and returns to login from home", async ({
+test("signs in as a donor and returns to login from the dashboard", async ({
   page,
 }) => {
   await page.getByLabel("E-mail address").fill("DONOR@RedPulse.Test");
   await page.getByLabel("Password").fill("GiveLife2026");
   await page.getByRole("button", { name: "Login" }).click();
 
-  await expect(page).toHaveURL(/#\/home$/);
+  await expect(page).toHaveURL(/#\/donor$/);
   await expect(
-    page.getByRole("heading", { name: "Welcome to RedPulse" }),
+    page.getByRole("heading", { name: "Matched requests for you" }),
   ).toBeVisible();
-  await page.getByRole("link", { name: "Return to login" }).click();
+  await page.getByRole("link", { name: "Sign out" }).click();
   await expect(page).toHaveURL(/#\/login$/);
   await expect(
     page.getByRole("heading", { name: "Sign in to your account" }),
   ).toBeVisible();
 });
 
-test("signs in with the pacient and apartinator demo accounts", async ({
+test("routes patient and relative logins to their matching dashboards", async ({
   page,
 }) => {
-  for (const email of ["pacient@redpulse.test", "APARTINATOR@RedPulse.Test"]) {
+  for (const { email, role, route } of [
+    {
+      email: "pacient@redpulse.test",
+      role: "pacient",
+      route: "patient",
+    },
+    {
+      email: "APARTINATOR@RedPulse.Test",
+      role: "apartinator",
+      route: "relative",
+    },
+  ]) {
     await page.goto("/#\/login");
+    await page.locator("#role").selectOption(role);
     await page.getByLabel("E-mail address").fill(email);
     await page.getByLabel("Password").fill("GiveLife2026");
     await page.getByRole("button", { name: "Login" }).click();
 
-    await expect(page).toHaveURL(/#\/home$/);
+    await expect(page).toHaveURL(new RegExp(`#\\/${route}$`));
     await expect(
-      page.getByRole("heading", { name: "Welcome to RedPulse" }),
+      page.getByRole("heading", { name: "My request" }),
     ).toBeVisible();
-    await page.getByRole("link", { name: "Return to login" }).click();
+    await page.getByRole("link", { name: "Sign out" }).click();
     await expect(page).toHaveURL(/#\/login$/);
   }
 });
 
-test("shows the picked role on the home page after signing in", async ({
+test("sends users to the selected role dashboard after signing in", async ({
   page,
 }) => {
   await page.goto("/#\/login");
@@ -331,9 +369,13 @@ test("shows the picked role on the home page after signing in", async ({
   await page.getByLabel("Password").fill("GiveLife2026");
   await page.getByRole("button", { name: "Login" }).click();
 
-  await expect(page).toHaveURL(/#\/home$/);
-  await expect(page.getByText("Signed in as:")).toBeVisible();
-  await expect(page.getByText("Signed in as:")).toContainText("Patient");
+  await expect(page).toHaveURL(/#\/patient$/);
+  await expect(
+    page.getByRole("heading", { name: "My request" }),
+  ).toBeVisible();
+  await expect(page.locator(".mockup-profile")).toContainText(
+    "Patient · Profile",
+  );
 });
 
 test("reveals and hides the demo account details", async ({ page }) => {

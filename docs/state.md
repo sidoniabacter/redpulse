@@ -10,12 +10,13 @@ Update it at the end of a work session. Delete what is finished.
 
 ## Current behavior
 
-- Added Vue role dashboards for donor, patient, relative, and administrator:
-  reusable request cards/table/form/status components, reactive in-memory
-  request actions, numeric and checkbox v-model fields, v-if/v-else/v-show,
-  RouterLink/router.push navigation, Vue-owned password visibility and demo
-  toggles, and basic role/admin route guards. Verified: Vite build green,
-  36 Playwright tests pass, bin/check green with existing warnings.
+- 2026-12-13 session, rebuilt donor and patient/relative dashboard screens to
+  match their desktop and phone mockups. Donors get request filters/cards and
+  an approximate nearby-center map; patient/relative routes share the active
+  request, activity, and donor-response layout. Successful public demo login
+  now routes by role. Demo data remains in memory. Vite build and all 37
+  Playwright tests pass; bin/check is green with six existing documentation
+  warnings.
 
 - 2026-12-10 session, two steps. (1) Reorganized src/ after the task-list
   reference project: the 9 page components moved from src/ into src/views/
