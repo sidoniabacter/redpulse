@@ -387,3 +387,11 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
 - Rejected: History-mode routing (needs server fallbacks GitHub Pages does
   not provide); keeping the 9-page setup alongside a router (two navigation
   systems); moving login validation into Vue (rejected in 2026-11-21).
+
+# 2026-12-13: Role dashboards and reactive request data
+
+- Decision: Add separate Vue dashboards for donors, patients, and relatives, plus a request-management table in the admin home, using shared components and a reactive in-memory request store.
+- Why: This gives the role pages meaningful request workflows and demonstrates Vue lists, forms, events, and component communication. The cost is that demo requests are not persisted and the dashboards do not provide real authentication or server-side access control.
+- Rejected:
+  - A single screen with a role selector: separate routes better match the role-specific pages.
+  - Server-backed requests and authentication: outside the current client-side prototype’s scope.
