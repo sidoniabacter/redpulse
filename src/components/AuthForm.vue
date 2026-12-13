@@ -1,26 +1,40 @@
 <script setup>
-// The shared email/password login form. The markup is controlled by the page
-// scripts in js/*.js, which query these exact IDs; do not rename them here.
-// The login behaviour (validation, submit, toggles) stays in the scripts;
-// Vue handlers are used only for the optional live-preview readout, enabled
-// per page with the live-preview prop.
-import { ref } from "vue";
+// Shared email/password form. Validation and credential checks stay in the
+// role page, while this component owns field state and password visibility.
+import { computed, ref } from "vue";
 import { useLanguage } from "../lib/language.js";
 
 defineProps({
   formId: { type: String, required: true },
   livePreview: { type: Boolean, default: false },
+  emailError: { type: String, default: "" },
+  passwordError: { type: String, default: "" },
+  credentialError: { type: String, default: "" },
 });
 
-// Field state kept with v-model. It feeds only the live preview lines; the
-// scripts read the fields from the DOM and never read these refs.
+const emit = defineEmits(["submit"]);
+
+// Field state kept with v-model for Vue reactivity.
 const emailTyped = ref("");
 const passwordTyped = ref("");
+const showPassword = ref(false);
+const passwordType = computed(() =>
+  showPassword.value ? "text" : "password",
+);
+const loginDisabled = computed(
+  () => !emailTyped.value.trim() || !passwordTyped.value,
+);
 const { t } = useLanguage();
 </script>
 
 <template>
-  <form :id="formId" novalidate>
+  <form
+    :id="formId"
+    novalidate
+    @submit.prevent="
+      emit('submit', { email: emailTyped, password: passwordTyped })
+    "
+  >
     <!-- Named slot for page-specific fields placed before the e-mail field
          (currently the role select on the login page). -->
     <slot name="before-fields"></slot>
@@ -44,7 +58,14 @@ const { t } = useLanguage();
       >
         {{ t("form.signingInAs", { email: emailTyped }) }}
       </p>
-      <p class="field-error" id="email-error" aria-live="polite" hidden></p>
+      <p
+        class="field-error"
+        id="email-error"
+        aria-live="polite"
+        :hidden="!emailError"
+      >
+        {{ emailError }}
+      </p>
     </div>
 
     <div class="field">
@@ -53,7 +74,7 @@ const { t } = useLanguage();
         <input
           id="password"
           name="password"
-          type="password"
+          :type="passwordType"
           autocomplete="current-password"
           :placeholder="t('form.passwordPlaceholder')"
           aria-describedby="password-error"
@@ -65,9 +86,14 @@ const { t } = useLanguage();
           id="password-toggle"
           type="button"
           aria-controls="password"
-          aria-pressed="false"
+          :aria-pressed="String(showPassword)"
+          @click="showPassword = !showPassword"
         >
-          {{ t("form.showPassword") }}
+          {{
+            showPassword
+              ? t("form.hidePassword")
+              : t("form.showPassword")
+          }}
         </button>
       </div>
       <p
@@ -81,8 +107,15 @@ const { t } = useLanguage();
             : t("form.shortPassword")
         }}
       </p>
-      <p class="field-error" id="password-error" aria-live="polite" hidden></p>
-      <a class="forgot-link" href="recovery.html">
+      <p
+        class="field-error"
+        id="password-error"
+        aria-live="polite"
+        :hidden="!passwordError"
+      >
+        {{ passwordError }}
+      </p>
+      <a class="forgot-link" href="#/recovery">
         {{ t("form.forgotPassword") }}
       </a>
     </div>
@@ -92,9 +125,17 @@ const { t } = useLanguage();
       id="form-message"
       role="alert"
       aria-live="assertive"
-      hidden
-    ></p>
-    <button class="login-button" id="login-button" type="submit" disabled>
+      :hidden="!credentialError"
+    >
+      {{ credentialError }}
+    </p>
+    <button
+      class="login-button"
+      id="login-button"
+      type="submit"
+      :disabled="loginDisabled"
+      :class="{ 'opacity-50': loginDisabled }"
+    >
       {{ t("form.login") }}
     </button>
   </form>

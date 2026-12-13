@@ -1,15 +1,16 @@
-<!-- Sign-up success page: confirms the account created on signup.html and
+<!-- Sign-up success page: confirms the account created on the signup route and
      links back to the login. Shows the typed e-mail, or the mockup fallback
      when the page is opened directly. -->
 
 <script setup>
+import "../../css/signup-recovery.css";
 import { ref } from "vue";
-import PageLayout from "./components/PageLayout.vue";
+import PageLayout from "../components/PageLayout.vue";
 import {
   SIGNUP_EMAIL_KEY,
   readDemoEmail,
-} from "./lib/demo-flow.js";
-import { useLanguage } from "./lib/language.js";
+} from "../lib/demo-flow.js";
+import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
 const email = ref(readDemoEmail(SIGNUP_EMAIL_KEY));
@@ -34,7 +35,7 @@ document.title = t("title.signupSuccess");
     </p>
     <p class="form-note">{{ t("signupSuccess.nextStep") }}</p>
 
-    <a class="secondary-link" href="login.html">
+    <a class="secondary-link" href="#/login">
       {{ t("signupSuccess.loginLink") }}
     </a>
   </PageLayout>

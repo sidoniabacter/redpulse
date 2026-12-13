@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
   await page.evaluate(() => {
     localStorage.setItem("redpulse_language", "en");
   });
-  await page.goto("/login.html");
+  await page.goto("/#\/login");
 });
 
 test.afterEach(() => {
@@ -25,7 +25,7 @@ test("opens the public landing page at root and loads page icons", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/(#\/)?$/);
   await expect(
     page.getByRole("heading", {
       name: "Every drop can make a difference.",
@@ -33,19 +33,19 @@ test("opens the public landing page at root and loads page icons", async ({
   ).toBeVisible();
   await expect(
     page.getByRole("link", { name: /Continue as a donor/ }),
-  ).toHaveAttribute("href", "login.html?role=donator");
+  ).toHaveAttribute("href", "#/login?role=donator");
   await expect(
     page.getByRole("link", { name: /Continue as a patient/ }),
-  ).toHaveAttribute("href", "login.html?role=pacient");
+  ).toHaveAttribute("href", "#/login?role=pacient");
   await expect(
     page.getByRole("link", { name: /Continue as a relative/ }),
-  ).toHaveAttribute("href", "login.html?role=apartinator");
+  ).toHaveAttribute("href", "#/login?role=apartinator");
   await expect(
     page.getByRole("link", { name: "Admin sign in" }),
-  ).toHaveAttribute("href", "admin-login.html");
+  ).toHaveAttribute("href", "#/admin-login");
   await expect(page.locator("#language-select")).toHaveValue("en");
 
-  await page.goto("/login.html");
+  await page.goto("/#\/login");
   await expect(
     page.getByRole("heading", { name: "Sign in to your account" }),
   ).toBeVisible();
@@ -71,7 +71,7 @@ test("opens the public landing page at root and loads page icons", async ({
     )
     .toContain("bootstrap-icons");
 
-  await page.goto("/home.html");
+  await page.goto("/#\/home");
   await expect(page.locator(".brand .bi-heart-pulse")).toHaveCSS(
     "color",
     "rgb(255, 255, 255)",
@@ -100,14 +100,14 @@ test("language selection persists and translates every project page", async ({
   await expect(page.locator("html")).toHaveAttribute("lang", "ro");
 
   const romanianPages = [
-    ["/login.html", "Autentifică-te în cont"],
-    ["/home.html", "Bun venit la RedPulse"],
-    ["/admin-login.html", "Autentificare ca administrator"],
-    ["/admin-home.html", "Bun venit în zona personalului"],
-    ["/signup.html", "Creează un cont"],
-    ["/signup-success.html", "Cont creat"],
-    ["/recovery.html", "Resetează parola"],
-    ["/recovery-sent.html", "Resetează parola"],
+    ["#/login", "Autentifică-te în cont"],
+    ["#/home", "Bun venit la RedPulse"],
+    ["#/admin-login", "Autentificare ca administrator"],
+    ["#/admin-home", "Bun venit în zona personalului"],
+    ["#/signup", "Creează un cont"],
+    ["#/signup-success", "Cont creat"],
+    ["#/recovery", "Resetează parola"],
+    ["#/recovery-sent", "Resetează parola"],
   ];
 
   for (const [path, heading] of romanianPages) {
@@ -127,14 +127,14 @@ test("language selection persists and translates every project page", async ({
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 
   const pages = [
-    ["/login.html", "Sign in to your account"],
-    ["/home.html", "Welcome to RedPulse"],
-    ["/admin-login.html", "Sign in as administrator"],
-    ["/admin-home.html", "Welcome to the staff area"],
-    ["/signup.html", "Create an account"],
-    ["/signup-success.html", "Account created"],
-    ["/recovery.html", "Reset your password"],
-    ["/recovery-sent.html", "Reset your password"],
+    ["#/login", "Sign in to your account"],
+    ["#/home", "Welcome to RedPulse"],
+    ["#/admin-login", "Sign in as administrator"],
+    ["#/admin-home", "Welcome to the staff area"],
+    ["#/signup", "Create an account"],
+    ["#/signup-success", "Account created"],
+    ["#/recovery", "Reset your password"],
+    ["#/recovery-sent", "Reset your password"],
   ];
 
   for (const [path, heading] of pages) {
@@ -147,7 +147,7 @@ test("language selection persists and translates every project page", async ({
   await expect(languageSelect).toHaveValue("en");
   await languageSelect.selectOption("ro");
   await expect(page).toHaveTitle("RedPulse | Donează sânge. Oferă viață.");
-  await page.goto("/login.html");
+  await page.goto("/#\/login");
   await page.locator("#login-form").evaluate((form) => form.requestSubmit());
   await expect(page.locator("#email-error")).toHaveText(
     "Introdu adresa de e-mail.",
@@ -186,7 +186,7 @@ test("role buttons preselect the matching login role", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("link", { name: label }).click();
 
-    await expect(page).toHaveURL(new RegExp(`/login\\.html\\?role=${role}$`));
+    await expect(page).toHaveURL(new RegExp(`#/login\\?role=${role}$`));
     await expect(page.locator("#role")).toHaveValue(role);
   }
 });
@@ -259,7 +259,7 @@ test("rejects malformed e-mail addresses inline", async ({ page }) => {
     "Enter a valid e-mail address, such as name@example.com.",
   );
   await expect(page.locator("#email")).toHaveAttribute("aria-invalid", "true");
-  await expect(page).toHaveURL(/\/login\.html$/);
+  await expect(page).toHaveURL(/#\/login$/);
 });
 
 test("shows and clears the incorrect-credentials message while staying on login", async ({
@@ -273,7 +273,7 @@ test("shows and clears the incorrect-credentials message while staying on login"
   await expect(message).toHaveText(
     "The e-mail address or password is incorrect.",
   );
-  await expect(page).toHaveURL(/\/login\.html$/);
+  await expect(page).toHaveURL(/#\/login$/);
 
   await page.getByLabel("E-mail address").fill("another@example.com");
   await expect(message).toBeHidden();
@@ -291,12 +291,12 @@ test("signs in with the demo account and returns to login from home", async ({
   await page.getByLabel("Password").fill("GiveLife2026");
   await page.getByRole("button", { name: "Login" }).click();
 
-  await expect(page).toHaveURL(/\/home\.html$/);
+  await expect(page).toHaveURL(/#\/home$/);
   await expect(
     page.getByRole("heading", { name: "Welcome to RedPulse" }),
   ).toBeVisible();
   await page.getByRole("link", { name: "Return to login" }).click();
-  await expect(page).toHaveURL(/\/login\.html$/);
+  await expect(page).toHaveURL(/#\/login$/);
   await expect(
     page.getByRole("heading", { name: "Sign in to your account" }),
   ).toBeVisible();
@@ -306,24 +306,24 @@ test("signs in with the pacient and apartinator demo accounts", async ({
   page,
 }) => {
   for (const email of ["pacient@redpulse.test", "APARTINATOR@RedPulse.Test"]) {
-    await page.goto("/login.html");
+    await page.goto("/#\/login");
     await page.getByLabel("E-mail address").fill(email);
     await page.getByLabel("Password").fill("GiveLife2026");
     await page.getByRole("button", { name: "Login" }).click();
 
-    await expect(page).toHaveURL(/\/home\.html$/);
+    await expect(page).toHaveURL(/#\/home$/);
     await expect(
       page.getByRole("heading", { name: "Welcome to RedPulse" }),
     ).toBeVisible();
     await page.getByRole("link", { name: "Return to login" }).click();
-    await expect(page).toHaveURL(/\/login\.html$/);
+    await expect(page).toHaveURL(/#\/login$/);
   }
 });
 
 test("shows the picked role on the home page after signing in", async ({
   page,
 }) => {
-  await page.goto("/login.html");
+  await page.goto("/#\/login");
   await page.getByRole("combobox", { name: "Login role" }).selectOption({
     label: "Patient",
   });
@@ -331,7 +331,7 @@ test("shows the picked role on the home page after signing in", async ({
   await page.getByLabel("Password").fill("GiveLife2026");
   await page.getByRole("button", { name: "Login" }).click();
 
-  await expect(page).toHaveURL(/\/home\.html$/);
+  await expect(page).toHaveURL(/#\/home$/);
   await expect(page.getByText("Signed in as:")).toBeVisible();
   await expect(page.getByText("Signed in as:")).toContainText("Patient");
 });

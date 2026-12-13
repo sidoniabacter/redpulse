@@ -1,0 +1,59 @@
+// Maps the hash-based routes to the page components in src/views/.
+// Hash history keeps the app working on GitHub Pages, which cannot
+// rewrite arbitrary paths to index.html (same choice as task-list).
+import { createRouter, createWebHashHistory } from "vue-router";
+import IndexView from "./views/IndexView.vue";
+import LoginView from "./views/LoginView.vue";
+import HomeView from "./views/HomeView.vue";
+import AdminView from "./views/AdminView.vue";
+import AdminHomeView from "./views/AdminHomeView.vue";
+import SignupView from "./views/SignupView.vue";
+import SignupSuccessView from "./views/SignupSuccessView.vue";
+import RecoveryView from "./views/RecoveryView.vue";
+import RecoverySentView from "./views/RecoverySentView.vue";
+import DonorDashboardView from "./views/DonorDashboardView.vue";
+import PatientDashboardView from "./views/PatientDashboardView.vue";
+import RelativeDashboardView from "./views/RelativeDashboardView.vue";
+import { getAuth } from "./lib/app-config.js";
+
+const router = createRouter({
+  history: createWebHashHistory(),
+  routes: [
+    { path: "/", component: IndexView },
+    { path: "/login", component: LoginView },
+    { path: "/home", component: HomeView },
+    { path: "/admin-login", component: AdminView },
+    { path: "/admin-home", component: AdminHomeView },
+    { path: "/signup", component: SignupView },
+    { path: "/signup-success", component: SignupSuccessView },
+    { path: "/recovery", component: RecoveryView },
+    { path: "/recovery-sent", component: RecoverySentView },
+    { path: "/donor", component: DonorDashboardView },
+    { path: "/patient", component: PatientDashboardView },
+    { path: "/relative", component: RelativeDashboardView },
+    { path: "/admin-requests", component: AdminHomeView },
+  ],
+});
+
+const roleRoutes = {
+  "/donor": "donator",
+  "/patient": "pacient",
+  "/relative": "apartinator",
+};
+
+router.beforeEach((to) => {
+  if (to.path === "/admin-requests" && getAuth() !== "admin") {
+    return "/admin-login";
+  }
+
+  if (roleRoutes[to.path]) {
+    const auth = getAuth();
+    if (auth !== roleRoutes[to.path]) {
+      return "/login";
+    }
+  }
+
+  return true;
+});
+
+export default router;

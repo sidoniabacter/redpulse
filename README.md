@@ -69,11 +69,11 @@ For detailed setup and troubleshooting instructions, see
 
 | File or folder                   | Purpose                                                                        |
 | -------------------------------- | ------------------------------------------------------------------------------ |
-| `index.html`, `login.html`, `home.html` | Public landing, login, and signed-in welcome pages                    |
-| `css/`                           | Page-specific styles                                                           |
+| `index.html`                     | Single HTML shell; all pages are Vue views rendered by vue-router             |
+| `css/`                           | Page-specific styles (imported by the views)                                   |
 | `js/`                            | Page-specific JavaScript, including demo login behavior                        |
-| `src/`                           | Shared Vite entry point and style imports                                      |
-| `vite.config.js`                 | Vite, Tailwind CSS, and multi-page build setup                                |
+| `src/`                           | Vue app: main.js entry, router.js, views/, components/, lib/, style tokens     |
+| `vite.config.js`                 | Vite, Tailwind CSS, and single-page build setup                                |
 | `playwright.config.js`, `tests/` | Browser-test configuration and tests                                           |
 | `package.json`                   | Dependencies and development, test, build, and preview scripts                 |
 | `compose.yaml`, `.docker/`       | Optional containerized development setup                                       |
@@ -86,8 +86,9 @@ For detailed setup and troubleshooting instructions, see
 - Run the site through Vite; opening HTML files with `file://` will not
   process Tailwind CSS or load the Vite-managed assets correctly.
 - The Vite root URL serves the public landing page. Role choices open the
-  existing login with that role selected; successful demo login opens
-  `home.html`.
+  login route with that role selected; successful demo login opens the
+  `#/home` route. Pages are hash routes (`#/login`, `#/home`, ...) handled
+  by vue-router.
 - Demo credentials are checked in client-side JavaScript. This is not real
   authentication, and no account or session is stored.
 - Browser tests use port 4174; development and production preview use port

@@ -1,10 +1,11 @@
 <!-- Prototype page shown after public demo sign-in; displays the saved role. -->
 
 <script setup>
+import "../../css/home.css";
 import { onMounted, ref } from "vue";
-import PageLayout from "./components/PageLayout.vue";
-import { ROLE_LABELS, getSavedRole } from "./lib/app-config.js";
-import { useLanguage } from "./lib/language.js";
+import PageLayout from "../components/PageLayout.vue";
+import { ROLE_LABELS, getSavedRole } from "../lib/app-config.js";
+import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
 const roleLabel = ref(t("role.donator"));
@@ -32,7 +33,7 @@ onMounted(() => {
     <p class="role-note" :aria-label="t('common.signedInRole')">
       {{ t("home.signedIn") }} <strong>{{ roleLabel }}</strong>
     </p>
-    <a class="secondary-link" href="login.html">
+    <a class="secondary-link" href="#/login">
       {{ t("form.returnLogin") }}
     </a>
   </PageLayout>

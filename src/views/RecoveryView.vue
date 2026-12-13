@@ -1,15 +1,16 @@
 <!-- Password-recovery page: requests a reset link for an e-mail address.
      Nothing is sent anywhere; submitting hands the typed e-mail to
-     recovery-sent.html (see src/lib/demo-flow.js). -->
+     the recovery-sent route (see src/lib/demo-flow.js). -->
 
 <script setup>
+import "../../css/signup-recovery.css";
 import { ref } from "vue";
-import PageLayout from "./components/PageLayout.vue";
+import PageLayout from "../components/PageLayout.vue";
 import {
   RECOVERY_EMAIL_KEY,
   saveDemoEmail,
-} from "./lib/demo-flow.js";
-import { useLanguage } from "./lib/language.js";
+} from "../lib/demo-flow.js";
+import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
 const email = ref("");
@@ -18,7 +19,7 @@ document.title = t("title.recovery");
 // The submit event only fires after the browser's native validation passes.
 function sendLink() {
   saveDemoEmail(RECOVERY_EMAIL_KEY, email.value);
-  window.location.assign("recovery-sent.html");
+  window.location.hash = "#/recovery-sent";
 }
 </script>
 
@@ -57,7 +58,7 @@ function sendLink() {
       </button>
     </form>
 
-    <a class="secondary-link" href="login.html">
+    <a class="secondary-link" href="#/login">
       {{ t("recovery.back") }}
     </a>
   </PageLayout>

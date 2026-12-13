@@ -23,8 +23,8 @@ test.afterEach(() => {
 test("the donor login links to admin and keeps its own role dropdown", async ({
   page,
 }) => {
-  await page.goto("/login.html");
-  await expect(page).toHaveURL(/\/login\.html$/);
+  await page.goto("/#\/login");
+  await expect(page).toHaveURL(/#\/login$/);
 
   const roleSelect = page.locator("#role");
 
@@ -45,7 +45,7 @@ test("the donor login links to admin and keeps its own role dropdown", async ({
   const adminLink = page.getByRole("link", { name: "Sign in as admin" });
 
   await expect(adminLink).toBeVisible();
-  await expect(adminLink).toHaveAttribute("href", "admin-login.html");
+  await expect(adminLink).toHaveAttribute("href", "#/admin-login");
 });
 
 test("the admin link opens the admin login with labeled fields", async ({
@@ -54,7 +54,7 @@ test("the admin link opens the admin login with labeled fields", async ({
   await page.goto("/");
   await page.getByRole("link", { name: "Admin sign in" }).click();
 
-  await expect(page).toHaveURL(/\/admin-login\.html$/);
+  await expect(page).toHaveURL(/#\/admin-login$/);
   await expect(
     page.getByRole("heading", { name: "Sign in as administrator" }),
   ).toBeVisible();
@@ -75,7 +75,7 @@ test("the admin link opens the admin login with labeled fields", async ({
 });
 
 test("labels admin sign-in as a demo prototype", async ({ page }) => {
-  await page.goto("/admin-login.html");
+  await page.goto("/#\/admin-login");
 
   await expect(page.locator(".login-description")).toHaveText(
     "Enter your staff details to continue.",
@@ -93,7 +93,7 @@ test("localizes admin login validation and demo toggle in Romanian", async ({
 }) => {
   await page.goto("/");
   await page.locator("#language-select").selectOption("ro");
-  await page.goto("/admin-login.html");
+  await page.goto("/#\/admin-login");
 
   await page.locator("#admin-login-form").evaluate((form) =>
     form.requestSubmit(),
@@ -115,14 +115,14 @@ test("localizes admin login validation and demo toggle in Romanian", async ({
 });
 
 test("the admin page has no role dropdown", async ({ page }) => {
-  await page.goto("/admin-login.html");
+  await page.goto("/#\/admin-login");
 
   await expect(page.locator("#role")).toHaveCount(0);
   await expect(page.locator("select")).toHaveCount(0);
 });
 
 test("shows an inline error when the e-mail is missing", async ({ page }) => {
-  await page.goto("/admin-login.html");
+  await page.goto("/#\/admin-login");
   await page.locator("#admin-login-form").evaluate((form) =>
     form.requestSubmit(),
   );
@@ -134,7 +134,7 @@ test("shows an inline error when the e-mail is missing", async ({ page }) => {
 });
 
 test("shows an inline error when the password is missing", async ({ page }) => {
-  await page.goto("/admin-login.html");
+  await page.goto("/#\/admin-login");
   await page.getByLabel("E-mail address").fill("admin@redpulse.test");
   await page.locator("#admin-login-form").evaluate((form) =>
     form.requestSubmit(),
@@ -152,7 +152,7 @@ test("shows an inline error when the password is missing", async ({ page }) => {
 test("rejects malformed e-mail addresses inline and stays on admin", async ({
   page,
 }) => {
-  await page.goto("/admin-login.html");
+  await page.goto("/#\/admin-login");
   await page.getByLabel("E-mail address").fill("not-an-email");
   await page.getByLabel("Password").fill("some-password");
   await page.getByRole("button", { name: "Login" }).click();
@@ -161,13 +161,13 @@ test("rejects malformed e-mail addresses inline and stays on admin", async ({
     "Enter a valid e-mail address, such as name@example.com.",
   );
   await expect(page.locator("#email")).toHaveAttribute("aria-invalid", "true");
-  await expect(page).toHaveURL(/\/admin-login\.html$/);
+  await expect(page).toHaveURL(/#\/admin-login$/);
 });
 
 test("shows the incorrect-credentials message and stays on admin", async ({
   page,
 }) => {
-  await page.goto("/admin-login.html");
+  await page.goto("/#\/admin-login");
   await page.getByLabel("E-mail address").fill("someone@example.com");
   await page.getByLabel("Password").fill("incorrect");
   await page.getByRole("button", { name: "Login" }).click();
@@ -175,18 +175,18 @@ test("shows the incorrect-credentials message and stays on admin", async ({
   await expect(page.getByRole("alert")).toHaveText(
     "The e-mail address or password is incorrect.",
   );
-  await expect(page).toHaveURL(/\/admin-login\.html$/);
+  await expect(page).toHaveURL(/#\/admin-login$/);
 });
 
 test("signs in with the demo admin account and opens the staff area", async ({
   page,
 }) => {
-  await page.goto("/admin-login.html");
+  await page.goto("/#\/admin-login");
   await page.getByLabel("E-mail address").fill("ADMIN@RedPulse.Test");
   await page.getByLabel("Password").fill("StaffArea2026");
   await page.getByRole("button", { name: "Login" }).click();
 
-  await expect(page).toHaveURL(/\/admin-home\.html$/);
+  await expect(page).toHaveURL(/#\/admin-home$/);
   await expect(
     page.getByRole("heading", { name: "Welcome to the staff area" }),
   ).toBeVisible();
@@ -195,11 +195,11 @@ test("signs in with the demo admin account and opens the staff area", async ({
     "Administrator",
   );
   await page.getByRole("link", { name: "Return to public login" }).click();
-  await expect(page).toHaveURL(/\/login\.html$/);
+  await expect(page).toHaveURL(/#\/login$/);
 });
 
 test("reveals and hides the demo admin account details", async ({ page }) => {
-  await page.goto("/admin-login.html");
+  await page.goto("/#\/admin-login");
   const toggle = page.getByRole("button", { name: /^Show demo admin account$/ });
   const details = page.locator("#demo-details");
 
@@ -222,7 +222,7 @@ test("reveals and hides the demo admin account details", async ({ page }) => {
 test("toggles password visibility without changing its value", async ({
   page,
 }) => {
-  await page.goto("/admin-login.html");
+  await page.goto("/#\/admin-login");
   const password = page.getByLabel("Password");
   const toggle = page.locator("#password-toggle");
   const value = "secret-password";

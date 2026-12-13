@@ -5,7 +5,7 @@ import { useLanguage } from "../lib/language.js";
 const { t } = useLanguage();
 
 defineProps({
-  href: { type: String, default: "login.html" },
+  href: { type: String, default: "#/login" },
 });
 </script>
 

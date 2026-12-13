@@ -21,7 +21,7 @@
           <option value="ro">RO</option>
           <option value="en">EN</option>
         </select>
-        <a class="admin-link" href="admin-login.html">
+        <a class="admin-link" href="#/admin-login">
           <i class="bi bi-shield-lock" aria-hidden="true"></i>
           <span class="admin-link-label">
             {{ t("landing.adminSignIn") }}
@@ -36,7 +36,7 @@
       <p class="landing-intro">{{ t("landing.intro") }}</p>
 
       <nav class="role-grid" :aria-label="t('landing.navLabel')">
-        <a class="role-card" href="login.html?role=donator">
+        <a class="role-card" href="#/login?role=donator">
           <span class="role-icon" aria-hidden="true">
             <i class="bi bi-heart-pulse"></i>
           </span>
@@ -50,7 +50,7 @@
           </span>
         </a>
 
-        <a class="role-card" href="login.html?role=pacient">
+        <a class="role-card" href="#/login?role=pacient">
           <span class="role-icon" aria-hidden="true">
             <i class="bi bi-person-heart"></i>
           </span>
@@ -64,7 +64,7 @@
           </span>
         </a>
 
-        <a class="role-card" href="login.html?role=apartinator">
+        <a class="role-card" href="#/login?role=apartinator">
           <span class="role-icon" aria-hidden="true">
             <i class="bi bi-people"></i>
           </span>
@@ -88,7 +88,8 @@
 </template>
 
 <script setup>
-import { useLanguage } from "./lib/language.js";
+import "../../css/index.css";
+import { useLanguage } from "../lib/language.js";
 
 const { language, setLanguage, t } = useLanguage();
 document.title = t("title.landing");

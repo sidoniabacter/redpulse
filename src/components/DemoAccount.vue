@@ -1,17 +1,17 @@
 <script setup>
-// The collapsible demo-account note. The page scripts in js/*.js own the
-// toggle behaviour (they set the "Hide ..." text by replacing the button
-// textContent), so keep toggleLabel in sync with those scripts and do not
-// add Vue handlers here.
+// The collapsible demo-account note is reactive in Vue.
+import { ref } from "vue";
 import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
 
-defineProps({
+const props = defineProps({
   toggleLabel: { type: String, required: true },
+  hideLabel: { type: String, default: "" },
   noteTitle: { type: String, required: true },
   detailsLabel: { type: String, required: true },
 });
+const isExpanded = ref(false);
 </script>
 
 <template>
@@ -20,16 +20,21 @@ defineProps({
       class="demo-toggle"
       id="demo-toggle"
       type="button"
-      aria-expanded="false"
+      :aria-expanded="String(isExpanded)"
       aria-controls="demo-details"
+      @click="isExpanded = !isExpanded"
     >
-      {{ toggleLabel }}
+      {{
+        isExpanded
+          ? props.hideLabel || t("form.hideDemoToggle")
+          : props.toggleLabel
+      }}
     </button>
     <aside
       class="demo-note"
       id="demo-details"
       :aria-label="detailsLabel"
-      hidden
+      :hidden="!isExpanded"
     >
       <strong>{{ noteTitle }}</strong>
       <slot></slot>

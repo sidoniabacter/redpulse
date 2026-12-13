@@ -1,16 +1,17 @@
 <!-- Sign-up page: role, name, e-mail, password, and the terms checkbox.
      The account is not stored anywhere; submitting hands the typed e-mail
-     to signup-success.html (see src/lib/demo-flow.js). -->
+     to the signup-success route (see src/lib/demo-flow.js). -->
 
 <script setup>
+import "../../css/signup-recovery.css";
 import { ref } from "vue";
-import PageLayout from "./components/PageLayout.vue";
+import PageLayout from "../components/PageLayout.vue";
 import {
   SIGNUP_EMAIL_KEY,
   saveDemoEmail,
-} from "./lib/demo-flow.js";
-import { saveRole } from "./lib/app-config.js";
-import { useLanguage } from "./lib/language.js";
+} from "../lib/demo-flow.js";
+import { saveRole } from "../lib/app-config.js";
+import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
 const role = ref("donator");
@@ -24,7 +25,7 @@ document.title = t("title.signup");
 function createAccount() {
   saveRole(role.value);
   saveDemoEmail(SIGNUP_EMAIL_KEY, email.value);
-  window.location.assign("signup-success.html");
+  window.location.hash = "#/signup-success";
 }
 </script>
 
@@ -104,7 +105,7 @@ function createAccount() {
       <button class="login-button" type="submit">{{ t("signup.submit") }}</button>
     </form>
 
-    <a class="secondary-link" href="login.html">
+    <a class="secondary-link" href="#/login">
       {{ t("signup.loginLink") }}
     </a>
   </PageLayout>

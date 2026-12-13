@@ -370,3 +370,20 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
 - Decision: Default the app to Romanian, offer RO/EN selection on the landing page, and persist the choice across all current pages.
 - Why: Users can use the project in either language without repeating their choice on each page. The cost is maintaining translations across pages; changing the choice requires returning to the landing page.
 - Rejected: Translating only the landing page, because the requested language choice should apply throughout the project.
+
+## 2026-12-10: Single-page app with vue-router
+
+- Decision: Convert the multi-page site to a single-page Vue app on the
+  task-list pattern — vue-router with hash history, one index.html shell,
+  src/main.js + src/router.js + App.vue (<RouterView/>), views in src/views/
+  mapped to #/ routes, page styles imported by the views, and the js/ login
+  scripts wrapped in init functions called from the views' onMounted.
+- Why: The owner requested router-based navigation like the reference
+  project; hash history keeps GitHub Pages working without rewrite rules.
+  The costs: the 2026-12-04 "Fără Router" choice is superseded, URLs are now
+  hash-based, navigating accumulates each visited view's global stylesheet,
+  and the js/ scripts' bodies were re-wrapped (logic unchanged) so rebinding
+  survives route remounts.
+- Rejected: History-mode routing (needs server fallbacks GitHub Pages does
+  not provide); keeping the 9-page setup alongside a router (two navigation
+  systems); moving login validation into Vue (rejected in 2026-11-21).

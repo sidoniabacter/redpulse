@@ -1,15 +1,16 @@
-<!-- Reset-link-sent page: confirms the request made on recovery.html and
+<!-- Reset-link-sent page: confirms the request made on the recovery route and
      links back to the login. Shows the typed e-mail, or the mockup fallback
      when the page is opened directly. -->
 
 <script setup>
+import "../../css/signup-recovery.css";
 import { ref } from "vue";
-import PageLayout from "./components/PageLayout.vue";
+import PageLayout from "../components/PageLayout.vue";
 import {
   RECOVERY_EMAIL_KEY,
   readDemoEmail,
-} from "./lib/demo-flow.js";
-import { useLanguage } from "./lib/language.js";
+} from "../lib/demo-flow.js";
+import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
 const email = ref(readDemoEmail(RECOVERY_EMAIL_KEY));
@@ -34,7 +35,7 @@ document.title = t("title.recoverySent");
     </p>
     <p class="form-note">{{ t("recoverySent.nextStep") }}</p>
 
-    <a class="secondary-link" href="login.html">
+    <a class="secondary-link" href="#/login">
       {{ t("recovery.back") }}
     </a>
   </PageLayout>

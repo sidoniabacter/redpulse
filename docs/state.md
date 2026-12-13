@@ -6,11 +6,39 @@ it replaces "what were we doing?" at the start of each conversation.
 Update it at the end of a work session. Delete what is finished.
 
 ## In progress
-
 - None.
 
 ## Current behavior
 
+- Added Vue role dashboards for donor, patient, relative, and administrator:
+  reusable request cards/table/form/status components, reactive in-memory
+  request actions, numeric and checkbox v-model fields, v-if/v-else/v-show,
+  RouterLink/router.push navigation, Vue-owned password visibility and demo
+  toggles, and basic role/admin route guards. Verified: Vite build green,
+  36 Playwright tests pass, bin/check green with existing warnings.
+
+- 2026-12-10 session, two steps. (1) Reorganized src/ after the task-list
+  reference project: the 9 page components moved from src/ into src/views/
+  with a View suffix (App.vue → views/LoginView.vue, Index.vue →
+  views/IndexView.vue, Home.vue → views/HomeView.vue, Admin.vue →
+  views/AdminView.vue, AdminHome.vue → views/AdminHomeView.vue, Signup.vue →
+  views/SignupView.vue, SignupSuccess.vue → views/SignupSuccessView.vue,
+  Recovery.vue → views/RecoveryView.vue, RecoverySent.vue →
+  views/RecoverySentView.vue). (2) Added vue-router (owner-requested; the
+  dependency reopens the 2026-12-04 "Fără Router" choice): the app is now a
+  single-page app exactly like task-list — src/main.js entry, src/router.js
+  with hash history, src/App.vue shell rendering <RouterView/>. The 9 HTML
+  pages and 9 per-page entries are gone; index.html is the one shell. Routes:
+  #/ (landing), #/login, #/home, #/admin-login, #/admin-home, #/signup,
+  #/signup-success, #/recovery, #/recovery-sent. Each view imports its css/
+  stylesheet (imported styles are global; navigation accumulates them).
+  js/login.js and js/admin.js keep their logic but each body is wrapped in an
+  exported init function (initLoginForm / initAdminForm) called from the
+  view's onMounted, because the router can remount a view without a reload;
+  their navigations use location.hash. LoginView reads the role from the
+  router query (#/login?role=donator) instead of location.search. All 32
+  Playwright tests updated to hash URLs (assertions unchanged). Verified:
+  yarn build green, 32/32 tests pass in the container.
 - The public landing page offers Donor, Patient, Relative, and Admin sign-in.
   Romanian is the default language; the landing-page RO/EN selector saves the
   preference for all current pages. Desktop and phone mockups are in
