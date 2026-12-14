@@ -403,3 +403,12 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
 - Why: Each role gets a useful landing page while the mockup-based request workflows remain available. The cost is maintaining extra routes, localized UI, and tests; existing patient and relative root links now open Home.
 
 - Rejected: Keeping the request panel as Home and making Requests only scroll to it, because Home and Requests would not be distinct destinations.
+
+## 2026-12-14: Admin Home dashboard
+
+- Decision: Make `#/admin-home` the mockup-based admin overview, keep request moderation at `#/admin-requests`, reuse the shared EN/RO language preference, and leave Users and Blood Groups as display-only navigation items.
+- Why: This matches the requested admin landing screen while preserving the existing request workflow and avoiding unrequested management pages. The cost is maintaining another localized route and its tests, and the dashboard figures remain demo content.
+- Rejected:
+  - Keep the request table as the admin Home screen: it does not match the supplied overview mockup.
+  - Build Users and Blood Groups pages now: those workflows were outside the approved Home-only scope.
+  - Add a separate language mechanism: the existing shared preference already supports both languages.
