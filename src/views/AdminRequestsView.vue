@@ -7,6 +7,7 @@ import "../../css/dashboard.css";
 import { computed, ref, watchEffect } from "vue";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
 import RequestTable from "../components/RequestTable.vue";
+import { clearAuth } from "../lib/app-config.js";
 import {
   closeRequest,
   removeRequest,
@@ -16,6 +17,7 @@ import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
 const filter = ref("All");
+// Keeps the table rows in sync with the selected status filter.
 const filteredRequests = computed(() =>
   filter.value === "All"
     ? requests.value
@@ -24,13 +26,14 @@ const filteredRequests = computed(() =>
       ),
 );
 
+// Updates the browser title when the selected language changes.
 watchEffect(() => {
   document.title = t("adminRequests.pageTitle");
 });
 </script>
 
 <template>
-  <AppDashboardShell role="admin">
+  <AppDashboardShell role="admin" @sign-out="clearAuth">
     <div class="admin-requests-page">
       <header class="mockup-page-heading">
         <h1>{{ t("adminRequests.title") }}</h1>

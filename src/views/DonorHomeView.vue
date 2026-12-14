@@ -5,6 +5,7 @@
 import { computed } from "vue";
 import { RouterLink } from "vue-router";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
+import { clearAuth } from "../lib/app-config.js";
 import { requests } from "../lib/request-store.js";
 import { useLanguage } from "../lib/language.js";
 
@@ -19,7 +20,7 @@ document.title = t("dashboard.donorHomeTitle");
 </script>
 
 <template>
-  <AppDashboardShell role="donator">
+  <AppDashboardShell role="donator" @sign-out="clearAuth">
     <div class="dashboard-home-page">
       <header class="dashboard-home-hero">
         <div class="dashboard-home-copy">

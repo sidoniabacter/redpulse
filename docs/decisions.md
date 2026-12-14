@@ -604,3 +604,9 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
   views) with restatements of the code line-by-line; documenting every
   inline template handler (`@click="..."` one-liners), which would be noise
   around expressions the surrounding comments already cover.
+
+## 2026-12-14: Dashboard shell emits sign-out
+
+- Decision: Have `AppDashboardShell.vue` emit `sign-out` from its logout links and let the six parent views call `clearAuth`, while the links continue navigating to `/login`.
+- Why: This keeps authentication cleanup in the parent and gives the shared shell a meaningful event alongside its `role` prop, bringing the project to five components with both props and emits. The cost is maintaining the event contract and listener in each parent view.
+- Rejected: Calling `clearAuth` directly inside the shell, because it couples shared UI to authentication storage; adding an event with no real behavior just to meet the component count.

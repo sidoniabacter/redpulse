@@ -5,6 +5,7 @@
 import { computed, watchEffect } from "vue";
 import { RouterLink } from "vue-router";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
+import { clearAuth } from "../lib/app-config.js";
 import { requests } from "../lib/request-store.js";
 import { useLanguage } from "../lib/language.js";
 
@@ -14,6 +15,7 @@ const props = defineProps({
 });
 
 const { t } = useLanguage();
+// Selects the route and localized Home copy for the current role.
 const requestRoute = computed(() =>
   props.role === "apartinator" ? "/relative/requests" : "/patient/requests",
 );
@@ -41,13 +43,14 @@ const activeRequest = computed(() => {
   return own[0] ?? requests.value.find((request) => request.id === 1) ?? null;
 });
 
+// Keeps the browser title in sync with the role-specific page heading.
 watchEffect(() => {
   document.title = `${homeTitle.value} | RedPulse`;
 });
 </script>
 
 <template>
-  <AppDashboardShell :role="props.role">
+  <AppDashboardShell :role="props.role" @sign-out="clearAuth">
     <div class="dashboard-home-page">
       <header class="dashboard-home-hero">
         <div class="dashboard-home-copy">

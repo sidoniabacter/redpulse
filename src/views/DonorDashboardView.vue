@@ -5,6 +5,7 @@
 import { computed, ref } from "vue";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
 import RequestCard from "../components/RequestCard.vue";
+import { clearAuth } from "../lib/app-config.js";
 import { requests } from "../lib/request-store.js";
 import { useLanguage } from "../lib/language.js";
 
@@ -33,6 +34,7 @@ const matchedRequests = computed(() =>
     return request.status !== "Closed" && matchesGroup && matchesDistance;
   }),
 );
+// Counts open requests for the summary above the matched-request list.
 const newRequestCount = computed(
   () => requests.value.filter((request) => request.status === "Open").length,
 );
@@ -55,7 +57,7 @@ function toggleRequest(id) {
 </script>
 
 <template>
-  <AppDashboardShell role="donator">
+  <AppDashboardShell role="donator" @sign-out="clearAuth">
     <header class="mockup-page-heading">
       <h1>{{ t("dashboard.donorTitle") }}</h1>
       <p>{{ t("dashboard.donorSubtitle") }}</p>

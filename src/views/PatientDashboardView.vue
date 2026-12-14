@@ -9,6 +9,7 @@ import { computed, reactive, ref, watchEffect } from "vue";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
 import PatientRequestCard from "../components/PatientRequestCard.vue";
 import StatusBadge from "../components/StatusBadge.vue";
+import { clearAuth } from "../lib/app-config.js";
 import {
   addRequest,
   closeRequest,
@@ -65,6 +66,7 @@ const createForm = reactive({
 const volume = computed(() => Number(editForm.units || 0) * 450);
 const createVolume = computed(() => Number(createForm.units || 0) * 450);
 
+// Updates the browser title when the selected language changes.
 watchEffect(() => {
   document.title = `${t("dashboard.patientTitle")} | RedPulse`;
 });
@@ -132,7 +134,7 @@ function sendNewRequest() {
 </script>
 
 <template>
-  <AppDashboardShell :role="props.role">
+  <AppDashboardShell :role="props.role" @sign-out="clearAuth">
     <header class="mockup-page-heading">
       <h1>{{ t("dashboard.patientTitle") }}</h1>
       <p>{{ t("dashboard.patientSubtitle") }}</p>

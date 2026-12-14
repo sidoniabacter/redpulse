@@ -6,6 +6,7 @@ import "../../css/admin-home.css";
 import { computed, watchEffect } from "vue";
 import { RouterLink } from "vue-router";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
+import { clearAuth } from "../lib/app-config.js";
 import { requests } from "../lib/request-store.js";
 import { useLanguage } from "../lib/language.js";
 
@@ -24,6 +25,7 @@ const closedCount = computed(
   () => requests.value.filter((request) => request.status === "Closed").length,
 );
 
+// Builds the four overview cards from the current request counts.
 const summaryStats = computed(() => [
   { value: openCount.value, label: "adminHome.activeRequests", tone: "active" },
   { value: matchedCount.value, label: "adminHome.matched", tone: "new" },
@@ -40,13 +42,14 @@ const summaryStats = computed(() => [
 const statusTones = { Open: "new", Matched: "active", Closed: "closed" };
 const recentRequests = computed(() => requests.value.slice(0, 3));
 
+// Keeps the browser title aligned with the current language.
 watchEffect(() => {
   document.title = t("title.adminHome");
 });
 </script>
 
 <template>
-  <AppDashboardShell role="admin">
+  <AppDashboardShell role="admin" @sign-out="clearAuth">
     <div class="admin-home-page">
       <header class="mockup-page-heading admin-home-heading">
         <h1>{{ t("adminHome.title") }}</h1>

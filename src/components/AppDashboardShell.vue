@@ -7,7 +7,6 @@
 import "../../css/mockup-dashboard.css";
 import { computed, ref, watch } from "vue";
 import { RouterLink, useRoute, useRouter } from "vue-router";
-import { clearAuth } from "../lib/app-config.js";
 import { useLanguage } from "../lib/language.js";
 
 const props = defineProps({
@@ -16,6 +15,7 @@ const props = defineProps({
   role: { type: String, required: true },
 });
 
+const emit = defineEmits(["sign-out"]);
 const route = useRoute();
 const router = useRouter();
 const { language, setLanguage, t } = useLanguage();
@@ -246,7 +246,7 @@ watch(
               {{ t("dashboard.profile") }}
             </a>
             <span aria-hidden="true">·</span>
-            <RouterLink to="/login" @click="clearAuth">
+            <RouterLink to="/login" @click="emit('sign-out')">
               {{ t("dashboard.logout") }}
             </RouterLink>
           </div>
@@ -254,7 +254,7 @@ watch(
             <a :href="baseRoute" @click="handleNavigation($event, baseRoute)">
               {{ t(`role.${role}`) }} · {{ t("dashboard.profile") }}
             </a>
-            <RouterLink to="/login" @click="clearAuth">
+            <RouterLink to="/login" @click="emit('sign-out')">
               {{ t("dashboard.logout") }}
             </RouterLink>
           </template>
@@ -277,7 +277,7 @@ watch(
         <i class="bi" :class="item.icon" aria-hidden="true"></i>
         <span>{{ item.label }}</span>
       </a>
-      <RouterLink to="/login" @click="clearAuth">
+      <RouterLink to="/login" @click="emit('sign-out')">
         <i class="bi bi-person" aria-hidden="true"></i>
         <span>{{ t("dashboard.profile") }}</span>
       </RouterLink>

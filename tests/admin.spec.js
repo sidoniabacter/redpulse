@@ -193,6 +193,8 @@ test("signs in with the demo admin account and opens the staff area", async ({
   await expect(page.locator(".admin-home-stat")).toHaveCount(4);
   await page.getByRole("link", { name: "Sign out" }).click();
   await expect(page).toHaveURL(/#\/login$/);
+  await page.goto("/#/admin-requests");
+  await expect(page).toHaveURL(/#\/admin-login$/);
 });
 
 test("reveals and hides the demo admin account details", async ({ page }) => {

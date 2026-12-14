@@ -338,6 +338,8 @@ test("signs in as a donor and returns to login from the dashboard", async ({
   await expect(
     page.getByRole("heading", { name: "Sign in to your account" }),
   ).toBeVisible();
+  await page.goto("/#/donor");
+  await expect(page).toHaveURL(/#\/login$/);
 });
 
 test("routes patient and relative logins to their matching dashboards", async ({
