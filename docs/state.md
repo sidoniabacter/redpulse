@@ -10,6 +10,19 @@ Update it at the end of a work session. Delete what is finished.
 
 ## Current behavior
 
+- 2026-12-14 session (3): fixed the post-login nav highlight in
+  `src/components/AppDashboardShell.vue`. A hardcoded `activeKey = "home"`
+  forced the Home item active on every page, so two sections were colored at
+  once (e.g. Home and Requests on `#/donor/requests`). `isActive` now
+  highlights exactly one item: the route page currently shown, or the
+  in-page anchor clicked (`#notifications`, `#nearby-centers`); a `watch` on
+  the route clears the anchor highlight on any navigation. No CSS change —
+  the mockup pink `.active` style already existed and now applies to a
+  single item on desktop sidebar and mobile bottom nav. Regression
+  assertion added to the donor Home test (Home not active on the requests
+  page). Verified: container `yarn build`, all 44 Playwright tests,
+  bin/check green (6 pre-existing doc warnings).
+
 - 2026-12-14 session (2): the role Home dashboards now read live store data.
   Admin Home (`#/admin-home`) stat cards became real counts (Active = Open,
   Matched, Closed, Total — "New today" was replaced because the store has no

@@ -494,3 +494,28 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
   - Deriving urgency only at creation and never on edit: the flag would go
     stale the moment the edit dialog changed the units, since units are
     editable and urgency follows them.
+
+## 2026-12-14: Nav highlight follows the current section only
+
+- Decision: Derive the post-login nav highlight from the current route
+  (or the clicked in-page anchor) in `AppDashboardShell.vue`, so exactly
+  one section is colored at a time, instead of hardcoding the Home item
+  as always active.
+
+- Why: The hardcoded `activeKey = "home"` left "Acasă" highlighted on
+  every page, so two sections were colored at once (Home plus the page
+  you clicked into), which contradicted the mockup and the requested
+  click-what-you-color behavior. The existing pink `.active` style
+  needed no CSS change; a route `watch` clears an anchor highlight on
+  any navigation. The cost: right after login "Acasă" is highlighted
+  without a click (it follows the current page, matching the mockup and
+  the existing tests), and anchor items (`#notifications`,
+  `#nearby-centers`) need the watch to avoid staying lit after
+  navigating away via links that bypass the click handler.
+
+- Rejected: Highlighting only on literal nav clicks (nothing lit right
+  after login) — proposed as the strict reading of the request, but the
+  mockup shows "Acasă" lit on the Home page and existing tests pin that
+  behavior; a CSS-only fix — the bug was in the active-item logic, not
+  the styling; per-page highlight state in each view — duplicates what
+  the shared shell's `useRoute()` already knows.

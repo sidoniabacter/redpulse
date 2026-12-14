@@ -1,6 +1,6 @@
 <script setup>
 import "../../css/mockup-dashboard.css";
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { RouterLink, useRoute, useRouter } from "vue-router";
 import { clearAuth } from "../lib/app-config.js";
 import { useLanguage } from "../lib/language.js";
@@ -19,7 +19,6 @@ const baseRoute = computed(() => {
   if (props.role === "apartinator") return "/relative";
   return "/patient";
 });
-const activeKey = "home";
 const navItems = computed(() => {
   if (props.role === "admin") {
     return [
@@ -117,12 +116,9 @@ const mobileNavItems = computed(() => {
 
 function isActive(item) {
   if (!item.href) return false;
-  if (item.href === baseRoute.value) {
-    return item.key === activeKey && activeAnchor.value === null;
-  }
   return item.href.startsWith("#")
     ? activeAnchor.value === item.href
-    : route.path === item.href;
+    : route.path === item.href && activeAnchor.value === null;
 }
 
 function handleNavigation(event, href) {
@@ -142,6 +138,13 @@ function handleNavigation(event, href) {
   activeAnchor.value = null;
   router.push(href);
 }
+
+watch(
+  () => route.fullPath,
+  () => {
+    activeAnchor.value = null;
+  },
+);
 </script>
 
 <template>

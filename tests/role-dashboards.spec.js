@@ -101,6 +101,7 @@ test("donor Home previews activity and links to matched requests", async ({
     page.getByRole("heading", { name: "Matched requests for you" }),
   ).toBeVisible();
   await expect(requestsLink).toHaveClass(/active/);
+  await expect(homeLink).not.toHaveClass(/active/);
 });
 
 test("donor requests route requires a donor session", async ({ page }) => {
