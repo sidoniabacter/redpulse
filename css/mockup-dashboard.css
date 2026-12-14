@@ -108,8 +108,23 @@
   font-size: 0.72rem;
 }
 
+.mockup-language {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
 .mockup-language select {
-  padding: 5px;
+  padding: 5px 22px 5px 8px;
+  appearance: none;
+}
+
+.mockup-language i {
+  position: absolute;
+  right: 8px;
+  color: var(--color-brand-dark);
+  font-size: 0.72rem;
+  pointer-events: none;
 }
 
 .mockup-dashboard-layout {
