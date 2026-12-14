@@ -128,6 +128,28 @@ test("dashboard language selector updates the whole mockup screen", async ({
   await expect(
     page.getByRole("heading", { name: "Matched requests for you" }),
   ).toBeVisible();
+
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "admin");
+  });
+  await page.goto("/#/admin-home");
+
+  const adminLanguage = page.locator(".mockup-language select");
+
+  await expect(adminLanguage).toBeVisible();
+  await adminLanguage.selectOption("ro");
+  await expect(
+    page.getByRole("heading", { name: "Panou administrator" }),
+  ).toBeVisible();
+  await expect(page).toHaveTitle("Panou administrator | RedPulse");
+  await expect(page.getByRole("link", { name: "Deschide lista cererilor" }))
+    .toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "ro");
+  await adminLanguage.selectOption("en");
+  await expect(
+    page.getByRole("heading", { name: "Admin dashboard" }),
+  ).toBeVisible();
+  await expect(page).toHaveTitle("Admin dashboard | RedPulse");
 });
 
 test("patient mockup edits request details and shows a donor response", async ({
@@ -237,10 +259,62 @@ test("patient and relative Home summaries link to their request panels", async (
   }
 });
 
-test("admin dashboard filters and closes requests", async ({ page }) => {
+test("admin Home matches the mockup and opens the requests panel", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "admin");
+  });
   await page.goto("/#/admin-home");
+
   await expect(
-    page.getByRole("heading", { name: "Welcome to the staff area" }),
+    page.getByRole("heading", { name: "Admin dashboard" }),
+  ).toBeVisible();
+  await expect(page.locator(".admin-home-stat")).toHaveCount(4);
+  await expect(
+    page.locator(".admin-home-stat > strong"),
+  ).toHaveText(["24", "6", "18", "3"]);
+  await expect(
+    page.getByText("Request A+ · Cluj-Napoca"),
+  ).toBeVisible();
+  await expect(
+    page.locator(".mockup-sidebar nav a.active"),
+  ).toHaveText("Dashboard");
+  await expect(
+    page.locator(".mockup-sidebar .mockup-nav-disabled"),
+  ).toHaveCount(2);
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  await expect(page.locator(".mockup-bottom-nav a.active")).toHaveText(
+    "Dashboard",
+  );
+  await expect(page.getByRole("combobox", { name: "Select language" }))
+    .toBeVisible();
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          document.documentElement.scrollWidth <=
+          document.documentElement.clientWidth,
+      ),
+    )
+    .toBe(true);
+
+  await page.getByRole("link", { name: "Open request list" }).click();
+  await expect(page).toHaveURL(/#\/admin-requests$/);
+  await expect(
+    page.getByRole("heading", { name: "Manage requests" }),
+  ).toBeVisible();
+});
+
+test("admin requests panel filters and closes requests", async ({ page }) => {
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "admin");
+  });
+  await page.goto("/#/admin-requests");
+  await expect(
+    page.getByRole("heading", { name: "Manage requests" }),
   ).toBeVisible();
   await page.getByLabel("Filter by status").selectOption("Closed");
   await expect(page.getByText("Showing 1 of 3 requests")).toBeVisible();

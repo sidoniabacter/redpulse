@@ -1,5 +1,6 @@
 <script setup>
 import StatusBadge from "./StatusBadge.vue";
+import { useLanguage } from "../lib/language.js";
 
 defineProps({
   requests: { type: Array, required: true },
@@ -7,21 +8,27 @@ defineProps({
 });
 
 const emit = defineEmits(["close", "remove"]);
+const { t } = useLanguage();
 </script>
 
 <template>
   <div>
     <p class="table-counter">
-      Showing {{ requests.length }} of {{ total }} requests
+      {{
+        t("adminRequests.counter", {
+          shown: requests.length,
+          total,
+        })
+      }}
     </p>
     <table v-if="requests.length" class="request-table">
       <thead>
         <tr>
-          <th>Patient</th>
-          <th>Group</th>
-          <th>Hospital</th>
-          <th>Status</th>
-          <th>Actions</th>
+          <th>{{ t("adminRequests.patient") }}</th>
+          <th>{{ t("adminRequests.group") }}</th>
+          <th>{{ t("adminRequests.hospital") }}</th>
+          <th>{{ t("adminRequests.status") }}</th>
+          <th>{{ t("adminRequests.actions") }}</th>
         </tr>
       </thead>
       <tbody>
@@ -36,21 +43,21 @@ const emit = defineEmits(["close", "remove"]);
               class="table-action"
               @click="emit('close', request.id)"
             >
-              Close
+              {{ t("adminRequests.close") }}
             </button>
             <button
               type="button"
               class="table-action"
               @click="emit('remove', request.id)"
             >
-              Delete
+              {{ t("adminRequests.delete") }}
             </button>
           </td>
         </tr>
       </tbody>
     </table>
     <p v-else class="empty-state">
-      No requests match the filter.
+      {{ t("adminRequests.empty") }}
     </p>
   </div>
 </template>

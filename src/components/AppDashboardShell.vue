@@ -14,12 +14,42 @@ const router = useRouter();
 const { language, setLanguage, t } = useLanguage();
 const activeAnchor = ref(null);
 const baseRoute = computed(() => {
+  if (props.role === "admin") return "/admin-home";
   if (props.role === "donator") return "/donor";
   if (props.role === "apartinator") return "/relative";
   return "/patient";
 });
 const activeKey = "home";
 const navItems = computed(() => {
+  if (props.role === "admin") {
+    return [
+      {
+        key: "home",
+        label: t("dashboard.adminHome"),
+        href: "/admin-home",
+        icon: "bi-house",
+      },
+      {
+        key: "requests",
+        label: t("dashboard.requests"),
+        href: "/admin-requests",
+        icon: "bi-file-earmark-medical",
+      },
+      {
+        key: "users",
+        label: t("dashboard.users"),
+        href: null,
+        icon: "bi-people",
+      },
+      {
+        key: "blood-groups",
+        label: t("dashboard.bloodGroups"),
+        href: null,
+        icon: "bi-droplet",
+      },
+    ];
+  }
+
   if (props.role === "donator") {
     return [
       {
@@ -72,9 +102,9 @@ const navItems = computed(() => {
 });
 const mobileNavItems = computed(() => {
   const items = navItems.value.filter(
-    (item) => item.key !== "notifications",
+    (item) => item.key !== "notifications" && item.href,
   );
-  if (props.role !== "donator") {
+  if (props.role !== "donator" && props.role !== "admin") {
     items.push({
       key: "centers",
       label: t("dashboard.centers"),
@@ -86,6 +116,7 @@ const mobileNavItems = computed(() => {
 });
 
 function isActive(item) {
+  if (!item.href) return false;
   if (item.href === baseRoute.value) {
     return item.key === activeKey && activeAnchor.value === null;
   }
@@ -95,6 +126,11 @@ function isActive(item) {
 }
 
 function handleNavigation(event, href) {
+  if (!href) {
+    event.preventDefault();
+    return;
+  }
+
   if (href.startsWith("#")) {
     event.preventDefault();
     activeAnchor.value = href;
@@ -109,7 +145,10 @@ function handleNavigation(event, href) {
 </script>
 
 <template>
-  <div class="mockup-app-shell">
+  <div
+    class="mockup-app-shell"
+    :class="{ 'admin-app-shell': props.role === 'admin' }"
+  >
     <header class="mockup-topbar">
       <RouterLink class="mockup-brand" :to="baseRoute">
         <span class="mockup-brand-mark" aria-hidden="true"></span>
@@ -142,6 +181,7 @@ function handleNavigation(event, href) {
             <option value="ro">RO</option>
             <option value="en">EN</option>
           </select>
+          <i class="bi bi-chevron-down" aria-hidden="true"></i>
         </label>
       </div>
     </header>
@@ -149,25 +189,49 @@ function handleNavigation(event, href) {
     <div class="mockup-dashboard-layout">
       <aside class="mockup-sidebar">
         <nav :aria-label="t('dashboard.navLabel')">
-          <a
-            v-for="item of navItems"
-            :key="item.key"
-            :href="item.href"
-            :class="{ active: isActive(item) }"
-            @click="handleNavigation($event, item.href)"
-          >
-            <i class="bi" :class="item.icon" aria-hidden="true"></i>
-            {{ item.label }}
-          </a>
+          <template v-for="item of navItems" :key="item.key">
+            <a
+              v-if="item.href"
+              :href="item.href"
+              :class="{ active: isActive(item) }"
+              @click="handleNavigation($event, item.href)"
+            >
+              <i class="bi" :class="item.icon" aria-hidden="true"></i>
+              {{ item.label }}
+            </a>
+            <span v-else class="mockup-nav-disabled" aria-disabled="true">
+              <i class="bi" :class="item.icon" aria-hidden="true"></i>
+              {{ item.label }}
+            </span>
+          </template>
         </nav>
         <div class="mockup-profile">
-          <span>{{ t("dashboard.profile").toUpperCase() }}</span>
-          <a :href="baseRoute" @click="handleNavigation($event, baseRoute)">
-            {{ t(`role.${role}`) }} · {{ t("dashboard.profile") }}
-          </a>
-          <RouterLink to="/login" @click="clearAuth">
-            {{ t("dashboard.logout") }}
-          </RouterLink>
+          <span>
+            {{
+              t(
+                props.role === "admin"
+                  ? "dashboard.myAccount"
+                  : "dashboard.profile",
+              ).toUpperCase()
+            }}
+          </span>
+          <div v-if="props.role === 'admin'" class="mockup-profile-links">
+            <a :href="baseRoute" @click="handleNavigation($event, baseRoute)">
+              {{ t("dashboard.profile") }}
+            </a>
+            <span aria-hidden="true">·</span>
+            <RouterLink to="/login" @click="clearAuth">
+              {{ t("dashboard.logout") }}
+            </RouterLink>
+          </div>
+          <template v-else>
+            <a :href="baseRoute" @click="handleNavigation($event, baseRoute)">
+              {{ t(`role.${role}`) }} · {{ t("dashboard.profile") }}
+            </a>
+            <RouterLink to="/login" @click="clearAuth">
+              {{ t("dashboard.logout") }}
+            </RouterLink>
+          </template>
         </div>
       </aside>
 

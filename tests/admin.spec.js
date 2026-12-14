@@ -188,13 +188,10 @@ test("signs in with the demo admin account and opens the staff area", async ({
 
   await expect(page).toHaveURL(/#\/admin-home$/);
   await expect(
-    page.getByRole("heading", { name: "Welcome to the staff area" }),
+    page.getByRole("heading", { name: "Admin dashboard" }),
   ).toBeVisible();
-  await expect(page.getByText("Signed in as:")).toBeVisible();
-  await expect(page.getByText("Signed in as:")).toContainText(
-    "Administrator",
-  );
-  await page.getByRole("link", { name: "Return to public login" }).click();
+  await expect(page.locator(".admin-home-stat")).toHaveCount(4);
+  await page.getByRole("link", { name: "Sign out" }).click();
   await expect(page).toHaveURL(/#\/login$/);
 });
 

@@ -31,6 +31,16 @@
   --color-demo-text: #514441;
   --color-demo-strong: #332523;
 
+  /* Status colors used by the admin request overview */
+  --color-status-today-background: #eaf1f5;
+  --color-status-today-text: #5b7d8e;
+  --color-status-new-background: #fff2d6;
+  --color-status-new-text: #916922;
+  --color-status-active-background: #e6f2ec;
+  --color-status-active-text: #528171;
+  --color-status-review-background: #eaf1f5;
+  --color-status-review-text: #53788c;
+
   /* Fonts */
   --font-body: "Segoe UI", Arial, sans-serif;
   --font-display: Georgia, "Times New Roman", serif;

@@ -21,7 +21,8 @@ TODO: one line per part: what it is responsible for.
   (a shell that renders <RouterView/>) with src/router.js, which maps hash
   routes to the page components in src/views/ — IndexView (the landing at
   #/), LoginView (#/login), HomeView (#/home), AdminView (#/admin-login),
-  AdminHomeView (#/admin-home), SignupView (#/signup),
+  AdminHomeView (#/admin-home), AdminRequestsView (#/admin-requests),
+  SignupView (#/signup),
   SignupSuccessView (#/signup-success), RecoveryView (#/recovery),
   RecoverySentView (#/recovery-sent), DonorHomeView (#/donor),
   DonorDashboardView (#/donor/requests),
@@ -37,9 +38,9 @@ TODO: one line per part: what it is responsible for.
   navigation; RequestCard, RequestForm, RequestTable and StatusBadge render
   reusable request UI
 - **Role dashboards**: DonorDashboardView, PatientDashboardView,
-  RelativeDashboardView and the admin requests panel use shared
-  `RequestCard`, `RequestForm`, `RequestTable`, `StatusBadge`, and
-  `DashboardShell` components. Demo requests live in
+  RelativeDashboardView, AdminHomeView, and AdminRequestsView use the
+  responsive `AppDashboardShell`; AdminRequestsView also uses `RequestTable`
+  and `StatusBadge`. Demo requests live in
   `src/lib/request-store.js` as reactive in-memory data.
 - **Shared logic**: src/lib/app-config.js – role labels and local/session
   storage helpers; src/lib/request-store.js – reactive demo requests and
@@ -74,6 +75,9 @@ TODO: who calls whom, and through what (HTTP, a function call, a queue, a file).
 - Patient and relative sign-in open role-specific overviews at #/patient and
   #/relative. Their shared request panel is at the corresponding /requests
   route.
+- Admin sign-in opens the mockup-based Home dashboard at #/admin-home;
+  Requests opens the existing demo moderation panel at #/admin-requests.
+  The admin dashboard language selector uses the shared saved preference.
 - Each view imports its stylesheet; dashboard views share the responsive
   mockup shell and CSS
 - The landing page's language selector stores the choice in localStorage;

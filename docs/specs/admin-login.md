@@ -13,9 +13,7 @@ checked in client-side JavaScript; this is not real authentication.
 - Authenticating real accounts or determining whether an admin exists.
 - Sending credentials to a server, storing them, or creating a persistent
   session.
-- A dedicated admin dashboard with management tools: after login, the admin
-  lands on a simple staff home page (`admin-home.html`) with placeholder
-  content only.
+- Admin user management, blood-group management, and real moderation.
 - A role dropdown on the admin page: the donor roles (Donator / Pacient /
   Apartinator) apply only to the public login, which stays untouched.
 - Password recovery.
@@ -39,9 +37,15 @@ checked in client-side JavaScript; this is not real authentication.
       demo admin account, when I submit the form, then an
       incorrect-credentials message is shown and I remain on the admin page.
 - [ ] Given I enter the demo admin credentials, when I submit the form, then
-      I am navigated to `admin-home.html`, which shows the "Welcome to the
-      staff area" heading, a "Signed in as: Administrator" note, and a link
-      that returns to the public login page.
+      I am navigated to `#/admin-home`, which shows the admin dashboard from
+      the mockup with request summary cards, recent requests, activity, and
+      admin navigation.
+- [ ] The Home dashboard language selector uses the shared saved language
+      preference and translates its labels between Romanian and English.
+- [ ] The Requests navigation opens `#/admin-requests`, where the existing
+      demo request filter and moderation actions remain available.
+- [ ] Users and Blood Groups are visible in the Home navigation but do not
+      open management pages in this scope.
 - [ ] The demo admin credentials are hidden initially and can be revealed or
       hidden using the demo-account control.
 - [ ] I can show or hide the password without changing its value.

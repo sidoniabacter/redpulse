@@ -10,6 +10,13 @@ Update it at the end of a work session. Delete what is finished.
 
 ## Current behavior
 
+- 2026-12-14 session: the admin login opens a mockup-matched, bilingual Home
+  dashboard at `#/admin-home` with summary cards, recent requests, activity,
+  responsive navigation, and the shared language selector. Requests opens
+  the preserved moderation panel at `#/admin-requests`; Users and Blood Groups
+  are display-only in this scope. Verified: Vite build, all 41 Playwright
+  tests, and `bin/check.cmd` pass; check reports the 6 existing doc warnings.
+
 - 2026-12-13 session, rebuilt donor and patient/relative dashboard screens to
   match their desktop and phone mockups. Donors get request filters/cards and
   an approximate nearby-center map; patient/relative Home pages summarize

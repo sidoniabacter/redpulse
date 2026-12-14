@@ -135,6 +135,7 @@
 }
 
 .mockup-sidebar nav a,
+.mockup-nav-disabled,
 .mockup-bottom-nav a {
   display: flex;
   align-items: center;
@@ -148,6 +149,27 @@
   min-height: 40px;
   padding: 0 13px;
   border-radius: 10px;
+}
+
+.mockup-nav-disabled {
+  min-height: 40px;
+  padding: 0 13px;
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.admin-app-shell .mockup-sidebar nav i {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: currentColor;
+  font-size: 0;
+}
+
+.admin-app-shell .mockup-sidebar nav i::before {
+  content: none;
 }
 
 .mockup-sidebar nav a.active {
@@ -170,6 +192,12 @@
 .mockup-profile a {
   color: var(--color-ink-muted);
   text-decoration: none;
+}
+
+.mockup-profile-links {
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .mockup-dashboard-main {
@@ -819,6 +847,42 @@
   display: none;
 }
 
+.admin-app-shell .mockup-language {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.admin-app-shell .mockup-dashboard-main {
+  padding-top: 20px;
+}
+
+.admin-app-shell .mockup-language select {
+  min-width: 80px;
+  min-height: 52px;
+  padding: 0 32px 0 16px;
+  appearance: none;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-brand-dark);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.admin-app-shell .mockup-language i {
+  position: absolute;
+  right: 12px;
+  color: var(--color-brand-dark);
+  font-size: 0.72rem;
+  pointer-events: none;
+}
+
+.admin-app-shell .mockup-language select:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-brand) 35%, transparent);
+  outline-offset: 3px;
+}
+
 @media (max-width: 900px) {
   .mockup-dashboard-layout {
     grid-template-columns: 190px minmax(0, 1fr);
@@ -853,6 +917,20 @@
   .mockup-language,
   .mockup-sidebar {
     display: none;
+  }
+
+  .admin-app-shell .mockup-language {
+    display: inline-flex;
+  }
+
+  .admin-app-shell .mockup-language select {
+    min-width: 64px;
+    min-height: 42px;
+    padding-left: 12px;
+  }
+
+  .admin-app-shell .mockup-language i {
+    right: 9px;
   }
 
   .notification-count {

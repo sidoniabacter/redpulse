@@ -2,9 +2,9 @@
 
 Status: draft · Owner: project owner
 
-This screen follows the "Admin – panou cereri" mockup in
-docs/mockups/redpulse.excalidraw. It is one screen of the prototype app
-page (`app.html`), switched with `v-if` from the screen menu — no Vue Router.
+This screen is available at `#/admin-requests` from the admin dashboard and
+follows the "Admin – panou cereri" mockup in docs/mockups/redpulse.excalidraw.
+Vue Router renders the screen; the request changes are in-memory demo data.
 
 ## Goal
 
@@ -19,7 +19,7 @@ status, so the prototype shows the moderation view from the mockup.
 
 ## Behavior
 
-- [ ] When I pick "Admin panel" from the screen menu, I see a table of all
+- [ ] When I open Requests from the admin dashboard, I see a table of all
       demo requests rendered with `v-for` from an array of objects in a
       `ref`, with stable `:key`s.
 - [ ] When I choose a status in the filter (All, Open, Matched, Closed), the

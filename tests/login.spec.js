@@ -109,7 +109,8 @@ test("language selection persists and translates every project page", async ({
     ["#/relative", "Cererea pacientului, pe scurt"],
     ["#/relative/requests", "Cererea mea"],
     ["#/admin-login", "Autentificare ca administrator"],
-    ["#/admin-home", "Bun venit în zona personalului"],
+    ["#/admin-home", "Panou administrator"],
+    ["#/admin-requests", "Gestionarea cererilor"],
     ["#/signup", "Creează un cont"],
     ["#/signup-success", "Cont creat"],
     ["#/recovery", "Resetează parola"],
@@ -123,6 +124,7 @@ test("language selection persists and translates every project page", async ({
     "#/patient/requests": "pacient",
     "#/relative": "apartinator",
     "#/relative/requests": "apartinator",
+    "#/admin-requests": "admin",
   };
 
   for (const [path, heading] of romanianPages) {
@@ -158,7 +160,8 @@ test("language selection persists and translates every project page", async ({
     ["#/relative", "The patient's request, at a glance"],
     ["#/relative/requests", "My request"],
     ["#/admin-login", "Sign in as administrator"],
-    ["#/admin-home", "Welcome to the staff area"],
+    ["#/admin-home", "Admin dashboard"],
+    ["#/admin-requests", "Manage requests"],
     ["#/signup", "Create an account"],
     ["#/signup-success", "Account created"],
     ["#/recovery", "Reset your password"],

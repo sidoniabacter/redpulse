@@ -7,6 +7,7 @@ import LoginView from "./views/LoginView.vue";
 import HomeView from "./views/HomeView.vue";
 import AdminView from "./views/AdminView.vue";
 import AdminHomeView from "./views/AdminHomeView.vue";
+import AdminRequestsView from "./views/AdminRequestsView.vue";
 import SignupView from "./views/SignupView.vue";
 import SignupSuccessView from "./views/SignupSuccessView.vue";
 import RecoveryView from "./views/RecoveryView.vue";
@@ -44,7 +45,7 @@ const router = createRouter({
       props: { role: "apartinator" },
     },
     { path: "/relative/requests", component: RelativeDashboardView },
-    { path: "/admin-requests", component: AdminHomeView },
+    { path: "/admin-requests", component: AdminRequestsView },
   ],
 });
 
