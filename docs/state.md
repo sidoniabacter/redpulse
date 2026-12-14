@@ -10,6 +10,25 @@ Update it at the end of a work session. Delete what is finished.
 
 ## Current behavior
 
+- 2026-12-15 session (2): the patient/relative requests page
+  (`#/patient/requests`, `#/relative/requests`) now shows ALL live requests
+  as a list, most recently active first, instead of a single active-request
+  card. `src/lib/request-store.js` gives every request `createdAt`/`updatedAt`
+  timestamps (set on create and on every accept/close/update mutation, with a
+  `requestRecency` helper; demo seed uses timestamps relative to page load
+  matching its "updated" labels); the view sorts by recency desc with an id
+  fallback for pre-timestamp localStorage data. Each card has its own Edit
+  and Close buttons (edit dialog saves to that card's id); "Create request"
+  moved to the page header. Closing a request keeps the existing Closed
+  status — it disappears from the patient/relative list (Closed filtered out)
+  and the donor matched list (already excluded), while the admin table and
+  admin Home counts keep it as Closed history. The old "Request closed" note
+  is gone since closed cards no longer render here. Tests: updated the
+  patient edit test (scoped selectors), added newest-first-order and
+  close-hides-from-patient-but-stays-for-admin tests (46 total). Verified:
+  container `yarn build`, all 46 Playwright tests, bin/check green (6
+  pre-existing doc warnings).
+
 - 2026-12-14 session (3): fixed the post-login nav highlight in
   `src/components/AppDashboardShell.vue`. A hardcoded `activeKey = "home"`
   forced the Home item active on every page, so two sections were colored at

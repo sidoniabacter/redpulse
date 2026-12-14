@@ -241,6 +241,10 @@
   font-size: 0.85rem;
 }
 
+.mockup-page-heading .mockup-button {
+  margin-top: 14px;
+}
+
 .dashboard-home-page {
   display: grid;
   gap: 22px;
@@ -675,6 +679,13 @@
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.9fr);
   gap: 26px;
+}
+
+.patient-request-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
 }
 
 .patient-request-card,

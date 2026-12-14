@@ -165,16 +165,81 @@ test("patient mockup edits request details and shows a donor response", async ({
   ).toBeVisible();
 
   await expect(page.getByText("Active request · A+")).toBeVisible();
-  await page.getByRole("button", { name: "Edit request" }).click();
+  const activeCard = page
+    .locator(".patient-request-card")
+    .filter({ hasText: "Active request · A+" });
+  await activeCard.getByRole("button", { name: "Edit request" }).click();
   await page.getByLabel("Units needed").fill("4");
   await expect(page.getByText("4 × 450 ml = 1800 ml")).toBeVisible();
   await page.getByRole("button", { name: "Save changes" }).click();
   await expect(page.getByText("4 units needed · Urgent")).toBeVisible();
+  await expect(
+    page.locator(".patient-request-card").first(),
+  ).toContainText("Active request · A+");
 
   await page.getByRole("button", { name: "View response" }).click();
   await expect(page.getByText(/The donor is interested/)).toBeVisible();
-  await page.getByRole("button", { name: "Close request" }).click();
-  await expect(page.getByText("This request is closed.")).toBeVisible();
+});
+
+test("patient requests list shows the most recent request first", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "pacient");
+  });
+  await page.goto("/#/patient/requests");
+  const cards = page.locator(".patient-request-card");
+  await expect(cards).toHaveCount(2);
+  await expect(cards.first()).toContainText("Active request · A+");
+  await expect(cards.nth(1)).toContainText("Active request · 0-");
+
+  await page.getByRole("button", { name: "Create request" }).click();
+  await page.getByLabel("Patient initials").fill("T.P.");
+  await page.getByLabel("Blood group").selectOption("B+");
+  await page.getByLabel("Hospital").fill("Spitalul Nou");
+  await page.getByRole("button", { name: "Send request" }).click();
+  await expect(cards.first()).toContainText("Spitalul Nou");
+
+  const oldestCard = page
+    .locator(".patient-request-card")
+    .filter({ hasText: "Active request · 0-" });
+  await oldestCard.getByRole("button", { name: "Edit request" }).click();
+  await page.getByLabel("Units needed").fill("3");
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(cards.first()).toContainText("Active request · 0-");
+  await expect(cards.nth(1)).toContainText("Spitalul Nou");
+  await expect(cards.nth(2)).toContainText("Active request · A+");
+  await expect(oldestCard).toContainText("3 units needed · Urgent");
+});
+
+test("closing a request hides it from the patient but keeps it for the admin", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "pacient");
+  });
+  await page.goto("/#/patient/requests");
+  const closedCard = page
+    .locator(".patient-request-card")
+    .filter({ hasText: "Active request · A+" });
+  await closedCard.getByRole("button", { name: "Close request" }).click();
+  await expect(page.locator(".patient-request-card")).toHaveCount(1);
+  await expect(
+    page.locator(".patient-request-card").first(),
+  ).toContainText("Active request · 0-");
+
+  await page.reload();
+  await expect(page.locator(".patient-request-card")).toHaveCount(1);
+
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "admin");
+  });
+  await page.goto("/#/admin-requests");
+  await page.getByLabel("Filter by status").selectOption("Closed");
+  await expect(page.getByRole("cell", { name: "A.M." })).toBeVisible();
+  await expect(
+    page.getByRole("cell", { name: "Elena Dumitru" }),
+  ).toBeVisible();
 });
 
 test("patient and relative Home summaries link to their request panels", async ({
@@ -457,8 +522,13 @@ test("a one-unit request is not marked urgent", async ({ page }) => {
   await page.getByLabel("Hospital").fill("Spitalul Municipal");
   await page.getByRole("button", { name: "Send request" }).click();
   await expect(page.getByText("Active request · 0+")).toBeVisible();
-  await expect(page.getByText("1 units needed")).toBeVisible();
-  await expect(page.locator(".request-units")).not.toContainText("Urgent");
+  const newCard = page
+    .locator(".patient-request-card")
+    .filter({ hasText: "Active request · 0+" });
+  await expect(newCard.locator(".request-units")).toContainText(
+    "1 units needed",
+  );
+  await expect(newCard.locator(".request-units")).not.toContainText("Urgent");
 
   await page.evaluate(() => {
     sessionStorage.setItem("redpulse_auth", "donator");

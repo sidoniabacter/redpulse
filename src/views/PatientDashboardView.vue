@@ -6,6 +6,7 @@ import {
   addRequest,
   closeRequest,
   isUrgentUnits,
+  requestRecency,
   requests,
   updateRequest,
 } from "../lib/request-store.js";
@@ -16,17 +17,26 @@ const props = defineProps({
 });
 
 const { t } = useLanguage();
-const editing = ref(false);
+const editingId = ref(null);
 const creating = ref(false);
 const responseExpanded = ref(false);
-const activeRequest = computed(() => {
-  const own = requests.value.filter(
-    (request) => request.createdBy === props.role,
-  );
-  return (
-    own[0] ?? requests.value.find((request) => request.id === 1) ?? null
-  );
-});
+
+// All live requests, most recently active first. Closed requests leave the
+// patient and donor views but stay visible to the admin.
+const visibleRequests = computed(() =>
+  requests.value
+    .filter((request) => request.status !== "Closed")
+    .slice()
+    .sort((a, b) => {
+      const diff = requestRecency(b) - requestRecency(a);
+      return diff !== 0 ? diff : b.id - a.id;
+    }),
+);
+
+const editingRequest = computed(() =>
+  requests.value.find((request) => request.id === editingId.value) ?? null,
+);
+
 const editForm = reactive({
   patient: "",
   bloodGroup: "",
@@ -46,33 +56,31 @@ watchEffect(() => {
   document.title = `${t("dashboard.patientTitle")} | RedPulse`;
 });
 
-function openEditor() {
-  if (!activeRequest.value || activeRequest.value.status === "Closed") return;
+function openEditor(request) {
+  if (request.status === "Closed") return;
+  editingId.value = request.id;
   Object.assign(editForm, {
-    patient: activeRequest.value.patient,
-    bloodGroup: activeRequest.value.bloodGroup,
-    hospital: activeRequest.value.hospital,
-    units: activeRequest.value.units,
+    patient: request.patient,
+    bloodGroup: request.bloodGroup,
+    hospital: request.hospital,
+    units: request.units,
   });
-  editing.value = true;
 }
 
 function saveRequest() {
-  if (!activeRequest.value) return;
-  updateRequest(activeRequest.value.id, {
+  if (!editingRequest.value) return;
+  updateRequest(editingRequest.value.id, {
     patient: editForm.patient.trim(),
     bloodGroup: editForm.bloodGroup,
     hospital: editForm.hospital.trim(),
     units: Number(editForm.units),
     urgent: isUrgentUnits(editForm.units),
   });
-  editing.value = false;
+  editingId.value = null;
 }
 
-function closeCurrentRequest() {
-  if (activeRequest.value) {
-    closeRequest(activeRequest.value.id);
-  }
+function closeCurrentRequest(request) {
+  closeRequest(request.id);
 }
 
 function openCreator() {
@@ -106,88 +114,83 @@ function sendNewRequest() {
     <header class="mockup-page-heading">
       <h1>{{ t("dashboard.patientTitle") }}</h1>
       <p>{{ t("dashboard.patientSubtitle") }}</p>
+      <button
+        type="button"
+        class="mockup-button primary"
+        @click="openCreator"
+      >
+        {{ t("dashboard.createRequest") }}
+      </button>
     </header>
 
     <div class="patient-dashboard-grid">
-      <section
-        v-if="activeRequest"
-        id="my-request"
-        class="patient-request-card"
-      >
-        <div class="patient-request-heading">
-          <div>
-            <h2>
-              {{
-                t("dashboard.requestActive", {
-                  group: activeRequest.bloodGroup,
-                })
-              }}
-            </h2>
-            <p>{{ activeRequest.hospital }} · {{ t("dashboard.createdToday") }}</p>
-          </div>
-          <span class="request-status-badge">
-            {{
-              activeRequest.status === "Open"
-                ? t("dashboard.waiting")
-                : t(`status.${activeRequest.status}`)
-            }}
-          </span>
-        </div>
-
-        <p class="request-units">
-          {{ t("dashboard.unitsNeeded", { count: activeRequest.units }) }}
-          <template v-if="activeRequest.urgent">
-            · {{ t("dashboard.urgent") }}
-          </template>
-        </p>
-
-        <p class="request-progress-label">
-          {{ t("dashboard.progress") }}
-        </p>
-        <div class="request-progress">
-          <span>{{ t("dashboard.published") }}</span>
-          <span>{{ t("dashboard.seenBy", { count: 2 }) }}</span>
-          <span>{{ t("dashboard.responses") }}</span>
-        </div>
-
-        <div class="patient-actions">
-          <button
-            type="button"
-            class="mockup-button"
-            :disabled="activeRequest.status === 'Closed'"
-            @click="openEditor"
-          >
-            {{ t("dashboard.editRequest") }}
-          </button>
-          <button
-            type="button"
-            class="mockup-button"
-            :disabled="activeRequest.status === 'Closed'"
-            @click="closeCurrentRequest"
-          >
-            {{ t("dashboard.closeRequest") }}
-          </button>
-          <button
-            type="button"
-            class="mockup-button primary"
-            @click="openCreator"
-          >
-            {{ t("dashboard.createRequest") }}
-          </button>
-        </div>
-        <p v-if="activeRequest.status === 'Closed'" class="request-closed-note">
-          {{ t("dashboard.requestClosed") }}
-        </p>
-      </section>
-      <div v-else id="my-request" class="mockup-empty-state">
-        <p>{{ t("dashboard.noPatientRequest") }}</p>
-        <button
-          type="button"
-          class="mockup-button primary"
-          @click="openCreator"
+      <div id="my-request" class="patient-request-list">
+        <section
+          v-for="request in visibleRequests"
+          :key="request.id"
+          class="patient-request-card"
         >
-          {{ t("dashboard.createRequest") }}
-        </button>
+          <div class="patient-request-heading">
+            <div>
+              <h2>
+                {{
+                  request.status === "Open"
+                    ? t("dashboard.requestActive", {
+                      group: request.bloodGroup,
+                    })
+                    : t(`status.${request.status}`)
+                }}
+              </h2>
+              <p>
+                {{ request.hospital }} ·
+                {{ t("dashboard.createdToday") }}
+              </p>
+            </div>
+            <span class="request-status-badge">
+              {{
+                request.status === "Open"
+                  ? t("dashboard.waiting")
+                  : t(`status.${request.status}`)
+              }}
+            </span>
+          </div>
+
+          <p class="request-units">
+            {{ t("dashboard.unitsNeeded", { count: request.units }) }}
+            <template v-if="request.urgent">
+              · {{ t("dashboard.urgent") }}
+            </template>
+          </p>
+
+          <p class="request-progress-label">
+            {{ t("dashboard.progress") }}
+          </p>
+          <div class="request-progress">
+            <span>{{ t("dashboard.published") }}</span>
+            <span>{{ t("dashboard.seenBy", { count: 2 }) }}</span>
+            <span>{{ t("dashboard.responses") }}</span>
+          </div>
+
+          <div class="patient-actions">
+            <button
+              type="button"
+              class="mockup-button"
+              @click="openEditor(request)"
+            >
+              {{ t("dashboard.editRequest") }}
+            </button>
+            <button
+              type="button"
+              class="mockup-button"
+              @click="closeCurrentRequest(request)"
+            >
+              {{ t("dashboard.closeRequest") }}
+            </button>
+          </div>
+        </section>
+        <div v-if="visibleRequests.length === 0" class="mockup-empty-state">
+          <p>{{ t("dashboard.noPatientRequest") }}</p>
+        </div>
       </div>
 
       <aside id="activity" class="recent-activity-card">
@@ -229,9 +232,9 @@ function sendNewRequest() {
     </div>
 
     <div
-      v-if="editing"
+      v-if="editingRequest"
       class="request-edit-overlay"
-      @click.self="editing = false"
+      @click.self="editingId = null"
     >
       <form
         class="request-edit-dialog"
@@ -281,7 +284,7 @@ function sendNewRequest() {
           <button
             type="button"
             class="mockup-button"
-            @click="editing = false"
+            @click="editingId = null"
           >
             {{ t("dashboard.cancel") }}
           </button>
