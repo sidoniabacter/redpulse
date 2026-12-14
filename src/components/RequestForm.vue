@@ -1,4 +1,8 @@
 <script setup>
+// Standalone "create request" form (hardcoded English labels) used by the
+// older role dashboards. The bilingual create/edit dialogs on the patient/
+// relative requests page are built directly in PatientDashboardView
+// instead, so this component is not shared with them.
 import { computed, ref } from "vue";
 
 const emit = defineEmits(["create"]);
@@ -8,8 +12,11 @@ const hospital = ref("");
 const units = ref(1);
 const approved = ref(false);
 const error = ref("");
+// Rough display summary: one unit is about 450 ml of whole blood.
 const volume = computed(() => units.value * 450);
 
+// Validates locally, reports the collected fields upward via `create`,
+// and resets the form for the next entry.
 function createRequest() {
   if (
     !patient.value.trim() ||
@@ -39,6 +46,8 @@ function createRequest() {
   error.value = "";
 }
 
+// Clears the inline validation message as soon as the user edits any
+// field again.
 function clearError() {
   if (error.value) {
     error.value = "";

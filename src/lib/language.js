@@ -1,9 +1,20 @@
 import { ref } from "vue";
 
+// Bilingual support (Romanian default, English optional) shared by every
+// view. Translations live in one flat dictionary keyed by dotted strings
+// ("form.email"), the chosen language is persisted in localStorage, and
+// views call useLanguage() to get the reactive language plus a t() helper.
+
 const LANGUAGE_STORAGE_KEY = "redpulse_language";
 const SUPPORTED_LANGUAGES = ["ro", "en"];
+
+// Module-level reactive language: shared by all mounted views so switching
+// the language on any page re-renders every open view.
 const currentLanguage = ref(getLanguage());
 
+// All UI strings, one object per supported language. Keys are grouped by
+// prefix (title., landing., form., dashboard., status.); {name} placeholders
+// are filled by translate(). A missing key is a bug and throws.
 const messages = {
   en: {
     "title.landing": "RedPulse | Give blood. Give life.",
@@ -565,6 +576,8 @@ const messages = {
   },
 };
 
+// Reads the persisted preference; anything unsupported (or unreadable)
+// falls back to the app's default language, Romanian.
 export function getLanguage() {
   try {
     const savedLanguage = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
@@ -575,6 +588,9 @@ export function getLanguage() {
   }
 }
 
+// Looks up a string in the given language and substitutes {name}
+// placeholders from `replacements`. Throws when a key has no translation
+// so untranslated UI is caught during development, not by visitors.
 export function translate(key, language = getLanguage(), replacements = {}) {
   const message = messages[language]?.[key];
   if (!message) {
@@ -587,6 +603,9 @@ export function translate(key, language = getLanguage(), replacements = {}) {
   );
 }
 
+// Composable used inside every view: returns the reactive language, a
+// setLanguage() that persists the choice and updates <html lang>, and t()
+// bound to the current language so templates can call t("form.email").
 export function useLanguage() {
   const savedLanguage = getLanguage();
   if (currentLanguage.value !== savedLanguage) {
@@ -594,6 +613,8 @@ export function useLanguage() {
   }
   document.documentElement.lang = currentLanguage.value;
 
+  // Validates the requested language, persists it, updates the shared
+  // reactive value (every open view re-renders) and <html lang>.
   function setLanguage(nextLanguage) {
     if (!SUPPORTED_LANGUAGES.includes(nextLanguage)) {
       throw new RangeError(`Unsupported language: ${nextLanguage}`);

@@ -18,6 +18,8 @@ const router = useRouter();
 document.title = t("title.adminLogin");
 
 onMounted(() => {
+  // Clear the relevant error message as soon as the user types again, the
+  // same input-delegated pattern the public login view uses.
   const loginForm = document.querySelector("#admin-login-form");
   loginForm?.addEventListener("input", (event) => {
     if (event.target?.id === "email") {
@@ -33,6 +35,9 @@ onMounted(() => {
   });
 });
 
+// Demo admin login: same validation order as the public login, then a
+// single fixed admin account; success marks the session as admin and
+// opens the admin dashboard.
 function submitAdminLogin({ email, password }) {
   emailError.value = "";
   passwordError.value = "";

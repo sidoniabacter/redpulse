@@ -25,6 +25,8 @@ const selectedRole = ref("donator");
 document.title = t("title.login");
 
 onMounted(() => {
+  // Prefill the role select: the #/login?role=... query from the landing
+  // page wins; otherwise the role saved from an earlier visit is restored.
   const roleSelect = document.querySelector("#role");
 
   if (roleSelect) {
@@ -49,6 +51,8 @@ onMounted(() => {
     });
   }
 
+  // Keep the error refs in sync with what the user types: as soon as a
+  // field changes, its error message and the invalid flag are cleared.
   const loginForm = document.querySelector("#login-form");
   loginForm?.addEventListener("input", (event) => {
     if (event.target?.id === "email") {
@@ -64,6 +68,8 @@ onMounted(() => {
   });
 });
 
+// Hides every error message and unmarks both fields, used before a new
+// submit attempt is validated.
 function clearErrors() {
   emailError.value = "";
   passwordError.value = "";
@@ -74,6 +80,10 @@ function clearErrors() {
   passwordInput?.removeAttribute("aria-invalid");
 }
 
+// Demo login: validates the fields in order (missing/invalid e-mail,
+// missing password), checks them against the fixed demo accounts, and on
+// success records the role and sends the user to their dashboard route.
+// Credentials are checked in the browser only — nothing is sent anywhere.
 function submitLogin({ email, password }) {
   clearErrors();
   const accounts = [
@@ -111,6 +121,8 @@ function submitLogin({ email, password }) {
     return;
   }
 
+  // Remember the role for the next visit and route to this role's
+  // dashboard; "/home" is the fallback if the role is somehow unknown.
   saveRole(selectedRole.value);
   setAuth(selectedRole.value);
   const dashboardRoutes = {

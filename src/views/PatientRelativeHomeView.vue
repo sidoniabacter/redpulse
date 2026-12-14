@@ -1,4 +1,7 @@
 <script setup>
+// Shared Home overview for the patient (#/patient) and relative
+// (#/relative) roles — same layout, role-specific copy and links. Shows
+// the current request's live status from the store.
 import { computed, watchEffect } from "vue";
 import { RouterLink } from "vue-router";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
@@ -6,6 +9,7 @@ import { requests } from "../lib/request-store.js";
 import { useLanguage } from "../lib/language.js";
 
 const props = defineProps({
+  // "pacient" or "apartinator"; selects the copy and the requests route.
   role: { type: String, required: true },
 });
 
@@ -27,6 +31,9 @@ const homeIntro = computed(() =>
       : "dashboard.patientHomeIntro",
   ),
 );
+// The request shown on the Home card: the newest one created by this
+// role; falls back to the demo seed request (id 1) so the page has
+// content before this browser has created anything.
 const activeRequest = computed(() => {
   const own = requests.value.filter(
     (request) => request.createdBy === props.role,
@@ -93,6 +100,7 @@ watchEffect(() => {
                 · {{ t("dashboard.urgent") }}
               </template>
             </p>
+            <!-- "Open" reads as the friendlier "waiting for a donor". -->
             <span class="request-status-badge">
               {{
                 activeRequest.status === "Open"

@@ -1,4 +1,7 @@
 <script setup>
+// Donor requests page (#/donor/requests): the matched-request cards plus
+// the approximate nearby-centers card. Reads the shared request store and
+// never shows Closed requests — those are admin-only history.
 import { computed, ref } from "vue";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
 import RequestCard from "../components/RequestCard.vue";
@@ -6,13 +9,18 @@ import { requests } from "../lib/request-store.js";
 import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
+// The form selects and the values actually applied to the list are kept
+// apart so the list only re-filters when "Apply filters" runs.
 const selectedGroup = ref("all");
 const selectedDistance = ref("any");
 const appliedGroup = ref("all");
 const appliedDistance = ref("any");
+// Id of the request card currently expanded ("See request"); one at a time.
 const expandedRequest = ref(null);
 const showAllCenters = ref(false);
 
+// Live filter over the store: never Closed, and matching both applied
+// filters (blood group and maximum distance).
 const matchedRequests = computed(() =>
   requests.value.filter((request) => {
     const matchesGroup =
@@ -31,12 +39,16 @@ const newRequestCount = computed(
 
 document.title = t("dashboard.donorTitle");
 
+// Copies the selects into the applied values, re-filtering the card list;
+// also collapses any expanded request so the list re-opens from the top.
 function applyFilters() {
   appliedGroup.value = selectedGroup.value;
   appliedDistance.value = selectedDistance.value;
   expandedRequest.value = null;
 }
 
+// "See request" toggles the details block inside that card; clicking the
+// same card again collapses it.
 function toggleRequest(id) {
   expandedRequest.value = expandedRequest.value === id ? null : id;
 }

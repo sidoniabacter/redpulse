@@ -1,6 +1,13 @@
 <script setup>
+// Patient/relative requests page (#/patient/requests, #/relative/requests):
+// a list of all live requests sorted by last activity, each card with its
+// own Edit and Close buttons, plus "Create request" in the page header.
+// The two dialogs below (edit and create) are this view's own bilingual
+// forms; they write through the shared request store, which persists to
+// localStorage and feeds the donor and admin views.
 import { computed, reactive, ref, watchEffect } from "vue";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
+import PatientRequestCard from "../components/PatientRequestCard.vue";
 import StatusBadge from "../components/StatusBadge.vue";
 import {
   addRequest,
@@ -13,10 +20,12 @@ import {
 import { useLanguage } from "../lib/language.js";
 
 const props = defineProps({
+  // "pacient" (default) or "apartinator" — relatives reuse this view.
   role: { type: String, default: "pacient" },
 });
 
 const { t } = useLanguage();
+// Id of the request being edited in the dialog, null when none is open.
 const editingId = ref(null);
 const creating = ref(false);
 const responseExpanded = ref(false);
@@ -33,10 +42,13 @@ const visibleRequests = computed(() =>
     }),
 );
 
+// The request the edit dialog is bound to, looked up by id.
 const editingRequest = computed(() =>
   requests.value.find((request) => request.id === editingId.value) ?? null,
 );
 
+// Dialog field buffers: edited copies of a request, flushed to the store
+// only on save.
 const editForm = reactive({
   patient: "",
   bloodGroup: "",
@@ -49,6 +61,7 @@ const createForm = reactive({
   hospital: "",
   units: 1,
 });
+// Rough display summaries: one unit is about 450 ml of whole blood.
 const volume = computed(() => Number(editForm.units || 0) * 450);
 const createVolume = computed(() => Number(createForm.units || 0) * 450);
 
@@ -56,6 +69,7 @@ watchEffect(() => {
   document.title = `${t("dashboard.patientTitle")} | RedPulse`;
 });
 
+// Opens the edit dialog prefilled with the card's current values.
 function openEditor(request) {
   if (request.status === "Closed") return;
   editingId.value = request.id;
@@ -67,6 +81,8 @@ function openEditor(request) {
   });
 }
 
+// Persists the dialog to the store. Urgency is derived from the unit
+// count (2 or more units), not chosen by the user.
 function saveRequest() {
   if (!editingRequest.value) return;
   updateRequest(editingRequest.value.id, {
@@ -79,14 +95,20 @@ function saveRequest() {
   editingId.value = null;
 }
 
+// Closes the request a card belongs to; the card leaves this list while
+// the admin keeps it as Closed history.
 function closeCurrentRequest(request) {
   closeRequest(request.id);
 }
 
+// Opens the empty "Create request" dialog.
 function openCreator() {
   creating.value = true;
 }
 
+// Creates the request in the store: Open, marked as created by this role
+// (which drives the relative tag elsewhere), and stamped "just now".
+// The dialog then resets for the next entry.
 function sendNewRequest() {
   addRequest({
     patient: createForm.patient.trim(),
@@ -125,69 +147,13 @@ function sendNewRequest() {
 
     <div class="patient-dashboard-grid">
       <div id="my-request" class="patient-request-list">
-        <section
+        <PatientRequestCard
           v-for="request in visibleRequests"
           :key="request.id"
-          class="patient-request-card"
-        >
-          <div class="patient-request-heading">
-            <div>
-              <h2>
-                {{
-                  request.status === "Open"
-                    ? t("dashboard.requestActive", {
-                      group: request.bloodGroup,
-                    })
-                    : t(`status.${request.status}`)
-                }}
-              </h2>
-              <p>
-                {{ request.hospital }} ·
-                {{ t("dashboard.createdToday") }}
-              </p>
-            </div>
-            <span class="request-status-badge">
-              {{
-                request.status === "Open"
-                  ? t("dashboard.waiting")
-                  : t(`status.${request.status}`)
-              }}
-            </span>
-          </div>
-
-          <p class="request-units">
-            {{ t("dashboard.unitsNeeded", { count: request.units }) }}
-            <template v-if="request.urgent">
-              · {{ t("dashboard.urgent") }}
-            </template>
-          </p>
-
-          <p class="request-progress-label">
-            {{ t("dashboard.progress") }}
-          </p>
-          <div class="request-progress">
-            <span>{{ t("dashboard.published") }}</span>
-            <span>{{ t("dashboard.seenBy", { count: 2 }) }}</span>
-            <span>{{ t("dashboard.responses") }}</span>
-          </div>
-
-          <div class="patient-actions">
-            <button
-              type="button"
-              class="mockup-button"
-              @click="openEditor(request)"
-            >
-              {{ t("dashboard.editRequest") }}
-            </button>
-            <button
-              type="button"
-              class="mockup-button"
-              @click="closeCurrentRequest(request)"
-            >
-              {{ t("dashboard.closeRequest") }}
-            </button>
-          </div>
-        </section>
+          :request="request"
+          @edit="openEditor"
+          @close="closeCurrentRequest"
+        />
         <div v-if="visibleRequests.length === 0" class="mockup-empty-state">
           <p>{{ t("dashboard.noPatientRequest") }}</p>
         </div>

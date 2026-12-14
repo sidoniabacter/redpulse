@@ -58,6 +58,10 @@ const roleRoutes = {
   "/relative/requests": "apartinator",
 };
 
+// Navigation guard: keeps the demo dashboards behind their demo sign-in.
+// The admin requests page requires the admin session; every role route
+// requires that the signed-in role matches the page's role. Anything else
+// is allowed through.
 router.beforeEach((to) => {
   if (to.path === "/admin-requests" && getAuth() !== "admin") {
     return "/admin-login";

@@ -572,3 +572,35 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
   surfaces a request again (over creation-only order); the list shows all
   store requests, not only ones created by the signed-in role (the seed
   requests have no createdBy, so role-filtering would start empty).
+
+## 2026-12-14: Patient request card component
+
+- Decision: Extract each patient/relative request card from `PatientDashboardView.vue` into `PatientRequestCard.vue`, passing the request through a prop and emitting `edit` and `close` events.
+- Why: This makes the repeated card a reusable component and demonstrates parent-child communication while keeping dialogs and request-store mutations in the parent. The cost is one more component and an explicit events interface to maintain.
+- Rejected: Keeping the card markup inline, because it would not provide the additional reusable component; moving store mutations into the card, because that would mix display with request-management logic.
+
+## 2026-12-14: Explanatory comments across the source
+
+- Decision: Add reader-oriented comments to every hand-written source file —
+  a header comment per view/component/lib file (route, purpose, props and
+  events) plus inline comments on non-obvious logic, and a "what it does"
+  comment above every named function — covering all 15 views, 12 components,
+  4 lib modules, and vite.config.js, with zero logic changes.
+
+- Why: A reader (or grader) can follow what each file and function does
+  without inferring it from the code, which matters for a course prototype
+  that demonstrates Vue concepts; the comments also record the fragile
+  contracts in one place (the element IDs the js/ scripts bind to, the
+  display-only live-preview lines, urgency derived from units, the
+  localStorage schema). The costs: ~31 files now carry comments that must
+  be kept true when the code changes, and a future reader may trust a stale
+  comment over the code it describes.
+
+- Rejected: Commenting the tests, CSS files, and docs/ — tests pin
+  assertions and the CSS files already carry header comments from the
+  2026-11-23 per-page stylesheet decision (docs/ also has its own
+  conventions); padding the already fully commented files (js/login.js,
+  js/admin.js, demo-flow.js, playwright.config.js, the sign-up/recovery
+  views) with restatements of the code line-by-line; documenting every
+  inline template handler (`@click="..."` one-liners), which would be noise
+  around expressions the surrounding comments already cover.

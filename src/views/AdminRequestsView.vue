@@ -1,4 +1,8 @@
 <script setup>
+// Admin request moderation (#/admin-requests): a status filter over the
+// shared store plus the RequestTable, which reports Close/Delete back
+// here. Unlike the role views, the admin also sees Closed requests —
+// they are the moderation history.
 import "../../css/dashboard.css";
 import { computed, ref, watchEffect } from "vue";
 import AppDashboardShell from "../components/AppDashboardShell.vue";

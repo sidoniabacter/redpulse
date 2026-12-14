@@ -1,4 +1,7 @@
 <script setup>
+// One matched-request card on the donor's requests page. Purely present-
+// ational: receives a store request, shows its fields, and reports the
+// "See request" click back to the parent via the `view` event.
 import { useLanguage } from "../lib/language.js";
 
 defineProps({
@@ -19,6 +22,7 @@ const { t } = useLanguage();
           {{ request.updated }}
         </p>
       </div>
+      <!-- Urgent requests get the badge; otherwise the distance shows. -->
       <span
         v-if="request.urgent"
         class="urgency-badge"

@@ -21,6 +21,8 @@ const showPassword = ref(false);
 const passwordType = computed(() =>
   showPassword.value ? "text" : "password",
 );
+// The button stays disabled until both fields hold something; real
+// validation happens in the role page script on submit.
 const loginDisabled = computed(
   () => !emailTyped.value.trim() || !passwordTyped.value,
 );
@@ -51,6 +53,8 @@ const { t } = useLanguage();
         required
         v-model.trim="emailTyped"
       />
+      <!-- Course lecture-5 live preview: v-model + interpolation while
+           typing. Display only — never read by the js/ scripts. -->
       <p
         v-if="livePreview && emailTyped"
         class="mt-1 text-sm text-slate-500"
@@ -81,6 +85,8 @@ const { t } = useLanguage();
           required
           v-model="passwordTyped"
         />
+        <!-- #password-toggle is also bound by the js/ script; this Vue
+             handler only flips the input type, the script owns the rest. -->
         <button
           class="password-toggle"
           id="password-toggle"

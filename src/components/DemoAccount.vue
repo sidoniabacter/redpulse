@@ -1,5 +1,9 @@
 <script setup>
 // The collapsible demo-account note is reactive in Vue.
+// The #demo-toggle button and #demo-details box are also bound by the
+// known-good scripts in js/ (which listen on their own events); this Vue
+// handler only flips the panel's hidden state, so the two must not fight
+// over the labels (see the 2026-11-23 decision).
 import { ref } from "vue";
 import { useLanguage } from "../lib/language.js";
 

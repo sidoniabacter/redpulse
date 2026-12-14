@@ -1,4 +1,7 @@
 <script setup>
+// Admin overview dashboard (#/admin-home): summary stat cards, the three
+// newest requests, and live activity figures, all derived from the shared
+// request store. Request moderation stays on #/admin-requests.
 import "../../css/admin-home.css";
 import { computed, watchEffect } from "vue";
 import { RouterLink } from "vue-router";
@@ -8,6 +11,8 @@ import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
 
+// Per-status counts recomputed from the store on every change, so the
+// cards and activity figures always reflect the current demo data.
 const openCount = computed(
   () => requests.value.filter((request) => request.status === "Open").length,
 );
@@ -30,6 +35,8 @@ const summaryStats = computed(() => [
   },
 ]);
 
+// Color tone per status in the recent list, and the three newest store
+// requests (the store keeps the newest first).
 const statusTones = { Open: "new", Matched: "active", Closed: "closed" };
 const recentRequests = computed(() => requests.value.slice(0, 3));
 

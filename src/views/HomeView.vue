@@ -11,6 +11,8 @@ const { t } = useLanguage();
 const roleLabel = ref(t("role.donator"));
 document.title = t("title.home");
 
+// After the view mounts, read the role saved at login and show its
+// localized label; the default "Donator" stays if nothing valid is saved.
 onMounted(() => {
   const savedRole = getSavedRole();
   if (savedRole && ROLE_LABELS[savedRole]) {

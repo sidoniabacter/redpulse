@@ -1,4 +1,7 @@
 <script setup>
+// Simple shared chrome for the role dashboards created in the 2026-12-13
+// session: brand link, demo sign-out, and a heading. The newer, mockup-
+// matched dashboards use AppDashboardShell instead.
 import { clearAuth } from "../lib/app-config.js";
 
 defineProps({

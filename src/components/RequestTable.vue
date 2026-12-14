@@ -1,4 +1,7 @@
 <script setup>
+// The admin's request-moderation table. Receives the (already filtered)
+// request list plus the total count, and reports Close/Delete clicks back
+// to the parent view, which owns the store mutations.
 import StatusBadge from "./StatusBadge.vue";
 import { useLanguage } from "../lib/language.js";
 

@@ -3,6 +3,8 @@
 <script setup>
 import BrandHeader from "./BrandHeader.vue";
 
+// All copy comes from the parent page as props (already localized there);
+// titleId ties the h1 to the panel's aria-labelledby.
 defineProps({
   eyebrow: { type: String, required: true },
   title: { type: String, required: true },

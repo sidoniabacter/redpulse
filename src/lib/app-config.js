@@ -35,6 +35,9 @@ export function saveRole(role) {
   }
 }
 
+// Stores the signed-in role in both storages: localStorage keeps the role
+// across visits (the demo login preselects it), sessionStorage marks the
+// current session as authenticated for a specific role.
 export function setAuth(role) {
   saveRole(role);
   try {
@@ -44,6 +47,8 @@ export function setAuth(role) {
   }
 }
 
+// Marks the current session as admin; the admin demo login has no role
+// prefill to save, so only sessionStorage is touched.
 export function setAdminAuth() {
   try {
     window.sessionStorage.setItem(AUTH_STORAGE_KEY, "admin");
@@ -52,6 +57,8 @@ export function setAdminAuth() {
   }
 }
 
+// Reads the authenticated role for the current session; null means the
+// visitor has not signed in during this session.
 export function getAuth() {
   try {
     return window.sessionStorage.getItem(AUTH_STORAGE_KEY);
@@ -60,6 +67,8 @@ export function getAuth() {
   }
 }
 
+// Ends the current session. The saved role in localStorage is kept on
+// purpose: it is a convenience prefill, not an authentication record.
 export function clearAuth() {
   try {
     window.sessionStorage.removeItem(AUTH_STORAGE_KEY);

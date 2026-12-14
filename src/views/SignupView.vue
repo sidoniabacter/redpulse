@@ -23,6 +23,8 @@ document.title = t("title.signup");
 // The submit event only fires after the browser's native validation passes
 // (all fields required, valid e-mail, terms checked).
 function createAccount() {
+  // Save the chosen role so the login preselects it, hand the e-mail to
+  // the success page, and navigate — no account is created anywhere.
   saveRole(role.value);
   saveDemoEmail(SIGNUP_EMAIL_KEY, email.value);
   window.location.hash = "#/signup-success";

@@ -4,6 +4,8 @@ import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
 
+// Where the brand links back to; every page shows the same brand, so only
+// the destination differs.
 defineProps({
   href: { type: String, default: "#/login" },
 });

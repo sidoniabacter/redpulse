@@ -1,4 +1,7 @@
 <script setup>
+// Small colored pill for a request status (Open, Matched, Closed). The
+// label is localized; the CSS class (status-open, ...) keys off the raw
+// status so the colors stay language-independent.
 import { useLanguage } from "../lib/language.js";
 
 defineProps({
