@@ -203,8 +203,8 @@ test("patient and relative Home summaries link to their request panels", async (
       page.getByRole("region", { name: "Request overview" }),
     ).toContainText("Active request · A+");
     await expect(
-      page.getByRole("region", { name: "A donor viewed your request." }),
-    ).toContainText("Interested donor");
+      page.getByRole("region", { name: "Request status" }),
+    ).toContainText("Waiting");
     await expect(page.locator(".mockup-bottom-nav a.active")).toHaveText(
       "Home",
     );
@@ -274,9 +274,9 @@ test("admin Home matches the mockup and opens the requests panel", async ({
   await expect(page.locator(".admin-home-stat")).toHaveCount(4);
   await expect(
     page.locator(".admin-home-stat > strong"),
-  ).toHaveText(["24", "6", "18", "3"]);
+  ).toHaveText(["2", "0", "1", "3"]);
   await expect(
-    page.getByText("Request A+ · Cluj-Napoca"),
+    page.getByText("A.M. · A+"),
   ).toBeVisible();
   await expect(
     page.locator(".mockup-sidebar nav a.active"),
@@ -413,7 +413,7 @@ test("patient creates a request that appears for donor and admin", async ({
   await expect(page.getByText("3 × 450 ml = 1350 ml")).toBeVisible();
   await page.getByRole("button", { name: "Send request" }).click();
   await expect(page.getByText("Active request · 0+")).toBeVisible();
-  await expect(page.getByText("3 units needed")).toBeVisible();
+  await expect(page.getByText("3 units needed · Urgent")).toBeVisible();
 
   await page.reload();
   await expect(page.getByText("Active request · 0+")).toBeVisible();
@@ -423,12 +423,50 @@ test("patient creates a request that appears for donor and admin", async ({
   });
   await page.goto("/#/donor/requests");
   await expect(page.getByText("Patient: Ion P.")).toBeVisible();
+  await expect(
+    page
+      .locator(".matched-request-card", { hasText: "Ion P." })
+      .locator(".urgency-badge"),
+  ).toHaveText("Urgent");
 
   await page.evaluate(() => {
     sessionStorage.setItem("redpulse_auth", "admin");
   });
   await page.goto("/#/admin-requests");
   await expect(page.getByRole("cell", { name: "Ion P." })).toBeVisible();
+
+  await page.goto("/#/admin-home");
+  await expect(page.locator(".admin-home-stat > strong")).toHaveText([
+    "3",
+    "0",
+    "1",
+    "4",
+  ]);
+  await expect(page.getByText("Ion P. · 0+")).toBeVisible();
+});
+
+test("a one-unit request is not marked urgent", async ({ page }) => {
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "pacient");
+  });
+  await page.goto("/#/patient/requests");
+  await page.getByRole("button", { name: "Create request" }).click();
+  await page.getByLabel("Patient initials").fill("Ana M.");
+  await page.getByLabel("Blood group").selectOption("0+");
+  await page.getByLabel("Hospital").fill("Spitalul Municipal");
+  await page.getByRole("button", { name: "Send request" }).click();
+  await expect(page.getByText("Active request · 0+")).toBeVisible();
+  await expect(page.getByText("1 units needed")).toBeVisible();
+  await expect(page.locator(".request-units")).not.toContainText("Urgent");
+
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "donator");
+  });
+  await page.goto("/#/donor/requests");
+  const anaCard = page.locator(".matched-request-card", { hasText: "Ana M." });
+  await expect(anaCard.getByText("Patient: Ana M.")).toBeVisible();
+  await expect(anaCard.locator(".urgency-badge")).toHaveCount(0);
+  await expect(anaCard.locator(".distance-badge")).toBeVisible();
 });
 
 test("a request created by a relative carries the relative tag", async ({

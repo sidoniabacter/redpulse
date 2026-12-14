@@ -392,22 +392,9 @@
   color: var(--color-ink);
 }
 
-.patient-home-response {
-  width: 100%;
-  padding: 12px;
-  border-radius: 9px;
-  background: color-mix(in srgb, var(--color-brand-light) 10%, white);
-}
-
-.patient-home-response strong {
-  font-size: 0.82rem;
-}
-
-.patient-home-response p {
-  margin: 5px 0 0;
-  color: var(--color-ink-muted);
-  font-size: 0.75rem;
-  line-height: 1.5;
+.patient-home-activity-status {
+  width: fit-content;
+  margin-top: 10px;
 }
 
 .dashboard-home-card .mockup-button {

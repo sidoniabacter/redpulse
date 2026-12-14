@@ -121,20 +121,23 @@ watchEffect(() => {
             {{ t("dashboard.recentActivity") }}
           </p>
           <h2 id="patient-home-activity-title">
-            {{ t("dashboard.donorSawRequest") }}
+            {{ t("dashboard.activityStatus") }}
           </h2>
+          <span
+            v-if="activeRequest"
+            class="request-status-badge patient-home-activity-status"
+          >
+            {{
+              activeRequest.status === "Open"
+                ? t("dashboard.waiting")
+                : t(`status.${activeRequest.status}`)
+            }}
+          </span>
           <p class="patient-home-activity-time">
-            {{ t("dashboard.todayTime") }}
+            {{ t("dashboard.activityAbout") }}
           </p>
-          <div class="patient-home-response">
-            <strong>{{ t("dashboard.interestedDonor") }}</strong>
-            <p>
-              {{ t("dashboard.donorGroup") }} ·
-              {{ t("dashboard.confirmAtCenter") }}
-            </p>
-          </div>
           <RouterLink class="mockup-button" :to="requestRoute">
-            {{ t("dashboard.viewResponse") }}
+            {{ t("dashboard.viewMyRequest") }}
           </RouterLink>
         </section>
       </div>

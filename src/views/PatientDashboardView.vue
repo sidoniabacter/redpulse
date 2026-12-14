@@ -5,6 +5,7 @@ import StatusBadge from "../components/StatusBadge.vue";
 import {
   addRequest,
   closeRequest,
+  isUrgentUnits,
   requests,
   updateRequest,
 } from "../lib/request-store.js";
@@ -63,6 +64,7 @@ function saveRequest() {
     bloodGroup: editForm.bloodGroup,
     hospital: editForm.hospital.trim(),
     units: Number(editForm.units),
+    urgent: isUrgentUnits(editForm.units),
   });
   editing.value = false;
 }
@@ -85,7 +87,7 @@ function sendNewRequest() {
     units: Number(createForm.units),
     status: "Open",
     distanceKm: 5,
-    urgent: false,
+    urgent: isUrgentUnits(createForm.units),
     updated: "just now",
     createdBy: props.role,
   });

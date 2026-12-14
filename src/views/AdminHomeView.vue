@@ -1,39 +1,37 @@
 <script setup>
 import "../../css/admin-home.css";
-import { watchEffect } from "vue";
+import { computed, watchEffect } from "vue";
 import { RouterLink } from "vue-router";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
+import { requests } from "../lib/request-store.js";
 import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
 
-const summaryStats = [
-  { value: 24, label: "adminHome.activeRequests", tone: "active" },
-  { value: 6, label: "adminHome.newToday", tone: "new" },
-  { value: 18, label: "adminHome.closed", tone: "closed" },
-  { value: 3, label: "adminHome.needsReview", tone: "review" },
-];
+const openCount = computed(
+  () => requests.value.filter((request) => request.status === "Open").length,
+);
+const matchedCount = computed(
+  () =>
+    requests.value.filter((request) => request.status === "Matched").length,
+);
+const closedCount = computed(
+  () => requests.value.filter((request) => request.status === "Closed").length,
+);
 
-const recentRequests = [
+const summaryStats = computed(() => [
+  { value: openCount.value, label: "adminHome.activeRequests", tone: "active" },
+  { value: matchedCount.value, label: "adminHome.matched", tone: "new" },
+  { value: closedCount.value, label: "adminHome.closed", tone: "closed" },
   {
-    id: "a-positive",
-    request: "adminHome.requestA",
-    status: "adminHome.statusNew",
-    tone: "new",
-  },
-  {
-    id: "o-negative",
-    request: "adminHome.requestO",
-    status: "adminHome.statusActive",
-    tone: "active",
-  },
-  {
-    id: "b-positive",
-    request: "adminHome.requestB",
-    status: "adminHome.statusReview",
+    value: requests.value.length,
+    label: "adminHome.total",
     tone: "review",
   },
-];
+]);
+
+const statusTones = { Open: "new", Matched: "active", Closed: "closed" };
+const recentRequests = computed(() => requests.value.slice(0, 3));
 
 watchEffect(() => {
   document.title = t("title.adminHome");
@@ -74,14 +72,18 @@ watchEffect(() => {
             <p>{{ t("adminHome.recentDescription") }}</p>
           </header>
 
-          <ul class="admin-home-request-list">
+          <ul v-if="recentRequests.length" class="admin-home-request-list">
             <li v-for="request of recentRequests" :key="request.id">
-              <span>{{ t(request.request) }}</span>
-              <span class="admin-home-status" :class="request.tone">
-                {{ t(request.status) }}
+              <span>{{ request.patient }} · {{ request.bloodGroup }}</span>
+              <span
+                class="admin-home-status"
+                :class="statusTones[request.status]"
+              >
+                {{ t(`status.${request.status}`) }}
               </span>
             </li>
           </ul>
+          <p v-else>{{ t("adminHome.recentEmpty") }}</p>
 
           <RouterLink class="admin-home-open-requests" to="/admin-requests">
             {{ t("adminHome.openRequests") }}
@@ -98,9 +100,9 @@ watchEffect(() => {
             </h2>
             <p>{{ t("adminHome.activityDescription") }}</p>
           </header>
-          <p>{{ t("adminHome.activityNew") }}</p>
+          <p>{{ t("adminHome.activityOpen", { count: openCount }) }}</p>
           <p class="admin-home-review-note">
-            {{ t("adminHome.activityReview") }}
+            {{ t("adminHome.activityMatched", { count: matchedCount }) }}
           </p>
           <p class="admin-home-privacy-note">
             {{ t("adminHome.privacyNote") }}

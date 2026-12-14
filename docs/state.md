@@ -10,6 +10,19 @@ Update it at the end of a work session. Delete what is finished.
 
 ## Current behavior
 
+- 2026-12-14 session (2): the role Home dashboards now read live store data.
+  Admin Home (`#/admin-home`) stat cards became real counts (Active = Open,
+  Matched, Closed, Total — "New today" was replaced because the store has no
+  dates; owner chose store statuses), its Recent requests list shows the 3
+  newest store requests with real status badges, and the activity lines use
+  live counts. Patient/relative Home activity card shows the current
+  request's live status badge instead of the hardcoded donor-viewed story
+  (owner chose request status). Donor Home already counted live. Admin-Home
+  tests updated from the old demo figures (24/6/18/3) to seed-derived values
+  (2/0/1/3), plus an assertion that creating a request updates the totals.
+  Verified: Vite build, all 43 Playwright tests, bin/check green (6
+  pre-existing doc warnings).
+
 - 2026-12-14 session: patient and relative can create blood requests from
   `#/patient/requests` and `#/relative/requests` (Create request button +
   dialog, shared by both roles via `PatientDashboardView`); the new request

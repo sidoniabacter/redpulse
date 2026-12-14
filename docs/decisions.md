@@ -450,3 +450,47 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
 - Rejected: Treating relative requests identically to patient requests
   (simplest, proposed first, but the owner chose the tag); labeling patient
   requests too (adds noise — only the relative case carries information).
+
+## 2026-12-14: Live Home dashboards wired to the request store
+
+- Decision: Wire the role Home pages to live request-store data — the admin
+  Home stat cards show real counts (Active = Open, Matched, Closed, Total),
+  its Recent requests list shows the three newest store requests with real
+  status badges and live activity figures, and the patient/relative Home
+  activity card shows the current request's live status badge instead of the
+  hardcoded demo story.
+- Why: The owner asked that the Home dashboards reflect the current state
+  (the current number of requests, the most recent request) rather than the
+  demo figures, which already went stale the moment requests became
+  creatable and persisted. The cost is that the demo "donor viewed your
+  request" story is gone, the admin "New today" card was replaced by a
+  Matched count (requests carry no creation dates), and the tests are now
+  pinned to seed-derived figures (2/0/1/3) plus a create-request assertion.
+- Rejected: Keeping the hardcoded dashboard figures, because they contradicted
+  the persisted store the moment a request is created; adding creation
+  timestamps to requests to keep a "New today" card, which invents data the
+  demo requests do not have; moving the admin Home onto the full request
+  table, rejected already in the 2026-12-14 "Admin Home dashboard" decision
+  (the overview mockup calls for stat cards, not the table).
+
+## 2026-12-15: Urgency derived from units
+
+- Decision: Make a patient or relative request urgent automatically when it
+  needs 2 or more units (isUrgentUnits in src/lib/request-store.js), applied
+  at creation and recomputed when the edit dialog changes the units.
+- Why: The owner chose automatic derivation over a manual checkbox, so no new
+  form field or translation is needed and the existing urgent badges on the
+  donor cards, admin table, and Home dashboards light up on their own. The
+  threshold of 2 keeps the demo seed consistent (request 1 has 2 units and is
+  urgent, request 2 has 1 unit and is not). The cost is that urgency cannot
+  be set independently of units, and requests stored in localStorage before
+  this change keep their old flag until edited.
+- Rejected:
+  - A manual "Urgent" checkbox in the create and edit dialogs: proposed
+    first, but the owner chose deriving it from units instead.
+  - A checkbox plus sorting urgent requests first in the donor list: the
+    owner chose the plain units rule, and reordering the donor list was not
+    requested.
+  - Deriving urgency only at creation and never on edit: the flag would go
+    stale the moment the edit dialog changed the units, since units are
+    editable and urgency follows them.

@@ -2,6 +2,13 @@ import { ref } from "vue";
 
 const REQUESTS_STORAGE_KEY = "redpulse_requests";
 
+// A request needing this many units or more is urgent.
+export const URGENT_UNITS_THRESHOLD = 2;
+
+export function isUrgentUnits(units) {
+  return Number(units) >= URGENT_UNITS_THRESHOLD;
+}
+
 const demoRequests = [
   {
     id: 1,
