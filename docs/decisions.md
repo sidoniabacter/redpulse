@@ -412,3 +412,41 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
   - Keep the request table as the admin Home screen: it does not match the supplied overview mockup.
   - Build Users and Blood Groups pages now: those workflows were outside the approved Home-only scope.
   - Add a separate language mechanism: the existing shared preference already supports both languages.
+
+## 2026-12-14: Patient and relative request creation with localStorage
+
+- Decision: Let patients and relatives create blood requests from their
+  requests page (a "Create request" dialog shared by both roles in
+  PatientDashboardView) and persist every request mutation in localStorage
+  (`redpulse_requests`) instead of keeping the store in memory only.
+
+- Why: Requests now reach the donor list and admin table through the same
+  reactive store, and survive a page reload, which makes the demo flow
+  believable across roles. The cost: storage is per browser (requests are
+  not shared between visitors or devices — that still needs a server), the
+  stored data replaces the demo seed on load, and the active-request lookup
+  now prefers the newest request created by the signed-in role with a
+  fallback to demo request id 1.
+
+- Rejected: Keeping the in-memory-only store (the owner asked for
+  persistence, and requests vanished on reload); sessionStorage (lost when
+  the tab closes, weaker than localStorage for this purpose); a server
+  backend (outside the client-side prototype's scope, per the 2026-12-13
+  decision); reusing the existing src/components/RequestForm.vue for the
+  dialog (its labels are hardcoded English while the app is bilingual, so
+  the edit-dialog form pattern was copied instead).
+
+## 2026-12-14: Relative tag on created requests
+
+- Decision: Show a small "Created by a relative / Creată de un aparținător"
+  tag on requests created by a relative in the donor's matched-requests
+  cards and the admin requests table.
+
+- Why: The donor and admin can tell that a family member sent the request,
+  not the patient themselves; the owner chose this over identical treatment
+  when asked. The cost is one more localized string and a small style in
+  two stylesheets.
+
+- Rejected: Treating relative requests identically to patient requests
+  (simplest, proposed first, but the owner chose the tag); labeling patient
+  requests too (adds noise — only the relative case carries information).

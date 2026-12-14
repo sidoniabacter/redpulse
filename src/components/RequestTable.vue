@@ -33,7 +33,15 @@ const { t } = useLanguage();
       </thead>
       <tbody>
         <tr v-for="request of requests" :key="request.id">
-          <td>{{ request.patient }}</td>
+          <td>
+            {{ request.patient }}
+            <span
+              v-if="request.createdBy === 'apartinator'"
+              class="relative-tag"
+            >
+              {{ t("dashboard.createdByRelative") }}
+            </span>
+          </td>
           <td>{{ request.bloodGroup }}</td>
           <td>{{ request.hospital }}</td>
           <td><StatusBadge :status="request.status" /></td>

@@ -397,3 +397,64 @@ test("patient and donor mockups fit phone and desktop widths", async ({
     )
     .toBe(2);
 });
+
+test("patient creates a request that appears for donor and admin", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "pacient");
+  });
+  await page.goto("/#/patient/requests");
+  await page.getByRole("button", { name: "Create request" }).click();
+  await page.getByLabel("Patient initials").fill("Ion P.");
+  await page.getByLabel("Blood group").selectOption("0+");
+  await page.getByLabel("Hospital").fill("Spitalul Municipal");
+  await page.getByLabel("Units needed").fill("3");
+  await expect(page.getByText("3 × 450 ml = 1350 ml")).toBeVisible();
+  await page.getByRole("button", { name: "Send request" }).click();
+  await expect(page.getByText("Active request · 0+")).toBeVisible();
+  await expect(page.getByText("3 units needed")).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByText("Active request · 0+")).toBeVisible();
+
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "donator");
+  });
+  await page.goto("/#/donor/requests");
+  await expect(page.getByText("Patient: Ion P.")).toBeVisible();
+
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "admin");
+  });
+  await page.goto("/#/admin-requests");
+  await expect(page.getByRole("cell", { name: "Ion P." })).toBeVisible();
+});
+
+test("a request created by a relative carries the relative tag", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "apartinator");
+  });
+  await page.goto("/#/relative/requests");
+  await page.getByRole("button", { name: "Create request" }).click();
+  await page.getByLabel("Patient initials").fill("Elena R.");
+  await page.getByLabel("Blood group").selectOption("AB+");
+  await page.getByLabel("Hospital").fill("Spitalul Județean");
+  await page.getByRole("button", { name: "Send request" }).click();
+  await expect(page.getByText("Active request · AB+")).toBeVisible();
+
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "donator");
+  });
+  await page.goto("/#/donor/requests");
+  await expect(page.getByText("Patient: Elena R.")).toBeVisible();
+  await expect(page.getByText("Created by a relative")).toBeVisible();
+
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "admin");
+  });
+  await page.goto("/#/admin-requests");
+  await expect(page.getByText("Created by a relative")).toBeVisible();
+});

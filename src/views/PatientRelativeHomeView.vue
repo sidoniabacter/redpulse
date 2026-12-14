@@ -27,9 +27,12 @@ const homeIntro = computed(() =>
       : "dashboard.patientHomeIntro",
   ),
 );
-const activeRequest = computed(
-  () => requests.value.find((request) => request.id === 1) ?? null,
-);
+const activeRequest = computed(() => {
+  const own = requests.value.filter(
+    (request) => request.createdBy === props.role,
+  );
+  return own[0] ?? requests.value.find((request) => request.id === 1) ?? null;
+});
 
 watchEffect(() => {
   document.title = `${homeTitle.value} | RedPulse`;
@@ -86,7 +89,9 @@ watchEffect(() => {
             </p>
             <p class="patient-home-request-summary">
               {{ t("dashboard.unitsNeeded", { count: activeRequest.units }) }}
-              · {{ t("dashboard.urgent") }}
+              <template v-if="activeRequest.urgent">
+                · {{ t("dashboard.urgent") }}
+              </template>
             </p>
             <span class="request-status-badge">
               {{

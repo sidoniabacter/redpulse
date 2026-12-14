@@ -272,6 +272,10 @@ const messages = {
     "dashboard.medicalNote":
       "Matching and eligibility are confirmed by medical staff.",
     "dashboard.editTitle": "Edit my request",
+    "dashboard.createRequest": "Create request",
+    "dashboard.createTitle": "Create a blood request",
+    "dashboard.sendRequest": "Send request",
+    "dashboard.createdByRelative": "Created by a relative",
     "dashboard.saveChanges": "Save changes",
     "dashboard.cancel": "Cancel",
     "dashboard.patientName": "Patient initials",
@@ -551,6 +555,10 @@ const messages = {
     "dashboard.medicalNote":
       "Potrivirea și eligibilitatea se confirmă de personalul medical.",
     "dashboard.editTitle": "Editează cererea mea",
+    "dashboard.createRequest": "Creează cerere",
+    "dashboard.createTitle": "Creează o cerere de sânge",
+    "dashboard.sendRequest": "Trimite cererea",
+    "dashboard.createdByRelative": "Creată de un aparținător",
     "dashboard.saveChanges": "Salvează modificările",
     "dashboard.cancel": "Anulează",
     "dashboard.patientName": "Inițialele pacientului",

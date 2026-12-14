@@ -10,6 +10,22 @@ Update it at the end of a work session. Delete what is finished.
 
 ## Current behavior
 
+- 2026-12-14 session: patient and relative can create blood requests from
+  `#/patient/requests` and `#/relative/requests` (Create request button +
+  dialog, shared by both roles via `PatientDashboardView`); the new request
+  becomes that role's active card and appears automatically in the donor
+  matched-requests list and the admin requests table. Requests now persist
+  in localStorage (`redpulse_requests` key) through `src/lib/request-store.js`
+  — every mutation saves, and stored data replaces the demo seed on load.
+  A request created by a relative carries a "Created by a relative /
+  Creată de un aparținător" tag in the donor card and admin table. The
+  active-request lookup in the patient/relative Home and dashboard now
+  prefers the newest request created by the signed-in role and falls back to
+  demo request id 1, and the "Urgent" label only renders for urgent
+  requests. Verified: Vite build, all 43 Playwright tests, and bin/check
+  green (6 pre-existing doc warnings; one flaky timeout on the login
+  language-persistence test passed on rerun).
+
 - 2026-12-14 session: the admin login opens a mockup-matched, bilingual Home
   dashboard at `#/admin-home` with summary cards, recent requests, activity,
   responsive navigation, and the shared language selector. Requests opens

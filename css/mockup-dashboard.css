@@ -563,6 +563,19 @@
   background: color-mix(in srgb, var(--color-brand-light) 12%, white);
 }
 
+.relative-tag {
+  display: inline-block;
+  width: fit-content;
+  margin: 8px 0 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--color-cream);
+  border: 1px solid var(--color-cream-line);
+  color: var(--color-brand-dark);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
 .matched-request-footer {
   display: flex;
   justify-content: flex-start;

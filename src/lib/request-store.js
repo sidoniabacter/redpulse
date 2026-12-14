@@ -1,6 +1,8 @@
 import { ref } from "vue";
 
-export const requests = ref([
+const REQUESTS_STORAGE_KEY = "redpulse_requests";
+
+const demoRequests = [
   {
     id: 1,
     patient: "A.M.",
@@ -32,25 +34,57 @@ export const requests = ref([
     units: 1,
     status: "Closed",
   },
-]);
+];
 
-let nextRequestId = 4;
+function loadRequests() {
+  try {
+    const saved = window.localStorage.getItem(REQUESTS_STORAGE_KEY);
+    if (!saved) {
+      return demoRequests;
+    }
+    const parsed = JSON.parse(saved);
+    return Array.isArray(parsed) ? parsed : demoRequests;
+  } catch (error) {
+    console.error("Could not read the saved requests.", error);
+    return demoRequests;
+  }
+}
+
+export const requests = ref(loadRequests());
+
+let nextRequestId =
+  requests.value.reduce((max, request) => Math.max(max, request.id || 0), 0) +
+  1;
+
+function saveRequests() {
+  try {
+    window.localStorage.setItem(
+      REQUESTS_STORAGE_KEY,
+      JSON.stringify(requests.value),
+    );
+  } catch (error) {
+    console.error("Could not save the requests.", error);
+  }
+}
 
 export function addRequest(request) {
   requests.value.unshift({
     id: nextRequestId++,
     ...request,
   });
+  saveRequests();
 }
 
 export function removeRequest(id) {
   requests.value = requests.value.filter((request) => request.id !== id);
+  saveRequests();
 }
 
 export function acceptRequest(id) {
   const request = requests.value.find((item) => item.id === id);
   if (request) {
     request.status = "Matched";
+    saveRequests();
   }
 }
 
@@ -58,6 +92,7 @@ export function closeRequest(id) {
   const request = requests.value.find((item) => item.id === id);
   if (request) {
     request.status = "Closed";
+    saveRequests();
   }
 }
 
@@ -65,5 +100,6 @@ export function updateRequest(id, changes) {
   const request = requests.value.find((item) => item.id === id);
   if (request) {
     Object.assign(request, changes);
+    saveRequests();
   }
 }

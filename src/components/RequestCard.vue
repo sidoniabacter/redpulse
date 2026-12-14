@@ -29,6 +29,9 @@ const { t } = useLanguage();
         {{ t("dashboard.distanceKm", { distance: request.distanceKm }) }}
       </span>
     </header>
+    <p v-if="request.createdBy === 'apartinator'" class="relative-tag">
+      {{ t("dashboard.createdByRelative") }}
+    </p>
     <p class="matched-request-summary">
       {{ t("dashboard.patient") }}: {{ request.patient }} ·
       {{ t("dashboard.unitsNeeded", { count: request.units }) }}
