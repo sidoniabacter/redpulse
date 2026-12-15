@@ -1,5 +1,6 @@
-// Starts the single-page app: mounts the router shell with its shared
-// styles and icons; each view imports its own page stylesheet.
+// Pornește aplicația cu o singură pagină: montează învelișul cu router,
+// stilurile și pictogramele partajate; fiecare vizualizare își importă
+// propriul fișier de stil.
 
 import "./style.css";
 import "bootstrap-icons/font/bootstrap-icons.css";

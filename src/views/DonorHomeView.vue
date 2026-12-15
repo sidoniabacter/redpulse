@@ -1,7 +1,8 @@
 <script setup>
-// Donor landing page (#/donor): hero, a live count of Open requests in
-// the store, and the nearby-centers card. The full matched-request
-// workflow lives at #/donor/requests.
+// Pagina de intrare a donatorului (#/donor): secțiunea principală, un
+// contor live al cererilor Deschise din stoc și cardul centrelor din
+// apropiere. Fluxul complet al cererilor potrivite stă la
+// #/donor/requests.
 import { computed } from "vue";
 import { RouterLink } from "vue-router";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
@@ -10,8 +11,8 @@ import { requests } from "../lib/request-store.js";
 import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
-// Live figure: updates automatically as requests are created, matched,
-// or closed elsewhere in the app.
+// Cifră live: se actualizează automat pe măsură ce cererile sunt create,
+// potrivite sau închise în alte părți ale aplicației.
 const openRequestCount = computed(
   () => requests.value.filter((request) => request.status === "Open").length,
 );

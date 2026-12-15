@@ -1,9 +1,10 @@
-// Vite build configuration: the Vue plugin compiles the single-page app
-// (src/main.js is the one entry), and Tailwind processes the styles.
-// - base: "./" — relative asset URLs so the GitHub Pages deployment works
-//   from a project subpath.
-// - optionsAPI: false — components use only <script setup>; the Options
-//   API is left out of the bundle.
+// Configurarea build-ului Vite: pluginul Vue compilează aplicația cu o
+// singură pagină (src/main.js este singurul punct de intrare), iar Tailwind
+// procesează stilurile.
+// - base: "./" — URL-uri relative pentru resurse, ca implementarea pe
+//   GitHub Pages să funcționeze dintr-un subtraseu de proiect.
+// - optionsAPI: false — componentele folosesc doar <script setup>; API-ul
+//   Options este lăsat în afara bundle-ului.
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";

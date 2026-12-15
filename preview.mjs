@@ -1,4 +1,4 @@
-// Renders the Excalidraw mockup regions to SVG and PNG previews.
+// Redă regiunile machetei Excalidraw în previzualizări SVG și PNG.
 import {
   existsSync,
   readFileSync,
@@ -7,13 +7,14 @@ import {
 } from "node:fs";
 import { chromium } from "playwright";
 
-// Load the mockup data and prepare the folder for generated previews.
+// Încarcă datele machetei și pregătește dosarul pentru previzualizările generate.
 const doc = JSON.parse(
   readFileSync("docs/mockups/redpulse.excalidraw", "utf8"),
 );
 mkdirSync("preview", { recursive: true });
 
-// Each entry gives the source bounds and output size for one preview.
+// Fiecare intrare dă marginile sursă și dimensiunea de ieșire pentru o
+// previzualizare.
 const regions = {
   "donor-desktop": [0, 0, 1440, 900],
   "donor-phone": [40, 1130, 440, 880],
@@ -78,12 +79,12 @@ for (const label of screenLabels) {
   regions[name] = [frame.x, frame.y, frame.width, frame.height];
 }
 
-// Escape text before inserting it into SVG markup.
+// Escaphează textul înainte de a-l introduce în marcajul SVG.
 function esc(s) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-// Convert the visible mockup elements inside one region into SVG markup.
+// Convertește elementele vizibile ale machetei dintr-o regiune în marcaj SVG.
 function svgFor([x0, y0, w, h]) {
   const parts = [];
   for (const e of doc.elements) {
@@ -137,7 +138,7 @@ function svgFor([x0, y0, w, h]) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="#ffffff"/>${parts.join("")}</svg>`;
 }
 
-// Render each region in Chromium and save both SVG and PNG previews.
+// Redă fiecare regiune în Chromium și salvează previzualizările SVG și PNG.
 const browser = await chromium.launch();
 const page = await browser.newPage();
 const legacyPreviews = new Set([

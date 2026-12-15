@@ -1,6 +1,6 @@
-<!-- Sign-up page: role, name, e-mail, password, and the terms checkbox.
-     The account is not stored anywhere; submitting hands the typed e-mail
-     to the signup-success route (see src/lib/demo-flow.js). -->
+<!-- Pagina de creare cont: rol, nume, e-mail, parolă și bifa termenilor.
+     Contul nu este salvat nicăieri; trimiterea duce e-mailul introdus la
+     ruta signup-success (vezi src/lib/demo-flow.js). -->
 
 <script setup>
 import "../../css/signup-recovery.css";
@@ -20,11 +20,13 @@ const email = ref("");
 const password = ref("");
 document.title = t("title.signup");
 
-// The submit event only fires after the browser's native validation passes
-// (all fields required, valid e-mail, terms checked).
+// Evenimentul de trimitere se declanșează doar după ce validarea nativă a
+// browserului trece (toate câmpurile obligatorii, e-mail valid, termeni
+// bifate).
 function createAccount() {
-  // Save the chosen role so the login preselects it, hand the e-mail to
-  // the success page, and navigate — no account is created anywhere.
+  // Salvează rolul ales, ca autentificarea să îl preselecteze, duce
+  // e-mailul paginii de succes și navighează — nu se creează un cont
+  // nicăieri.
   saveRole(role.value);
   saveDemoEmail(SIGNUP_EMAIL_KEY, email.value);
   window.location.hash = "#/signup-success";

@@ -1,8 +1,9 @@
 <script setup>
-// Standalone "create request" form (hardcoded English labels) used by the
-// older role dashboards. The bilingual create/edit dialogs on the patient/
-// relative requests page are built directly in PatientDashboardView
-// instead, so this component is not shared with them.
+// Formular autonom de "creare cerere" (etichete engleză, hardcodate),
+// folosit de panourile de rol mai vechi. Dialogurile bilingve de creare/
+// editare de pe pagina de cereri a pacientului/aparținătorului sunt
+// construite direct în PatientDashboardView, deci această componentă nu
+// este partajată cu ele.
 import { computed, ref } from "vue";
 
 const emit = defineEmits(["create"]);
@@ -12,11 +13,12 @@ const hospital = ref("");
 const units = ref(1);
 const approved = ref(false);
 const error = ref("");
-// Rough display summary: one unit is about 450 ml of whole blood.
+// Rezumat aproximativ de afișat: o unitate înseamnă circa 450 ml de sânge
+// integral.
 const volume = computed(() => units.value * 450);
 
-// Validates locally, reports the collected fields upward via `create`,
-// and resets the form for the next entry.
+// Validează local, transmite câmpurile colectate în sus prin `create` și
+// resetează formularul pentru următoarea înregistrare.
 function createRequest() {
   if (
     !patient.value.trim() ||
@@ -46,8 +48,8 @@ function createRequest() {
   error.value = "";
 }
 
-// Clears the inline validation message as soon as the user edits any
-// field again.
+// Șterge mesajul de validare inline imediat ce utilizatorul editează din
+// nou orice câmp.
 function clearError() {
   if (error.value) {
     error.value = "";

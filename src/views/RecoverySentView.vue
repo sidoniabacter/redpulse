@@ -1,6 +1,7 @@
-<!-- Reset-link-sent page: confirms the request made on the recovery route and
-     links back to the login. Shows the typed e-mail, or the mockup fallback
-     when the page is opened directly. -->
+<!-- Pagina de confirmare a trimiterii linkului de resetare: confirmă
+     cererea făcută pe ruta de recuperare și duce înapoi la autentificare.
+     Arată e-mailul introdus sau adresa din machete când pagina e deschisă
+     direct. -->
 
 <script setup>
 import "../../css/signup-recovery.css";

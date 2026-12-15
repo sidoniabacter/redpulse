@@ -1,11 +1,11 @@
 <script setup>
-// Renders the RedPulse brand link and heart-pulse icon.
+// Afișează legătura mărcii RedPulse și pictograma heart-pulse.
 import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
 
-// Where the brand links back to; every page shows the same brand, so only
-// the destination differs.
+// Către ce duce legătura mărcii; fiecare pagină arată aceeași marcă, deci
+// diferă doar destinația.
 defineProps({
   href: { type: String, default: "#/login" },
 });

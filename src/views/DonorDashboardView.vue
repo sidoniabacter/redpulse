@@ -1,7 +1,8 @@
 <script setup>
-// Donor requests page (#/donor/requests): the matched-request cards plus
-// the approximate nearby-centers card. Reads the shared request store and
-// never shows Closed requests — those are admin-only history.
+// Pagina de cereri a donatorului (#/donor/requests): cardurile de cereri
+// potrivite plus cardul aproximativ al centrelor din apropiere. Citește
+// stocul partajat de cereri și nu arată niciodată cererile Închise —
+// acelea sunt istoric, doar pentru admin.
 import { computed, ref } from "vue";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
 import RequestCard from "../components/RequestCard.vue";
@@ -10,18 +11,18 @@ import { requests } from "../lib/request-store.js";
 import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
-// The form selects and the values actually applied to the list are kept
-// apart so the list only re-filters when "Apply filters" runs.
+// Selectorii din formular și valorile efectiv aplicate listei sunt ținuți
+// separat, ca lista să refiltreze doar când rulează "Aplică filtrele".
 const selectedGroup = ref("all");
 const selectedDistance = ref("any");
 const appliedGroup = ref("all");
 const appliedDistance = ref("any");
-// Id of the request card currently expanded ("See request"); one at a time.
+// Id-ul cardului de cerere extins acum ("Vezi cererea"); unul singur odată.
 const expandedRequest = ref(null);
 const showAllCenters = ref(false);
 
-// Live filter over the store: never Closed, and matching both applied
-// filters (blood group and maximum distance).
+// Filtru live peste stoc: niciodată Închise, și corespunzătoare ambelor
+// filtre aplicate (grupa de sânge și distanța maximă).
 const matchedRequests = computed(() =>
   requests.value.filter((request) => {
     const matchesGroup =
@@ -34,23 +35,24 @@ const matchedRequests = computed(() =>
     return request.status !== "Closed" && matchesGroup && matchesDistance;
   }),
 );
-// Counts open requests for the summary above the matched-request list.
+// Numără cererile deschise pentru rezumatul de deasupra listei de potriviri.
 const newRequestCount = computed(
   () => requests.value.filter((request) => request.status === "Open").length,
 );
 
 document.title = t("dashboard.donorTitle");
 
-// Copies the selects into the applied values, re-filtering the card list;
-// also collapses any expanded request so the list re-opens from the top.
+// Copiază selectorii în valorile aplicate, refiltrând lista de carduri;
+// restrânge și orice cerere extinsă, ca lista să se redeschidă de la
+// început.
 function applyFilters() {
   appliedGroup.value = selectedGroup.value;
   appliedDistance.value = selectedDistance.value;
   expandedRequest.value = null;
 }
 
-// "See request" toggles the details block inside that card; clicking the
-// same card again collapses it.
+// "Vezi cererea" comută blocul de detalii din interiorul cardului; un nou
+// clic pe același card îl restrânge.
 function toggleRequest(id) {
   expandedRequest.value = expandedRequest.value === id ? null : id;
 }

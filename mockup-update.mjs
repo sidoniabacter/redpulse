@@ -1,5 +1,6 @@
-// Updates the donor/admin login mockups to match the current app design.
-// Reads and rewrites docs/mockups/redpulse.excalidraw.
+// Actualizează machetele de autentificare donator/admin, ca să corespundă
+// designului curent al aplicației.
+// Citește și rescrie docs/mockups/redpulse.excalidraw.
 import { readFileSync, writeFileSync } from "node:fs";
 
 const PATH = "docs/mockups/redpulse.excalidraw";
@@ -34,7 +35,7 @@ const nextIndex = () => "c0" + String(idx++).padStart(2, "0");
 const uid = () => "mock-" + String(++uidN).padStart(3, "0");
 const rn = () => Math.floor(Math.random() * 2 ** 31);
 
-// Create Excalidraw shape and text elements to add to the mockup.
+// Creează elemente Excalidraw de formă și de text, de adăugat în machetă.
 function rect({ x, y, w, h, stroke, fill, round = true }) {
   return {
     id: uid(),
@@ -140,7 +141,7 @@ function text({ x, y, w, h, t, fs, ff = 2, align = "left", color }) {
   };
 }
 
-// Update an existing element by ID or its visible text.
+// Actualizează un element existent după ID sau după textul lui vizibil.
 function edit(id, patch) {
   const el =
     byId[id] ||
@@ -161,7 +162,7 @@ function edit(id, patch) {
   el.versionNonce = rn();
 }
 
-// Find matching text in the desktop or phone area before updating it.
+// Găsește textul potrivit în zona desktop sau telefon înainte de actualizare.
 function editSel(scope, t, patch) {
   const el = doc.elements.find(
     (e) =>
@@ -191,7 +192,7 @@ const INK = "#27211f",
 const FOOTER = "RedPulse · Making every donation count";
 const PROTO_NOTE = "This prototype checks credentials in your browser only.";
 
-// ---------- 1. Donor login, desktop: add role row, admin link, demo box, reflow ----------
+// ---------- 1. Autentificare donator, desktop: rând de rol, legătură admin, casetă demo, rearanjare ----------
 const D = "desktop",
   PH = "phone";
 editSel(D, "E-mail address", { y: 432 });
@@ -201,7 +202,7 @@ editSel(D, "Enter your password", { y: 558 });
 editSel(D, "Show password", { y: 558 });
 editSel(D, "Show demo account", { y: 716, width: 520, textAlign: "center" });
 editSel(D, "RedPulse - Making every donation count", { y: 846, t: FOOTER });
-// input boxes and button are rectangles; select them by position
+// casetele de input și butonul sunt dreptunghiuri; sunt selectate după poziție
 for (const el of doc.elements) {
   if (el.type !== "rectangle" || el.isDeleted) continue;
   if (el.x === 796 && el.y === 404) {
@@ -289,7 +290,7 @@ doc.elements.push(
   text({ x: 816, y: 833, w: 480, h: 15, t: PROTO_NOTE, fs: 11, color: FAINT }),
 );
 
-// ---------- 2. Donor login, phone: same updates ----------
+// ---------- 2. Autentificare donator, telefon: aceleași actualizări ----------
 editSel(
   PH,
   "Stay connected with your community and the lives your\ngenerosity can touch.",
@@ -411,7 +412,7 @@ doc.elements.push(
   }),
 );
 
-// ---------- 3. Admin login, desktop (inside the prepared 1440x900 canvas) ----------
+// ---------- 3. Autentificare admin, desktop (în planșa pregătită 1440x900) ----------
 const DX = -2734.67,
   DY = -17.2;
 const A = (v) => +(DX + v).toFixed(1);
@@ -631,7 +632,7 @@ doc.elements.push(
   }),
 );
 
-// ---------- 4. Admin login, phone (inside the prepared 380x824 screen) ----------
+// ---------- 4. Autentificare admin, telefon (în ecranul pregătit 380x824) ----------
 const PX = -2245.33,
   PY = 1054.63;
 const P = (v) => +(PX + v).toFixed(1);

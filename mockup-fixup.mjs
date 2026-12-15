@@ -1,5 +1,6 @@
-// Applies final layout adjustments to the donor/admin Excalidraw mockups.
-// Reads and rewrites docs/mockups/redpulse.excalidraw.
+// Aplică ajustările finale de aranjament machetelor Excalidraw
+// donator/admin.
+// Citește și rescrie docs/mockups/redpulse.excalidraw.
 import { readFileSync, writeFileSync } from "node:fs";
 
 const PATH = "docs/mockups/redpulse.excalidraw";
@@ -33,7 +34,8 @@ const byId = Object.fromEntries(doc.elements.map((e) => [e.id, e]));
 const now = Date.now();
 const changedElements = new Set();
 
-// Update an element by ID or text; throw if the requested element is missing.
+// Actualizează un element după ID sau text; aruncă excepție dacă elementul
+// cerut lipsește.
 function set(id, patch) {
   const el =
     byId[id] ||
@@ -55,23 +57,23 @@ function set(id, patch) {
   }
 }
 
-// Compare coordinates with a small tolerance for decimal values.
+// Compară coordonatele cu o toleranță mică pentru valorile zecimale.
 function near(a, b) {
   return Math.abs(a - b) < 0.01;
 }
 
-// ---- Donor desktop: labels/notes up, roomier field gaps, demo box fits ----
+// ---- Donator desktop: etichete/note mai sus, spații mai largi între câmpuri, caseta demo încape ----
 set("mock-001", { y: 276 }); // "I am logging in as"
-set("mock-002", { y: 308 }); // role box
-set("mock-003", { y: 320 }); // role value
+set("mock-002", { y: 308 }); // caseta de rol
+set("mock-003", { y: 320 }); // valoarea rolului
 set("mock-004", { y: 682 }); // Sign in as admin
-set("mock-005", { y: 758, height: 92 }); // demo rect
-set("mock-006", { y: 764 }); // Demo accounts title
+set("mock-005", { y: 758, height: 92 }); // dreptunghiul demo
+set("mock-006", { y: 764 }); // titlul Demo accounts
 set("mock-007", { y: 784 });
 set("mock-008", { y: 800 });
 set("mock-009", { y: 816 });
 set("mock-010", { y: 832 });
-set("mock-011", { isDeleted: true }); // prototype note dropped on desktop
+set("mock-011", { isDeleted: true }); // nota de prototip eliminată pe desktop
 set("WELCOME BACK", { y: 110 });
 set("Sign in to your account", { y: 149 });
 set("Enter your details to continue.", { y: 207 });
@@ -104,7 +106,8 @@ const deskFoot = doc.elements.find(
 );
 set(deskFoot.id, { y: 852 });
 
-// Limit text matching to the phone area so desktop copies stay untouched.
+// Limitează potrivirea textului la zona de telefon, ca copiile de desktop
+// să rămână neatinse.
 function setPh(id, patch) {
   const el = doc.elements.find(
     (e) =>
@@ -114,7 +117,7 @@ function setPh(id, patch) {
   return set(el.id, patch);
 }
 
-// ---- Donor phone: same rhythm, demo list without box, note/title dropped ----
+// ---- Donator telefon: același ritm, lista demo fără casetă, nota/titlul eliminate ----
 set("mock-013", { y: 1572 });
 set("mock-014", { y: 1581 });
 set("mock-015", { y: 1834 });
@@ -145,10 +148,10 @@ const phToggle = doc.elements.find(
 );
 set(phToggle.id, { y: 1856 });
 
-// ---- Admin desktop: footer below the donor-login link ----
-set("mock-052", { y: 818 }); // Not staff? Donor login
-set("mock-053", { y: 848 }); // footer
-// ---- Admin phone: gap between toggle and demo box ----
+// ---- Admin desktop: subsolul sub legătura de autentificare donator ----
+set("mock-052", { y: 818 }); // "Not staff? Donor login"
+set("mock-053", { y: 848 }); // subsolul
+// ---- Admin telefon: spațiu între comutator și caseta demo ----
 set("mock-074", { y: 590 });
 set("mock-075", { y: 616, height: 78 });
 set("mock-076", { y: 624 });

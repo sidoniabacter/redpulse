@@ -1,4 +1,4 @@
-<!-- Prototype page shown after public demo sign-in; displays the saved role. -->
+<!-- Pagină de prototip, afișată după autentificarea demo publică; arată rolul salvat. -->
 
 <script setup>
 import "../../css/home.css";
@@ -11,8 +11,9 @@ const { t } = useLanguage();
 const roleLabel = ref(t("role.donator"));
 document.title = t("title.home");
 
-// After the view mounts, read the role saved at login and show its
-// localized label; the default "Donator" stays if nothing valid is saved.
+// După montarea vizualizării, citește rolul salvat la autentificare și
+// afișează eticheta lui localizată; "Donator" implicit rămâne dacă nimic
+// valid nu este salvat.
 onMounted(() => {
   const savedRole = getSavedRole();
   if (savedRole && ROLE_LABELS[savedRole]) {

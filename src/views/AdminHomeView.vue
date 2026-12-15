@@ -1,7 +1,8 @@
 <script setup>
-// Admin overview dashboard (#/admin-home): summary stat cards, the three
-// newest requests, and live activity figures, all derived from the shared
-// request store. Request moderation stays on #/admin-requests.
+// Panoul de rezumat al adminului (#/admin-home): carduri de statistici,
+// cele mai noi trei cereri și cifre de activitate live, toate derivate
+// din stocul partajat de cereri. Moderarea cererilor rămâne pe
+// #/admin-requests.
 import "../../css/admin-home.css";
 import { computed, watchEffect } from "vue";
 import { RouterLink } from "vue-router";
@@ -12,8 +13,9 @@ import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
 
-// Per-status counts recomputed from the store on every change, so the
-// cards and activity figures always reflect the current demo data.
+// Contoare pe stare, recalculate din stoc la fiecare schimbare, ca
+// cardurile și cifrele de activitate să reflecte mereu datele
+// demonstrative curente.
 const openCount = computed(
   () => requests.value.filter((request) => request.status === "Open").length,
 );
@@ -25,7 +27,7 @@ const closedCount = computed(
   () => requests.value.filter((request) => request.status === "Closed").length,
 );
 
-// Builds the four overview cards from the current request counts.
+// Construiește cele patru carduri de rezumat din contoarele curente.
 const summaryStats = computed(() => [
   { value: openCount.value, label: "adminHome.activeRequests", tone: "active" },
   { value: matchedCount.value, label: "adminHome.matched", tone: "new" },
@@ -37,12 +39,12 @@ const summaryStats = computed(() => [
   },
 ]);
 
-// Color tone per status in the recent list, and the three newest store
-// requests (the store keeps the newest first).
+// Tonul de culoare pe stare în lista recentă, și cele mai noi trei cereri
+// din stoc (stocul le păstrează pe cele mai noi primele).
 const statusTones = { Open: "new", Matched: "active", Closed: "closed" };
 const recentRequests = computed(() => requests.value.slice(0, 3));
 
-// Keeps the browser title aligned with the current language.
+// Păstrează titlul browserului aliniat cu limba curentă.
 watchEffect(() => {
   document.title = t("title.adminHome");
 });

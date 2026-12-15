@@ -1,9 +1,10 @@
 <script setup>
-// The collapsible demo-account note is reactive in Vue.
-// The #demo-toggle button and #demo-details box are also bound by the
-// known-good scripts in js/ (which listen on their own events); this Vue
-// handler only flips the panel's hidden state, so the two must not fight
-// over the labels (see the 2026-11-23 decision).
+// Nota retractabilă a contului demonstrativ este reactivă în Vue.
+// Butonul #demo-toggle și caseta #demo-details sunt legate și de
+// scripturile cunoscute ca funcționale din js/ (care ascultă pe
+// evenimentele lor); acest handler Vue comută doar starea hidden a
+// panoului, deci cele două nu trebuie să se certe pe etichete (vezi
+// decizia din 2026-11-23).
 import { ref } from "vue";
 import { useLanguage } from "../lib/language.js";
 

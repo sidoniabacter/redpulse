@@ -1,22 +1,24 @@
-// Login form validation and submission logic
+// Logica de validare și de trimitere a formularului de autentificare
 import { getLanguage, translate } from "../src/lib/language.js";
 
-// The public demo credentials. These are prototype values checked in
-// client-side JavaScript, not real authentication.
+// Datele de autentificare demonstrative publice. Sunt valori de prototip
+// verificate în JavaScript pe partea de client, nu o autentificare reală.
 const DEMO_PASSWORD = "GiveLife2026";
-// The demo accounts acceptable as the e-mail field's value, per role.
+// Conturile demonstrative acceptate ca valoare a câmpului de e-mail, pe rol.
 const DEMO_ACCOUNTS = [
   { role: "Donator", email: "donor@redpulse.test" },
   { role: "Pacient", email: "pacient@redpulse.test" },
   { role: "Apartinator", email: "apartinator@redpulse.test" },
 ];
 
-// Binds the login form behavior to the elements the Vue LoginView renders.
-// Called from the view's onMounted hook; the router may remount the view
-// without a page reload, so the binding must be repeatable.
+// Leagă comportamentul formularului de autentificare de elementele pe care
+// le afișează LoginView din Vue. Apelată din hook-ul onMounted al
+// vizualizării; routerul poate remonta vizualizarea fără o reîncărcare a
+// paginii, deci legarea trebuie să fie repetabilă.
 export function initLoginForm() {
-  // The exact element IDs this script binds to; the Vue components render
-  // them (see the decision "js/login.js stays outside Vue").
+  // Id-urile exacte ale elementelor de care se leagă acest script;
+  // componentele Vue le afișează (vezi decizia "js/login.js stays outside
+  // Vue").
   const loginForm = document.querySelector("#login-form");
   const emailInput = document.querySelector("#email");
   const passwordInput = document.querySelector("#password");
@@ -29,19 +31,20 @@ export function initLoginForm() {
   const demoDetails = document.querySelector("#demo-details");
   const t = (key) => translate(key, getLanguage());
 
-  // Keeps the Login button disabled until both fields contain text.
+  // Păstrează butonul de autentificare dezactivat până când ambele câmpuri
+  // conțin text.
   function updateLoginButton() {
     loginButton.disabled = !emailInput.value.trim() || !passwordInput.value;
   }
 
-  // Removes a single field's error state: unmarks the input and hides the message.
+  // Șterge starea de eroare a unui câmp: demarchează câmpul și ascunde mesajul.
   function clearFieldError(input, error) {
     input.removeAttribute("aria-invalid");
     error.textContent = "";
     error.hidden = true;
   }
 
-  // Marks a single field invalid, shows its message, and moves focus to it.
+  // Marchează un câmp ca invalid, îi afișează mesajul și mută focusul pe el.
   function showFieldError(input, error, message) {
     input.setAttribute("aria-invalid", "true");
     error.textContent = message;
@@ -49,13 +52,14 @@ export function initLoginForm() {
     input.focus();
   }
 
-  // Hides the general form message shown for wrong credentials.
+  // Ascunde mesajul general al formularului, afișat pentru date greșite.
   function clearCredentialError() {
     formMessage.textContent = "";
     formMessage.hidden = true;
   }
 
-  // Toggles the demo-credentials note open/closed and swaps the button label.
+  // Comută nota cu datele demonstrative între deschis și închis și
+  // schimbă eticheta butonului.
   demoToggle.addEventListener("click", () => {
     const isExpanded = demoToggle.getAttribute("aria-expanded") === "true";
     demoToggle.setAttribute("aria-expanded", String(!isExpanded));
@@ -65,8 +69,8 @@ export function initLoginForm() {
     demoDetails.hidden = isExpanded;
   });
 
-  // Toggles the password input between "text" and "password" and swaps the
-  // button label; the value itself is never changed.
+  // Comută câmpul de parolă între "text" și "password" și schimbă
+  // eticheta butonului; valoarea introdusă nu se schimbă niciodată.
   passwordToggle.addEventListener("click", () => {
     const isVisible = passwordInput.type === "text";
     passwordInput.type = isVisible ? "password" : "text";
@@ -76,8 +80,9 @@ export function initLoginForm() {
     );
   });
 
-  // On every keystroke: clear the stale errors so they disappear as the user
-  // edits, then refresh the Login button's disabled state.
+  // La fiecare tastă: șterge erorile învechite, ca să dispară în timp ce
+  // utilizatorul editează, apoi reîmprospătează starea dezactivată a
+  // butonului de autentificare.
   loginForm.addEventListener("input", (event) => {
     if (event.target === emailInput) {
       clearFieldError(emailInput, emailError);
@@ -88,8 +93,9 @@ export function initLoginForm() {
     updateLoginButton();
   });
 
-  // Validates the form, then checks the credentials against the demo accounts;
-  // a match redirects to the home page, anything else shows the error message.
+  // Validează formularul, apoi verifică datele față de conturile
+  // demonstrative; o potrivire duce la pagina de bun venit, orice altceva
+  // afișează mesajul de eroare.
   loginForm.addEventListener("submit", (event) => {
     event.preventDefault();
     clearFieldError(emailInput, emailError);
@@ -98,13 +104,13 @@ export function initLoginForm() {
 
     const email = emailInput.value.trim();
 
-    // Missing e-mail.
+    // E-mail lipsă.
     if (!email) {
       showFieldError(emailInput, emailError, t("form.emailMissing"));
       return;
     }
 
-    // Malformed e-mail address.
+    // Adresă de e-mail malformată.
     if (emailInput.validity.typeMismatch) {
       showFieldError(
         emailInput,
@@ -114,24 +120,26 @@ export function initLoginForm() {
       return;
     }
 
-    // Missing password.
+    // Parolă lipsă.
     if (!passwordInput.value) {
       showFieldError(passwordInput, passwordError, t("form.passwordMissing"));
       return;
     }
 
-    // Look up the demo account by e-mail (case-insensitive).
+    // Caută contul demonstrativ după e-mail (fără diferență de majuscule).
     const demoAccount = DEMO_ACCOUNTS.find(
       (account) => account.email === email.toLowerCase(),
     );
 
-    // Correct demo credential pair: sign in by navigating to the home page.
+    // Pereche de date demonstrative corectă: autentificare prin navigarea
+    // la pagina de bun venit.
     if (demoAccount && passwordInput.value === DEMO_PASSWORD) {
       window.location.hash = "#/home";
       return;
     }
 
-    // Wrong e-mail or password: one general message, no hint which part failed.
+    // E-mail sau parolă greșită: un singur mesaj general, fără indicii
+    // despre ce a eșuat.
     formMessage.textContent = t("form.credentialsInvalid");
     formMessage.hidden = false;
     passwordInput.focus();

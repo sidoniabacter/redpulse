@@ -1,4 +1,4 @@
-<!-- Public login page; remembers the selected role with app-config helpers. -->
+<!-- Pagina publică de autentificare; reține rolul selectat cu ajutorul funcțiilor din app-config. -->
 
 <script setup>
 import "../../css/login.css";
@@ -25,8 +25,9 @@ const selectedRole = ref("donator");
 document.title = t("title.login");
 
 onMounted(() => {
-  // Prefill the role select: the #/login?role=... query from the landing
-  // page wins; otherwise the role saved from an earlier visit is restored.
+  // Precompletează selectorul de rol: interogarea #/login?role=... de pe
+  // pagina de intrare are prioritate; în rest se restabilește rolul
+  // salvat dintr-o vizită anterioară.
   const roleSelect = document.querySelector("#role");
 
   if (roleSelect) {
@@ -51,8 +52,9 @@ onMounted(() => {
     });
   }
 
-  // Keep the error refs in sync with what the user types: as soon as a
-  // field changes, its error message and the invalid flag are cleared.
+  // Păstrează refs-urile de eroare sincronizate cu ce tastează
+  // utilizatorul: imediat ce un câmp se schimbă, mesajul său de eroare și
+  // marcajul de invalid sunt șterse.
   const loginForm = document.querySelector("#login-form");
   loginForm?.addEventListener("input", (event) => {
     if (event.target?.id === "email") {
@@ -68,8 +70,8 @@ onMounted(() => {
   });
 });
 
-// Hides every error message and unmarks both fields, used before a new
-// submit attempt is validated.
+// Ascunde toate mesajele de eroare și demarchează ambele câmpuri,
+// folosită înainte de validarea unei noi încercări de trimitere.
 function clearErrors() {
   emailError.value = "";
   passwordError.value = "";
@@ -80,10 +82,11 @@ function clearErrors() {
   passwordInput?.removeAttribute("aria-invalid");
 }
 
-// Demo login: validates the fields in order (missing/invalid e-mail,
-// missing password), checks them against the fixed demo accounts, and on
-// success records the role and sends the user to their dashboard route.
-// Credentials are checked in the browser only — nothing is sent anywhere.
+// Autentificare demonstrativă: validează câmpurile în ordine (e-mail
+// lipsă/invalid, parolă lipsă), le verifică față de conturile
+// demonstrative fixe, iar la succes salvează rolul și trimite
+// utilizatorul pe ruta panoului său. Datele sunt verificate doar în
+// browser — nu se trimite nimic nicăieri.
 function submitLogin({ email, password }) {
   clearErrors();
   const accounts = [
@@ -121,8 +124,8 @@ function submitLogin({ email, password }) {
     return;
   }
 
-  // Remember the role for the next visit and route to this role's
-  // dashboard; "/home" is the fallback if the role is somehow unknown.
+  // Reține rolul pentru următoarea vizită și duce la panoul acestui rol;
+  // "/home" este rezerva dacă rolul este cumva necunoscut.
   saveRole(selectedRole.value);
   setAuth(selectedRole.value);
   const dashboardRoutes = {

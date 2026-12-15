@@ -1,64 +1,67 @@
-// Shared prototype constants and helpers. One place to change labels or
-// the storage key; every page that shows or saves the role reads this.
+// Constante și funcții ajutătoare partajate de prototip. Un singur loc
+// pentru schimbarea etichetelor sau a cheii de stocare; fiecare pagină
+// care afișează sau salvează rolul citește de aici.
 
-// Human-readable label per role, kept in the same order as the login
-// role select's options.
+// Etichetă lizibilă pentru fiecare rol, în aceeași ordine ca opțiunile
+// din selectorul de rol al paginii de autentificare.
 export const ROLE_LABELS = {
   donator: "Donator",
   pacient: "Pacient",
   apartinator: "Apartinator",
 };
 
-// Key under which the chosen role is remembered between pages.
+// Cheia sub care rolul ales este reținut între pagini.
 export const STORAGE_KEY = "redpulse_role";
 export const AUTH_STORAGE_KEY = "redpulse_auth";
 
-// Reads the saved role from localStorage; returns null if none was saved
-// or if localStorage is unavailable.
+// Citește rolul salvat din localStorage; întoarce null dacă nimic nu a
+// fost salvat sau dacă localStorage nu este disponibil.
 export function getSavedRole() {
   try {
     return window.localStorage.getItem(STORAGE_KEY);
   } catch {
-    // localStorage unavailable: the prototype keeps working without it.
+    // localStorage indisponibil: prototipul funcționează și fără el.
     return null;
   }
 }
 
-// Persists the chosen role to localStorage; unknown roles are ignored.
+// Salvează rolul ales în localStorage; rolurile necunoscute sunt ignorate.
 export function saveRole(role) {
   if (!ROLE_LABELS[role]) return;
 
   try {
     window.localStorage.setItem(STORAGE_KEY, role);
   } catch {
-    // localStorage unavailable: the prototype keeps working without it.
+    // localStorage indisponibil: prototipul funcționează și fără el.
   }
 }
 
-// Stores the signed-in role in both storages: localStorage keeps the role
-// across visits (the demo login preselects it), sessionStorage marks the
-// current session as authenticated for a specific role.
+// Salvează rolul autentificat în ambele stocuri: localStorage păstrează
+// rolul între vizite (autentificarea demonstrativă îl preselectează),
+// sessionStorage marchează sesiunea curentă ca autentificată pentru un
+// rol anume.
 export function setAuth(role) {
   saveRole(role);
   try {
     window.sessionStorage.setItem(AUTH_STORAGE_KEY, role);
   } catch {
-    // The prototype keeps working when browser storage is unavailable.
+    // Prototipul funcționează și când stocarea browserului nu este disponibilă.
   }
 }
 
-// Marks the current session as admin; the admin demo login has no role
-// prefill to save, so only sessionStorage is touched.
+// Marchează sesiunea curentă ca administrator; autentificarea
+// demonstrativă de admin nu are un rol de preselectat, deci se scrie
+// doar în sessionStorage.
 export function setAdminAuth() {
   try {
     window.sessionStorage.setItem(AUTH_STORAGE_KEY, "admin");
   } catch {
-    // The prototype keeps working when browser storage is unavailable.
+    // Prototipul funcționează și când stocarea browserului nu este disponibilă.
   }
 }
 
-// Reads the authenticated role for the current session; null means the
-// visitor has not signed in during this session.
+// Citește rolul autentificat al sesiunii curente; null înseamnă că
+// vizitatorul nu s-a autentificat în această sesiune.
 export function getAuth() {
   try {
     return window.sessionStorage.getItem(AUTH_STORAGE_KEY);
@@ -67,12 +70,13 @@ export function getAuth() {
   }
 }
 
-// Ends the current session. The saved role in localStorage is kept on
-// purpose: it is a convenience prefill, not an authentication record.
+// Încheie sesiunea curentă. Rolul salvat în localStorage este păstrat
+// în mod intenționat: este o preselectare de confort, nu o evidență de
+// autentificare.
 export function clearAuth() {
   try {
     window.sessionStorage.removeItem(AUTH_STORAGE_KEY);
   } catch {
-    // The prototype keeps working when browser storage is unavailable.
+    // Prototipul funcționează și când stocarea browserului nu este disponibilă.
   }
 }

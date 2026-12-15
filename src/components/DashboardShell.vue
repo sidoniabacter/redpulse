@@ -1,7 +1,8 @@
 <script setup>
-// Simple shared chrome for the role dashboards created in the 2026-12-13
-// session: brand link, demo sign-out, and a heading. The newer, mockup-
-// matched dashboards use AppDashboardShell instead.
+// Cadru simplu partajat pentru panourile de rol create în sesiunea
+// 2026-12-13: legătura mărcii, ieșirea demonstrativă și un titlu.
+// Panourile mai noi, potrivite machetelor, folosesc în schimb
+// AppDashboardShell.
 import { clearAuth } from "../lib/app-config.js";
 
 defineProps({

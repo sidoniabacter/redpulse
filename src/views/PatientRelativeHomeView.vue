@@ -1,7 +1,7 @@
 <script setup>
-// Shared Home overview for the patient (#/patient) and relative
-// (#/relative) roles — same layout, role-specific copy and links. Shows
-// the current request's live status from the store.
+// Rezumatul Acasă partajat pentru rolurile pacient (#/patient) și
+// aparținător (#/relative) — același aranjament, text și legături pe rol.
+// Arată starea live a cererii curente, din stoc.
 import { computed, watchEffect } from "vue";
 import { RouterLink } from "vue-router";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
@@ -10,12 +10,12 @@ import { requests } from "../lib/request-store.js";
 import { useLanguage } from "../lib/language.js";
 
 const props = defineProps({
-  // "pacient" or "apartinator"; selects the copy and the requests route.
+  // "pacient" sau "apartinator"; alege textul și ruta cererilor.
   role: { type: String, required: true },
 });
 
 const { t } = useLanguage();
-// Selects the route and localized Home copy for the current role.
+// Alege ruta și textul localizat al paginii Acasă pentru rolul curent.
 const requestRoute = computed(() =>
   props.role === "apartinator" ? "/relative/requests" : "/patient/requests",
 );
@@ -33,9 +33,9 @@ const homeIntro = computed(() =>
       : "dashboard.patientHomeIntro",
   ),
 );
-// The request shown on the Home card: the newest one created by this
-// role; falls back to the demo seed request (id 1) so the page has
-// content before this browser has created anything.
+// Cererea afișată pe cardul Acasă: cea mai nouă creată de acest rol;
+// revine la cererea din setul demonstrativ (id 1), ca pagina să aibă
+// conținut înainte ca acest browser să fi creat ceva.
 const activeRequest = computed(() => {
   const own = requests.value.filter(
     (request) => request.createdBy === props.role,
@@ -43,7 +43,7 @@ const activeRequest = computed(() => {
   return own[0] ?? requests.value.find((request) => request.id === 1) ?? null;
 });
 
-// Keeps the browser title in sync with the role-specific page heading.
+// Păstrează titlul browserului sincronizat cu titlul paginii pe rol.
 watchEffect(() => {
   document.title = `${homeTitle.value} | RedPulse`;
 });
@@ -103,7 +103,8 @@ watchEffect(() => {
                 · {{ t("dashboard.urgent") }}
               </template>
             </p>
-            <!-- "Open" reads as the friendlier "waiting for a donor". -->
+            <!-- "Open" se citește ca forma mai prietenoasă "în așteptarea
+                 unui donator". -->
             <span class="request-status-badge">
               {{
                 activeRequest.status === "Open"

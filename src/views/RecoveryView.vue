@@ -1,6 +1,6 @@
-<!-- Password-recovery page: requests a reset link for an e-mail address.
-     Nothing is sent anywhere; submitting hands the typed e-mail to
-     the recovery-sent route (see src/lib/demo-flow.js). -->
+<!-- Pagina de recuperare a parolei: cere un link de resetare pentru o
+     adresă de e-mail. Nu se trimite nimic nicăieri; trimiterea duce
+     e-mailul introdus la ruta recovery-sent (vezi src/lib/demo-flow.js). -->
 
 <script setup>
 import "../../css/signup-recovery.css";
@@ -16,7 +16,8 @@ const { t } = useLanguage();
 const email = ref("");
 document.title = t("title.recovery");
 
-// The submit event only fires after the browser's native validation passes.
+// Evenimentul de trimitere se declanșează doar după ce validarea nativă a
+// browserului trece.
 function sendLink() {
   saveDemoEmail(RECOVERY_EMAIL_KEY, email.value);
   window.location.hash = "#/recovery-sent";

@@ -1,6 +1,7 @@
 <script setup>
-// The full two-panel page shell shared by every RedPulse page.
-// Pages only pass their unique copy and put their card content in the slot.
+// Învelișul complet cu două panouri, partajat de fiecare pagină RedPulse.
+// Paginile trimit doar textul lor unic și își pun conținutul cardului în
+// slot.
 
 import WelcomePanel from "./WelcomePanel.vue";
 import { useLanguage } from "../lib/language.js";
@@ -17,8 +18,8 @@ defineProps({
   cardTitle: { type: String, required: true },
   cardTitleId: { type: String, required: true },
   cardDescription: { type: String, required: true },
-  // Optional small warning line under the description (the browser-only
-  // demo notice on the two login pages).
+  // Linie mică opțională de avertisment sub descriere (notarea de
+  // demonstrație doar în browser, pe cele două pagini de autentificare).
   cardNotice: { type: String, default: "" },
 });
 </script>

@@ -1,7 +1,8 @@
-/* Styles for the signed-in home.html page and src/Home.vue.
-   The shared layout selectors are copied in css/login.css,
-   css/admin-login.css, and css/admin-home.css; keep changes in sync.
-   Colors and fonts come from the tokens in src/style.css (@theme). */
+/* Stiluri pentru pagina home.html de după autentificare și src/Home.vue.
+   Selectorii de aranjament partajați sunt copiați în css/login.css,
+   css/admin-login.css și css/admin-home.css; țineți schimbările
+   sincronizate.
+   Culorile și fonturile vin din simbolurile din src/style.css (@theme). */
 
 :root {
   color-scheme: light;

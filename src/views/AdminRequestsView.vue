@@ -1,8 +1,8 @@
 <script setup>
-// Admin request moderation (#/admin-requests): a status filter over the
-// shared store plus the RequestTable, which reports Close/Delete back
-// here. Unlike the role views, the admin also sees Closed requests —
-// they are the moderation history.
+// Moderarea cererilor de către admin (#/admin-requests): un filtru de
+// stare peste stocul partajat plus RequestTable, care transmite aici
+// clicurile Închide/Șterge. Spre deosebire de paginile de rol, adminul
+// vede și cererile Închise — ele sunt istoricul moderării.
 import "../../css/dashboard.css";
 import { computed, ref, watchEffect } from "vue";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
@@ -17,7 +17,7 @@ import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
 const filter = ref("All");
-// Keeps the table rows in sync with the selected status filter.
+// Păstrează rândurile tabelului sincronizate cu filtrul de stare selectat.
 const filteredRequests = computed(() =>
   filter.value === "All"
     ? requests.value
@@ -26,7 +26,7 @@ const filteredRequests = computed(() =>
       ),
 );
 
-// Updates the browser title when the selected language changes.
+// Actualizează titlul browserului când se schimbă limba selectată.
 watchEffect(() => {
   document.title = t("adminRequests.pageTitle");
 });

@@ -1,6 +1,7 @@
-// Maps the hash-based routes to the page components in src/views/.
-// Hash history keeps the app working on GitHub Pages, which cannot
-// rewrite arbitrary paths to index.html (same choice as task-list).
+// Leagă rutele cu hash de componentele de pagină din src/views/.
+// Istoria cu hash menține aplicația funcțională pe GitHub Pages, care nu
+// poate reface căi arbitrare către index.html (aceeași alegere ca în
+// task-list).
 import { createRouter, createWebHashHistory } from "vue-router";
 import IndexView from "./views/IndexView.vue";
 import LoginView from "./views/LoginView.vue";
@@ -58,10 +59,10 @@ const roleRoutes = {
   "/relative/requests": "apartinator",
 };
 
-// Navigation guard: keeps the demo dashboards behind their demo sign-in.
-// The admin requests page requires the admin session; every role route
-// requires that the signed-in role matches the page's role. Anything else
-// is allowed through.
+// Gardă de navigare: ține panourile demonstrative în spatele
+// autentificării demonstrative. Pagina de cereri a adminului cere sesiunea
+// de administrator; fiecare rută de rol cere ca rolul autentificat să
+// corespundă rolului paginii. Orice altceva este lăsat să treacă.
 router.beforeEach((to) => {
   if (to.path === "/admin-requests" && getAuth() !== "admin") {
     return "/admin-login";

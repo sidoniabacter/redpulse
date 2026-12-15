@@ -1,4 +1,4 @@
-<!-- Single-page app shell: renders whichever view the router selects. -->
+<!-- Învelișul aplicației cu o singură pagină: afișează vizualizarea pe care o selectează routerul. -->
 
 <script setup></script>
 

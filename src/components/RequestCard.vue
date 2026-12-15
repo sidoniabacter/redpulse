@@ -1,7 +1,7 @@
 <script setup>
-// One matched-request card on the donor's requests page. Purely present-
-// ational: receives a store request, shows its fields, and reports the
-// "See request" click back to the parent via the `view` event.
+// Un card de cerere potrivită pe pagina de cereri a donatorului. Pur de
+// prezentare: primește o cerere din stoc, îi arată câmpurile și transmite
+// clicul "Vezi cererea" părintelui prin evenimentul `view`.
 import { useLanguage } from "../lib/language.js";
 
 defineProps({
@@ -22,7 +22,7 @@ const { t } = useLanguage();
           {{ request.updated }}
         </p>
       </div>
-      <!-- Urgent requests get the badge; otherwise the distance shows. -->
+      <!-- Cererile urgente primesc insigna; în rest se afișează distanța. -->
       <span
         v-if="request.urgent"
         class="urgency-badge"

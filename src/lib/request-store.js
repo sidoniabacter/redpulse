@@ -1,25 +1,28 @@
 import { ref } from "vue";
 
-// Reactive store for blood requests, shared by every dashboard (donor,
-// patient, relative, admin) through the same Vue module instance. All
-// mutations are persisted to localStorage under REQUESTS_STORAGE_KEY, so
-// the demo state survives a page reload; saved data replaces the demo
-// seed on load. This is a browser-local demo store: requests are not
-// shared between visitors or devices (that would need a server).
+// Stoc reactiv pentru cererile de sânge, partajat de fiecare panou (donator,
+// pacient, aparținător, administrator) prin aceeași instanță de modul Vue.
+// Toate mutațiile sunt salvate în localStorage sub REQUESTS_STORAGE_KEY, ca
+// starea demonstrativă să supraviețuiască unei reîncărcări a paginii;
+// datele salvate înlocuiesc setul demonstrativ la încărcare. Acesta este un
+// stoc demonstrativ local, în browser: cererile nu sunt partajate între
+// vizitatori sau dispozitive (ar fi nevoie de un server).
 
 const REQUESTS_STORAGE_KEY = "redpulse_requests";
 
-// A request needing this many units or more is urgent.
+// O cerere care are nevoie de cel puțin atâtea unități este urgentă.
 export const URGENT_UNITS_THRESHOLD = 2;
 
-// True when a request's unit count reaches the urgent threshold; used at
-// creation and on every edit so the urgent badge follows the units.
+// Adevărat când numărul de unități al cererii atinge pragul de urgență;
+// folosit la creare și la fiecare editare, ca insigna de urgență să
+// urmărească unitățile.
 export function isUrgentUnits(units) {
   return Number(units) >= URGENT_UNITS_THRESHOLD;
 }
 
-// Demo seed timestamps are relative to the page load so the initial list
-// order matches the "updated" labels ("2 hours ago", "yesterday").
+// Momentele de timp ale setului demonstrativ sunt relative la încărcarea
+// paginii, ca ordinea inițială a listei să corespundă etichetelor
+// „updated" („2 hours ago", „yesterday").
 const seedBaseTime = Date.now();
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
@@ -64,8 +67,9 @@ const demoRequests = [
   },
 ];
 
-// Reads the persisted list from localStorage; falls back to the demo seed
-// when nothing is saved, the data is malformed, or storage is unavailable.
+// Citește lista salvată din localStorage; revine la setul demonstrativ
+// când nimic nu este salvat, datele sunt incorecte sau stocarea nu este
+// disponibilă.
 function loadRequests() {
   try {
     const saved = window.localStorage.getItem(REQUESTS_STORAGE_KEY);
@@ -80,24 +84,26 @@ function loadRequests() {
   }
 }
 
-// The single reactive request list. Every dashboard imports this ref, so a
-// mutation here is reflected everywhere in the same session.
+// Lista unică reactivă a cererilor. Fiecare panou importă acest ref, deci
+// o mutație aici se reflectă peste tot în aceeași sesiune.
 export const requests = ref(loadRequests());
 
-// Last-activity time used to sort requests newest first. Requests stored
-// before timestamps existed fall back to 0 and keep id order.
+// Timpul ultimei activități, folosit pentru sortarea cererilor de la cele
+// mai noi. Cererile stocate înainte de introducerea momentelor de timp
+// revin la 0 și păstrează ordinea după id.
 export function requestRecency(request) {
   return request.updatedAt ?? request.createdAt ?? 0;
 }
 
-// Id the next created request receives; derived from the loaded list so
-// ids keep increasing across reloads instead of colliding with seed ids.
+// Id-ul pe care îl primește următoarea cerere creată; derivat din lista
+// încărcată, ca id-urile să crească și între reîncărcări, fără să se
+// suprapună cu id-urile din setul demonstrativ.
 let nextRequestId =
   requests.value.reduce((max, request) => Math.max(max, request.id || 0), 0) +
   1;
 
-// Writes the current list back to localStorage; a failed write leaves the
-// in-memory state intact and only logs the error.
+// Scrie lista curentă înapoi în localStorage; o scriere eșuată lasă starea
+// din memorie intactă și doar consemnează eroarea.
 function saveRequests() {
   try {
     window.localStorage.setItem(
@@ -109,8 +115,9 @@ function saveRequests() {
   }
 }
 
-// Creates a request at the top of the list (newest first) and stamps both
-// timestamps; callers pass the user-entered fields via `request`.
+// Creează o cerere la începutul listei (cele mai noi primele) și pune
+// ambele momente de timp; apelanții trimit câmpurile completate de
+// utilizator prin `request`.
 export function addRequest(request) {
   const timestamp = Date.now();
   requests.value.unshift({
@@ -122,13 +129,14 @@ export function addRequest(request) {
   saveRequests();
 }
 
-// Removes a request everywhere (donor cards, patient list, admin table).
+// Elimină o cerere de peste tot (cardurile donatorului, lista pacientului,
+// tabelul de administrare).
 export function removeRequest(id) {
   requests.value = requests.value.filter((request) => request.id !== id);
   saveRequests();
 }
 
-// Donor action: marks a request as Matched.
+// Acțiunea donatorului: marchează cererea ca Potrivită.
 export function acceptRequest(id) {
   const request = requests.value.find((item) => item.id === id);
   if (request) {
@@ -138,9 +146,9 @@ export function acceptRequest(id) {
   }
 }
 
-// Patient/relative action: marks a request Closed. Closed requests stay in
-// the store so the admin keeps them as history; the role views filter them
-// out.
+// Acțiunea pacientului/aparținătorului: marchează cererea ca Închisă.
+// Cererile închise rămân în stoc pentru ca administratorul să le păstreze
+// ca istoric; paginile de rol le filtrează.
 export function closeRequest(id) {
   const request = requests.value.find((item) => item.id === id);
   if (request) {
@@ -150,8 +158,9 @@ export function closeRequest(id) {
   }
 }
 
-// Applies arbitrary field changes (the edit dialog) and bumps updatedAt so
-// the request resurfaces at the top of the last-activity-ordered lists.
+// Aplică modificări arbitrare de câmpuri (dialogul de editare) și
+// actualizează updatedAt, ca cererea să revină sus în listele ordonate
+// după ultima activitate.
 export function updateRequest(id, changes) {
   const request = requests.value.find((item) => item.id === id);
   if (request) {

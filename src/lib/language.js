@@ -1,20 +1,23 @@
 import { ref } from "vue";
 
-// Bilingual support (Romanian default, English optional) shared by every
-// view. Translations live in one flat dictionary keyed by dotted strings
-// ("form.email"), the chosen language is persisted in localStorage, and
-// views call useLanguage() to get the reactive language plus a t() helper.
+// Suport bilingv (română implicit, engleză opțional) partajat de fiecare
+// vizualizare. Traducerile stau într-un singur dicționar plat, cu chei
+// punctate ("form.email"), limba aleasă este salvată în localStorage, iar
+// vizualizările apelează useLanguage() pentru limba reactivă plus funcția
+// ajutătoare t().
 
 const LANGUAGE_STORAGE_KEY = "redpulse_language";
 const SUPPORTED_LANGUAGES = ["ro", "en"];
 
-// Module-level reactive language: shared by all mounted views so switching
-// the language on any page re-renders every open view.
+// Limbă reactivă la nivel de modul: partajată de toate vizualizările
+// montate, ca schimbarea limbii pe orice pagină să reafișeze fiecare
+// vizualizare deschisă.
 const currentLanguage = ref(getLanguage());
 
-// All UI strings, one object per supported language. Keys are grouped by
-// prefix (title., landing., form., dashboard., status.); {name} placeholders
-// are filled by translate(). A missing key is a bug and throws.
+// Toate șirurile din interfață, câte un obiect pentru fiecare limbă
+// suportată. Cheile sunt grupate pe prefix (title., landing., form.,
+// dashboard., status.); substituțiile {name} sunt completate de
+// translate(). O cheie lipsă este o eroare și aruncă excepție.
 const messages = {
   en: {
     "title.landing": "RedPulse | Give blood. Give life.",
@@ -576,8 +579,8 @@ const messages = {
   },
 };
 
-// Reads the persisted preference; anything unsupported (or unreadable)
-// falls back to the app's default language, Romanian.
+// Citește preferința salvată; orice valoare nesuportată (sau ilizibilă)
+// revine la limba implicită a aplicației, româna.
 export function getLanguage() {
   try {
     const savedLanguage = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
@@ -588,9 +591,9 @@ export function getLanguage() {
   }
 }
 
-// Looks up a string in the given language and substitutes {name}
-// placeholders from `replacements`. Throws when a key has no translation
-// so untranslated UI is caught during development, not by visitors.
+// Caută un șir în limba dată și substituie {name} din `replacements`.
+// Aruncă excepție când o cheie nu are traducere, ca interfața netradusă
+// să fie prinsă în dezvoltare, nu de vizitatori.
 export function translate(key, language = getLanguage(), replacements = {}) {
   const message = messages[language]?.[key];
   if (!message) {
@@ -603,9 +606,9 @@ export function translate(key, language = getLanguage(), replacements = {}) {
   );
 }
 
-// Composable used inside every view: returns the reactive language, a
-// setLanguage() that persists the choice and updates <html lang>, and t()
-// bound to the current language so templates can call t("form.email").
+// Composable folosit în fiecare vizualizare: întoarce limba reactivă, un
+// setLanguage() care salvează alegerea și actualizează <html lang>, și t()
+// legat de limba curentă, ca șabloanele să poată apela t("form.email").
 export function useLanguage() {
   const savedLanguage = getLanguage();
   if (currentLanguage.value !== savedLanguage) {
@@ -613,8 +616,8 @@ export function useLanguage() {
   }
   document.documentElement.lang = currentLanguage.value;
 
-  // Validates the requested language, persists it, updates the shared
-  // reactive value (every open view re-renders) and <html lang>.
+  // Validează limba cerută, o salvează, actualizează valoarea reactivă
+  // partajată (fiecare vizualizare deschisă se reafișează) și <html lang>.
   function setLanguage(nextLanguage) {
     if (!SUPPORTED_LANGUAGES.includes(nextLanguage)) {
       throw new RangeError(`Unsupported language: ${nextLanguage}`);

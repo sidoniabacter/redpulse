@@ -1,7 +1,7 @@
 <script setup>
-// Small colored pill for a request status (Open, Matched, Closed). The
-// label is localized; the CSS class (status-open, ...) keys off the raw
-// status so the colors stay language-independent.
+// Insignă colorată mică pentru starea unei cereri (Deschisă, Potrivită,
+// Închisă). Eticheta este localizată; clasa CSS (status-open, ...) depinde
+// de starea brută, ca culorile să nu depindă de limbă.
 import { useLanguage } from "../lib/language.js";
 
 defineProps({

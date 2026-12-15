@@ -1,10 +1,11 @@
 <script setup>
-// Patient/relative requests page (#/patient/requests, #/relative/requests):
-// a list of all live requests sorted by last activity, each card with its
-// own Edit and Close buttons, plus "Create request" in the page header.
-// The two dialogs below (edit and create) are this view's own bilingual
-// forms; they write through the shared request store, which persists to
-// localStorage and feeds the donor and admin views.
+// Pagina de cereri a pacientului/aparținătorului (#/patient/requests,
+// #/relative/requests): o listă cu toate cererile active, sortate după
+// ultima activitate, fiecare card cu propriile butoane Editează și
+// Închide, plus "Creează cerere" în antetul paginii. Cele două dialoguri
+// de mai jos (editare și creare) sunt formularele bilingve ale acestei
+// vizualizări; ele scriu prin stocul partajat de cereri, care se salvează
+// în localStorage și hrănește paginile donatorului și ale adminului.
 import { computed, reactive, ref, watchEffect } from "vue";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
 import PatientRequestCard from "../components/PatientRequestCard.vue";
@@ -21,18 +22,21 @@ import {
 import { useLanguage } from "../lib/language.js";
 
 const props = defineProps({
-  // "pacient" (default) or "apartinator" — relatives reuse this view.
+  // "pacient" (implicit) sau "apartinator" — aparținătorii refolosesc
+  // această vizualizare.
   role: { type: String, default: "pacient" },
 });
 
 const { t } = useLanguage();
-// Id of the request being edited in the dialog, null when none is open.
+// Id-ul cererii aflate în dialogul de editare, null când niciun dialog nu
+// este deschis.
 const editingId = ref(null);
 const creating = ref(false);
 const responseExpanded = ref(false);
 
-// All live requests, most recently active first. Closed requests leave the
-// patient and donor views but stay visible to the admin.
+// Toate cererile active, cele mai recent activitate primele. Cererile
+// închise dispar din paginile pacientului și ale donatorului, dar rămân
+// vizibile adminului.
 const visibleRequests = computed(() =>
   requests.value
     .filter((request) => request.status !== "Closed")
@@ -43,13 +47,13 @@ const visibleRequests = computed(() =>
     }),
 );
 
-// The request the edit dialog is bound to, looked up by id.
+// Cererea la care este legat dialogul de editare, căutată după id.
 const editingRequest = computed(() =>
   requests.value.find((request) => request.id === editingId.value) ?? null,
 );
 
-// Dialog field buffers: edited copies of a request, flushed to the store
-// only on save.
+// Buferele de câmpuri ale dialogului: copii editate ale unei cereri,
+// transmise stocului doar la salvare.
 const editForm = reactive({
   patient: "",
   bloodGroup: "",
@@ -62,16 +66,18 @@ const createForm = reactive({
   hospital: "",
   units: 1,
 });
-// Rough display summaries: one unit is about 450 ml of whole blood.
+// Rezumate aproximative de afișat: o unitate înseamnă circa 450 ml de
+// sânge integral.
 const volume = computed(() => Number(editForm.units || 0) * 450);
 const createVolume = computed(() => Number(createForm.units || 0) * 450);
 
-// Updates the browser title when the selected language changes.
+// Actualizează titlul browserului când se schimbă limba selectată.
 watchEffect(() => {
   document.title = `${t("dashboard.patientTitle")} | RedPulse`;
 });
 
-// Opens the edit dialog prefilled with the card's current values.
+// Deschide dialogul de editare precompletat cu valorile curente ale
+// cardului.
 function openEditor(request) {
   if (request.status === "Closed") return;
   editingId.value = request.id;
@@ -83,8 +89,8 @@ function openEditor(request) {
   });
 }
 
-// Persists the dialog to the store. Urgency is derived from the unit
-// count (2 or more units), not chosen by the user.
+// Salvează dialogul în stoc. Urgența se derivează din numărul de unități
+// (2 sau mai multe), nu este aleasă de utilizator.
 function saveRequest() {
   if (!editingRequest.value) return;
   updateRequest(editingRequest.value.id, {
@@ -97,20 +103,21 @@ function saveRequest() {
   editingId.value = null;
 }
 
-// Closes the request a card belongs to; the card leaves this list while
-// the admin keeps it as Closed history.
+// Închide cererea căreia îi aparține un card; cardul dispare din această
+// listă, în timp ce adminul o păstrează ca istoric Închis.
 function closeCurrentRequest(request) {
   closeRequest(request.id);
 }
 
-// Opens the empty "Create request" dialog.
+// Deschide dialogul gol "Creează cerere".
 function openCreator() {
   creating.value = true;
 }
 
-// Creates the request in the store: Open, marked as created by this role
-// (which drives the relative tag elsewhere), and stamped "just now".
-// The dialog then resets for the next entry.
+// Creează cererea în stoc: Deschisă, marcată ca creată de acest rol
+// (ceea ce alimentează eticheta de aparținător în alte părți) și cu
+// marcajul "just now". Dialogul se resetează apoi pentru următoarea
+// înregistrare.
 function sendNewRequest() {
   addRequest({
     patient: createForm.patient.trim(),

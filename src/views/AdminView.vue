@@ -1,4 +1,4 @@
-<!-- Admin login page built from the shared layout, form, and demo account. -->
+<!-- Pagina de autentificare admin, construită din aranjamentul, formularul și contul demonstrativ partajate. -->
 
 <script setup>
 import "../../css/admin-login.css";
@@ -18,8 +18,9 @@ const router = useRouter();
 document.title = t("title.adminLogin");
 
 onMounted(() => {
-  // Clear the relevant error message as soon as the user types again, the
-  // same input-delegated pattern the public login view uses.
+  // Șterge mesajul de eroare relevant imediat ce utilizatorul tastează
+  // din nou, același model delegat pe input folosit și de pagina publică
+  // de autentificare.
   const loginForm = document.querySelector("#admin-login-form");
   loginForm?.addEventListener("input", (event) => {
     if (event.target?.id === "email") {
@@ -35,9 +36,9 @@ onMounted(() => {
   });
 });
 
-// Demo admin login: same validation order as the public login, then a
-// single fixed admin account; success marks the session as admin and
-// opens the admin dashboard.
+// Autentificare demo admin: aceeași ordine de validare ca la
+// autentificarea publică, apoi un singur cont fix de administrator;
+// succesul marchează sesiunea ca admin și deschide panoul adminului.
 function submitAdminLogin({ email, password }) {
   emailError.value = "";
   passwordError.value = "";

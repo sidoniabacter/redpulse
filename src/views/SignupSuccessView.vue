@@ -1,6 +1,6 @@
-<!-- Sign-up success page: confirms the account created on the signup route and
-     links back to the login. Shows the typed e-mail, or the mockup fallback
-     when the page is opened directly. -->
+<!-- Pagina de succes a creării contului: confirmă contul creat pe ruta de
+     creare și duce înapoi la autentificare. Arată e-mailul introdus sau
+     adresa din machete când pagina e deschisă direct. -->
 
 <script setup>
 import "../../css/signup-recovery.css";

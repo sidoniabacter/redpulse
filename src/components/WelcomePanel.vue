@@ -1,10 +1,10 @@
-<!-- Renders the welcome panel with its brand header and page-specific text. -->
+<!-- Afișează panoul de bun venit cu antetul mărcii și textul specific paginii. -->
 
 <script setup>
 import BrandHeader from "./BrandHeader.vue";
 
-// All copy comes from the parent page as props (already localized there);
-// titleId ties the h1 to the panel's aria-labelledby.
+// Tot textul vine de la pagina părinte ca props (localizat deja acolo);
+// titleId leagă h1 de aria-labelledby al panoului.
 defineProps({
   eyebrow: { type: String, required: true },
   title: { type: String, required: true },

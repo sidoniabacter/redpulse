@@ -1,17 +1,18 @@
 <script setup>
-// Shared chrome for the mockup-matched post-login dashboards: top bar
-// (search, help, notifications, language selector), role-specific sidebar
-// nav, mobile bottom nav, and the page slot. Every role view wraps its
-// content in this shell; the shell owns navigation and the active-item
-// highlight, views only render their content into the slot.
+// Cadrul comun al panourilor post-autentificare potrivite machetelor:
+// bara de sus (căutare, ajutor, notificări, selector de limbă), navigarea
+// laterală pe rol, navigarea mobilă de jos și slotul paginii. Fiecare
+// vizualizare de rol își înfășoară conținutul în acest înveliș; învelișul
+// deține navigarea și evidențierea elementului activ, iar vizualizările
+// afișează doar conținutul în slot.
 import "../../css/mockup-dashboard.css";
 import { computed, ref, watch } from "vue";
 import { RouterLink, useRoute, useRouter } from "vue-router";
 import { useLanguage } from "../lib/language.js";
 
 const props = defineProps({
-  // Which dashboard is shown: "admin", "donator", "pacient" or
-  // "apartinator"; picks the nav items and the brand's home route.
+  // Ce panou este afișat: "admin", "donator", "pacient" sau
+  // "apartinator"; alege elementele de navigare și ruta principală a mărcii.
   role: { type: String, required: true },
 });
 
@@ -19,18 +20,20 @@ const emit = defineEmits(["sign-out"]);
 const route = useRoute();
 const router = useRouter();
 const { language, setLanguage, t } = useLanguage();
-// In-page anchor the user clicked last (e.g. "#notifications"); a non-null
-// value means the highlight follows the click, not the route.
+// Ancora din pagină pe care a dat clic ultima dată utilizatorul (de ex.
+// "#notifications"); o valoare non-null înseamnă că evidențierea urmează
+// clicul, nu ruta.
 const activeAnchor = ref(null);
-// The route the brand and "Home" item point at for this role.
+// Ruta către care punctează marca și elementul "Acasă" pentru acest rol.
 const baseRoute = computed(() => {
   if (props.role === "admin") return "/admin-home";
   if (props.role === "donator") return "/donor";
   if (props.role === "apartinator") return "/relative";
   return "/patient";
 });
-// Sidebar items per role. Items with href: null (admin Users, Blood
-// Groups) are display-only: rendered greyed out and not clickable.
+// Elementele barei laterale pe rol. Elementele cu href: null (Utilizatori,
+// Grupe de sânge la admin) sunt doar pentru afișare: desenate gri și
+// fără clic.
 const navItems = computed(() => {
   if (props.role === "admin") {
     return [
@@ -111,9 +114,10 @@ const navItems = computed(() => {
     },
   ];
 });
-// Bottom-bar items for phones: notifications has no room there, and
-// patient/relative get the centers anchor instead (their Home page has
-// the centers section; the donor map lives on the requests page).
+// Elementele barei de jos pentru telefoane: notificările nu au loc acolo,
+// iar pacientul/aparținătorul primește în schimb ancora centrelor (pagina
+// lor Acasă are secțiunea de centre; harta donatorului stă pe pagina de
+// cereri).
 const mobileNavItems = computed(() => {
   const items = navItems.value.filter(
     (item) => item.key !== "notifications" && item.href,
@@ -129,9 +133,9 @@ const mobileNavItems = computed(() => {
   return items;
 });
 
-// Exactly one nav item is highlighted at a time: the current route page,
-// or the clicked in-page anchor (anchor wins until navigation happens).
-// Links without a href are never active.
+// Exact un element de navigare este evidențiat odată: pagina rutei
+// curente sau ancora din pagină pe care s-a dat clic (ancora câștigă până
+// la următoarea navigare). Legăturile fără href nu sunt niciodată active.
 function isActive(item) {
   if (!item.href) return false;
   return item.href.startsWith("#")
@@ -139,8 +143,9 @@ function isActive(item) {
     : route.path === item.href && activeAnchor.value === null;
 }
 
-// Intercepts nav clicks: anchor items smooth-scroll and light up without
-// changing the route; page items reset the anchor highlight and navigate.
+// Interceptează clicurile din navigare: elementele-ancoră derulează lin
+// și se aprind fără să schimbe ruta; elementele de pagină resetează
+// evidențierea ancorei și navighează.
 function handleNavigation(event, href) {
   if (!href) {
     event.preventDefault();
@@ -159,9 +164,9 @@ function handleNavigation(event, href) {
   router.push(href);
 }
 
-// Any route change clears an anchor highlight, so an anchor never stays
-// lit after navigating away through a link that bypasses the click
-// handler above (e.g. a RouterLink).
+// Orice schimbare de rută șterge evidențierea unei ancore, ca o ancoră să
+// nu rămână aprinsă după plecarea printr-o legătură care ocolește
+// handlerul de clic de mai sus (de ex. un RouterLink).
 watch(
   () => route.fullPath,
   () => {

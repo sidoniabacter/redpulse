@@ -1,8 +1,8 @@
 <script setup>
-// One card in the patient/relative requests list. Presentational: shows a
-// request's status, units, and progress, and reports Edit/Close clicks
-// back to the owning view, which opens the dialog or closes the request
-// in the store.
+// Un card din lista de cereri a pacientului/aparținătorului. Pur de
+// prezentare: arată starea, unitățile și progresul unei cereri și
+// transmite clicurile Editează/Închide vizualizării care îl deține;
+// aceasta deschide dialogul sau închide cererea în stoc.
 import { useLanguage } from "../lib/language.js";
 
 defineProps({
@@ -50,8 +50,8 @@ const { t } = useLanguage();
     <p class="request-progress-label">
       {{ t("dashboard.progress") }}
     </p>
-    <!-- The three steps of the demo progress story; counts are fixed
-         demo content, not store data. -->
+    <!-- Cei trei pași ai poveștii demonstrative de progres; contoarele
+         sunt conținut demonstrativ fix, nu date din stoc. -->
     <div class="request-progress">
       <span>{{ t("dashboard.published") }}</span>
       <span>{{ t("dashboard.seenBy", { count: 2 }) }}</span>

@@ -1,6 +1,7 @@
 <script setup>
-// Shared email/password form. Validation and credential checks stay in the
-// role page, while this component owns field state and password visibility.
+// Formular comun de e-mail/parolă. Validarea și verificarea datelor rămân
+// în pagina de rol, în timp ce această componentă deține starea câmpurilor
+// și vizibilitatea parolei.
 import { computed, ref } from "vue";
 import { useLanguage } from "../lib/language.js";
 
@@ -14,15 +15,15 @@ defineProps({
 
 const emit = defineEmits(["submit"]);
 
-// Field state kept with v-model for Vue reactivity.
+// Starea câmpurilor ținută cu v-model pentru reactivitate Vue.
 const emailTyped = ref("");
 const passwordTyped = ref("");
 const showPassword = ref(false);
 const passwordType = computed(() =>
   showPassword.value ? "text" : "password",
 );
-// The button stays disabled until both fields hold something; real
-// validation happens in the role page script on submit.
+// Butonul rămâne dezactivat până când ambele câmpuri au conținut;
+// validarea reală are loc în scriptul paginii de rol la trimitere.
 const loginDisabled = computed(
   () => !emailTyped.value.trim() || !passwordTyped.value,
 );
@@ -37,8 +38,9 @@ const { t } = useLanguage();
       emit('submit', { email: emailTyped, password: passwordTyped })
     "
   >
-    <!-- Named slot for page-specific fields placed before the e-mail field
-         (currently the role select on the login page). -->
+    <!-- Slot numit pentru câmpuri specifice paginii, plasate înaintea
+         câmpului de e-mail (acum selectorul de rol pe pagina de
+         autentificare). -->
     <slot name="before-fields"></slot>
 
     <div class="field">
@@ -53,8 +55,9 @@ const { t } = useLanguage();
         required
         v-model.trim="emailTyped"
       />
-      <!-- Course lecture-5 live preview: v-model + interpolation while
-           typing. Display only — never read by the js/ scripts. -->
+      <!-- Previzualizare live de la cursul 5: v-model + interpolare în
+           timpul tastării. Doar pentru afișare — niciodată citită de
+           scripturile din js/. -->
       <p
         v-if="livePreview && emailTyped"
         class="mt-1 text-sm text-slate-500"
@@ -85,8 +88,9 @@ const { t } = useLanguage();
           required
           v-model="passwordTyped"
         />
-        <!-- #password-toggle is also bound by the js/ script; this Vue
-             handler only flips the input type, the script owns the rest. -->
+        <!-- #password-toggle este legat și de scriptul din js/; acest
+             handler Vue comută doar tipul câmpului, restul aparține
+             scriptului. -->
         <button
           class="password-toggle"
           id="password-toggle"

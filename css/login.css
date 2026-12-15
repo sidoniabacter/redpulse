@@ -1,12 +1,14 @@
-/* Styles for login.html — the login page.
-   This file labels all the markup rendered by src/App.vue and the shared
-   components it composes; renaming a class here breaks the login page just
-   as renaming it in those components does.
-   This file is independent: the other three pages carry their own copies
-   (css/index.css, css/admin-login.css, css/admin-home.css), so a change
-   made here does not reach them — keep shared visual changes in sync.
-   Colors and fonts come from the tokens in src/style.css (@theme); do not
-   add hardcoded hex values here — add a token there instead. */
+/* Stiluri pentru login.html — pagina de autentificare.
+   Acest fișier acoperă tot marcajul afișat de src/App.vue și componentele
+   partajate pe care le compune; redenumirea unei clase aici strică pagina
+   de autentificare la fel ca redenumirea ei în acele componente.
+   Acest fișier este independent: celelalte trei pagini au propriile copii
+   (css/index.css, css/admin-login.css, css/admin-home.css), deci o
+   schimbare făcută aici nu ajunge la ele — țineți sincronizate
+   schimbările vizuale partajate.
+   Culorile și fonturile vin din simbolurile din src/style.css (@theme);
+   nu adăugați valori hex hardcodate aici — adăugați în schimb un simbol
+   acolo. */
 
 :root {
   color-scheme: light;

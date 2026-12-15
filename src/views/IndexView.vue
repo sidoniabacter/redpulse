@@ -88,18 +88,19 @@
 </template>
 
 <script setup>
-// The public landing page (#/): role selection for Donor, Patient and
-// Relative (each links to the login with the role preselected in the URL
-// query) plus the Admin sign-in link. This is also the only page with the
-// RO/EN selector that sets the project-wide language preference.
+// Pagina publică de intrare (#/): selectarea rolului pentru Donator,
+// Pacient și Aparținător (fiecare duce la autentificare cu rolul
+// preselectat în interogarea URL) plus legătura de autentificare Admin.
+// Este și singura pagină cu selectorul RO/EN care setează preferința de
+// limbă pentru tot proiectul.
 import "../../css/index.css";
 import { useLanguage } from "../lib/language.js";
 
 const { language, setLanguage, t } = useLanguage();
 document.title = t("title.landing");
 
-// Persists the choice project-wide, then re-reads the title because
-// document.title was captured with the previous language.
+// Salvează alegerea pentru tot proiectul, apoi recitește titlul, pentru
+// că document.title fusese capturat cu limba anterioară.
 function changeLanguage(nextLanguage) {
   setLanguage(nextLanguage);
   document.title = t("title.landing");

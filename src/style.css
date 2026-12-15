@@ -1,13 +1,15 @@
-/* Defines the shared Tailwind theme tokens, including app colors and fonts. */
+/* Definește simbolurile (tokens) partajate ale temei Tailwind, inclusiv
+   culorile și fonturile aplicației. */
 
-/* Tailwind itself; the pages' own styles in css/*.css are plain CSS files
-   that reference the tokens defined below through var(). */
+/* Tailwind propriu-zis; stilurile paginilor din css/*.css sunt fișiere
+   CSS obișnuite care referă simbolurile definite mai jos prin var(). */
 @import "tailwindcss";
 
-/* The single source of truth for the app's visual identity. Every css/*.css
-   file consumes these tokens; changing a token here restyles all pages. */
+/* Singura sursă de adevăr a identității vizuale a aplicației. Fiecare
+   fișier css/*.css consumă aceste simboluri; schimbarea unui simbol aici
+   restilează toate paginile. */
 @theme static {
-  /* Colors */
+  /* Culori */
   --color-brand: #a9283c;
   --color-brand-dark: #842033;
   --color-brand-deep: #6e1428;
@@ -20,18 +22,18 @@
   --color-placeholder: #a39a96;
   --color-surface: #ffffff;
 
-  /* Colors used on the burgundy welcome panel */
+  /* Culori folosite pe panoul de bun venit burgundy */
   --color-blush: #ffd8d7;
   --color-blush-soft: #f9e6e3;
   --color-blush-note: #f3d6d4;
 
-  /* Colors used by the demo account note */
+  /* Culori folosite de nota contului demonstrativ */
   --color-cream: #fff9f7;
   --color-cream-line: #f0dcda;
   --color-demo-text: #514441;
   --color-demo-strong: #332523;
 
-  /* Status colors used by the admin request overview */
+  /* Culori de stare folosite de rezumatul cererilor din administrare */
   --color-status-today-background: #eaf1f5;
   --color-status-today-text: #5b7d8e;
   --color-status-new-background: #fff2d6;
@@ -41,7 +43,7 @@
   --color-status-review-background: #eaf1f5;
   --color-status-review-text: #53788c;
 
-  /* Fonts */
+  /* Fonturi */
   --font-body: "Segoe UI", Arial, sans-serif;
   --font-display: Georgia, "Times New Roman", serif;
   --font-code: Consolas, "Courier New", monospace;

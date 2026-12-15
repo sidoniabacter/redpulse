@@ -1,9 +1,11 @@
-/* Styles shared by signup.html, signup-success.html, recovery.html and
-   recovery-sent.html — the sign-up and password-recovery pages.
-   Based on the login page styles (css/login.css); this single file serves
-   all four pages, so an edit here reaches all of them — no other copies.
-   Colors and fonts come from the tokens in src/style.css (@theme); do not
-   add hardcoded hex values here — add a token there instead. */
+/* Stiluri partajate de signup.html, signup-success.html, recovery.html și
+   recovery-sent.html — paginile de creare cont și de recuperare a parolei.
+   Pornite de la stilurile paginii de autentificare (css/login.css); acest
+   singur fișier deservește toate cele patru pagini, deci o modificare aici
+   ajunge la toate — nu există alte copii.
+   Culorile și fonturile vin din simbolurile din src/style.css (@theme);
+   nu adăugați valori hex hardcodate aici — adăugați în schimb un simbol
+   acolo. */
 
 :root {
   color-scheme: light;
