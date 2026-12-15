@@ -4,6 +4,8 @@ RedPulse is a front-end prototype for connecting blood donors with the
 patients they want to support. It uses HTML, CSS, and JavaScript, with Vite
 for development and builds.
 
+[Open the published demo](https://sidoniabacter.github.io/redpulse/).
+
 ## Set up your project
 
 ### Requirements
@@ -29,7 +31,9 @@ directly with `file://`.
 ### Run browser tests
 
 ```sh
-corepack yarn test
+docker compose up -d
+docker compose exec app yarn install
+docker compose exec app yarn test
 ```
 
 Playwright starts a dedicated Vite server on port 4174. See
@@ -56,7 +60,8 @@ docker compose exec app yarn dev --host
 ```
 
 Open [http://localhost:5173/](http://localhost:5173/) to see the public
-landing page. Stop the container with:
+landing page. Run browser tests with `docker compose exec app yarn test`.
+Stop the container with:
 
 ```sh
 docker compose down
@@ -85,12 +90,16 @@ For detailed setup and troubleshooting instructions, see
 
 - Run the site through Vite; opening HTML files with `file://` will not
   process Tailwind CSS or load the Vite-managed assets correctly.
-- The Vite root URL serves the public landing page. Role choices open the
-  login route with that role selected; successful demo login opens the
-  `#/home` route. Pages are hash routes (`#/login`, `#/home`, ...) handled
-  by vue-router.
-- Demo credentials are checked in client-side JavaScript. This is not real
-  authentication, and no account or session is stored.
+- The Vite root URL serves the public landing page. Successful public demo
+  login opens `#/donor`, `#/patient`, or `#/relative`; admin login opens
+  `#/admin-home`. Screens are hash routes handled by Vue Router.
+- `#/home` remains a generic signed-in demo screen; role-specific sign-in
+  opens the matching role dashboard instead.
+- Demo credentials are checked in the browser, not on a server. The selected
+  role is saved in localStorage and the demo-auth gate uses sessionStorage;
+  neither is production authentication.
+- Request changes persist in this browser's localStorage and are not shared
+  between visitors or devices.
 - Browser tests use port 4174; development and production preview use port
   5173 by default.
 - Read the relevant guide in `docs/` before making changes, and use

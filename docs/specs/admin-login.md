@@ -20,12 +20,9 @@ checked in client-side JavaScript; this is not real authentication.
 
 ## Behavior
 
-- [ ] The donor login page shows a "Sign in as admin" link below the Login
-      button; the donor form itself is unchanged, including its role dropdown
-      with exactly Donator, Pacient, and Apartinator.
-- [ ] When I click "Sign in as admin", the admin login page
-      (`admin-login.html`) opens, with a labeled e-mail field, a password field,
-      and a Login button that is disabled until both fields contain text.
+- [ ] The public login page links to the separate `#/admin-login` route.
+- [ ] The admin login page has labeled email and password fields and a Login
+      button that is disabled until both fields contain text.
 - [ ] The admin page has no role dropdown.
 - [ ] Given I submit without an email address, when the form is submitted,
       then an inline email error is shown.
@@ -40,6 +37,8 @@ checked in client-side JavaScript; this is not real authentication.
       I am navigated to `#/admin-home`, which shows the admin dashboard from
       the mockup with request summary cards, recent requests, activity, and
       admin navigation.
+- [ ] Successful demo sign-in marks the current browser session as admin;
+      signing out clears that session.
 - [ ] The Home dashboard language selector uses the shared saved language
       preference and translates its labels between Romanian and English.
 - [ ] The Requests navigation opens `#/admin-requests`, where the existing
@@ -49,6 +48,7 @@ checked in client-side JavaScript; this is not real authentication.
 - [ ] The demo admin credentials are hidden initially and can be revealed or
       hidden using the demo-account control.
 - [ ] I can show or hide the password without changing its value.
+- [ ] The page uses the saved language preference.
 
 ## Done when
 

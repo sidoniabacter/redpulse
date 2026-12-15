@@ -1,29 +1,31 @@
-# Forgot password
+# Password recovery
 
-Status: draft · Owner: Bacter Sidonia
+Status: draft · Owner: project owner
 
 ## Goal
 
-Users who cannot remember their password can open a recovery form from the
-login page and see that password recovery is not connected.
+Users who cannot remember their password can submit a demo recovery form and
+see a confirmation screen. No email is sent.
 
 ## Out of scope
 
 - Sending a password-reset email or making a request to a server.
 - Checking whether an account exists.
 - Resetting or changing a password.
-- Storing the submitted email address.
+- Persistently storing the submitted email address.
 
 ## Behavior
 
-- [ ] When I open the login page, I see an “Am uitat parola” link.
-- [ ] When I activate the “Am uitat parola” link, I see a password-recovery
-      form on the same page with a labeled “E-mail” field and a submit button.
-- [ ] Given the email field is empty or contains an invalid email address,
-      when I submit the recovery form, then the browser asks me to correct it.
-- [ ] Given I enter a valid email address, when I submit the recovery form,
-      then I remain on the page and see “Recuperarea parolei nu este conectată.
-      Nu s-a trimis niciun e-mail.”
+- [ ] The login page's recovery link opens `#/recovery`.
+- [ ] The recovery page has a required email field and a submit button.
+- [ ] Submitting an empty or invalid email keeps the user on the recovery page
+      and lets native browser validation identify the invalid field.
+- [ ] Submitting a valid email opens `#/recovery-sent` and shows the submitted
+      address. The address is passed through sessionStorage for this demo.
+- [ ] Opening `#/recovery-sent` directly shows the mockup fallback address.
+- [ ] The confirmation page states that no real email was sent and links back
+      to `#/login`.
+- [ ] Both pages use the saved language preference.
 
 ## Done when
 

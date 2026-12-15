@@ -1,40 +1,37 @@
-# Patient and relative dashboard
+# Patient and relative Home dashboards
 
 Status: draft · Owner: project owner
 
-This shared screen follows the
-"LARGE · PACIENT / APARȚINĂTOR / PANOU" mockup in
-`preview/app-pacient-apartinator-panou-desktop.png` and its phone variant in
-`preview/app-pacient-apartinator-panou-phone.png`.
+The shared Home view is available at `#/patient` and `#/relative`. It uses
+the role-specific dashboard shell and links to the matching requests route.
 
 ## Goal
 
-A patient or relative can follow the active blood request, its recent
-activity, and donor responses in a responsive dashboard.
+A patient or relative can review the current request summary and activity,
+then open that role's request-management page.
 
 ## Out of scope
 
 - Real authentication or server-side access control.
-- Sending updates to a server; changes stay in in-memory demo data.
-- Live donor matching or real-time notifications.
+- Server-side request storage, live donor matching, and real-time
+  notifications.
 
 ## Behavior
 
-- [ ] Opening `#/patient` or `#/relative` shows the matching Home overview
-      with a summary of the active request, activity, and donor response.
-- [ ] The Home overview links to the shared request panel at
-      `#/patient/requests` or `#/relative/requests`.
-- [ ] Opening the role-specific `/requests` route shows the shared request
-      dashboard.
-- [ ] On desktop, the dashboard shows the active request and progress,
-      recent activity, and donor response panels.
-- [ ] The patient can edit the active request; saving updates its blood group,
-      hospital, patient initials, or number of units without reloading.
-- [ ] The patient can close the active request and see its closed status.
-- [ ] "View response" reveals the demo donor response details.
-- [ ] At phone width, panels stack and the desktop side navigation is replaced
-      by bottom navigation.
-- [ ] The page remains usable at 375 px and 1280 px viewport widths.
+- [ ] Opening `#/patient` or `#/relative` while signed in with the matching
+      demo role shows the shared Home layout with role-specific heading and
+      copy.
+- [ ] The request summary shows the newest request created by that role, or
+      the seeded request with id 1 when no role-created request exists.
+- [ ] The summary and activity show the request's current status and show an
+      urgency label only when the request is urgent.
+- [ ] The primary action opens `#/patient/requests` for a patient and
+      `#/relative/requests` for a relative.
+- [ ] The shared dashboard navigation highlights the current route and
+      supports the saved Romanian/English language preference.
+- [ ] Signing out clears the current demo-auth session and returns to login.
+- [ ] At 375 px, dashboard navigation uses the mobile layout; at 1280 px,
+      the desktop navigation and dashboard layout are usable.
 
 ## Done when
 

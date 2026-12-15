@@ -1,42 +1,50 @@
-# Patient create request
+# Patient and relative request management
 
 Status: draft · Owner: project owner
 
-This screen follows the "Pacient – creare cerere" mockup in
-docs/mockups/redpulse.excalidraw. It is one screen of the prototype app
-page (`app.html`), switched with `v-if` from the screen menu — no Vue Router.
+This shared page is available at `#/patient/requests` and
+`#/relative/requests`. Both routes use the same request list and forms, with
+the signed-in role determining who created a new request.
 
 ## Goal
 
-A patient (or caregiver) fills in a blood request form so the prototype shows
-how a new request would be created, with client-side validation only.
+A patient or relative can create, edit, and close blood requests in the
+browser-only prototype.
 
 ## Out of scope
 
-- Sending the request to a server or storing it persistently; "Save" adds it
-  to the in-memory demo list only.
-- Editing or closing an existing request (other mockups).
-- Real validation of blood groups against medical rules.
+- Sending requests to a server, sharing data between browsers or devices, or
+  validating medical eligibility.
+- Real donor responses or notifications.
 
 ## Behavior
 
-- [ ] When I pick "Create request" from the screen menu, I see a form with
-      patient name, blood group (a `select`), hospital, and units needed
-      (number) fields, all bound with `v-model`.
-- [ ] Given I type in any form field, when I look at the summary line under
-      the form, then it shows the current field values as I type and the
-      computed volume (units × 450 ml), so the units value behaves as a
-      number (interpolation from the refs).
-- [ ] Given I submit the form with a required field empty, when I click
-      "Save request", then an inline error is shown with `v-if` and no
-      request is added.
-- [ ] Given I fill in all fields, when I click "Save request", then the new
-      request appears at the top of the requests list on the same screen
-      (`v-for` list updated from the `ref` array) and the form fields are
-      cleared.
-- [ ] When the error is shown, then editing any field clears the error
-      message.
-- [ ] The layout stays usable at 375 px and at 1280 px viewport width.
+- [ ] Opening either role's requests route while signed in with that role
+      shows every request except Closed requests, ordered by latest activity
+      first.
+- [ ] Each request card shows its status and request details and provides
+      Edit and Close actions for that request.
+- [ ] Selecting Edit opens a prefilled dialog; saving valid changes updates
+      that request, refreshes its activity order, and recalculates urgency
+      from its units (2 or more units is urgent).
+- [ ] Selecting Close changes the request status to Closed and removes it
+      from patient/relative and donor lists while keeping it in the admin
+      history.
+- [ ] Selecting Create request opens a dialog with patient name, blood
+      group, hospital, and units fields. Required fields and valid unit
+      bounds are enforced by the browser.
+- [ ] Submitting a valid new request adds an Open request to the shared
+      list, marks its creator role, and clears the form. It appears in the
+      patient/relative and admin lists; it appears in the donor list when it
+      matches the current filters.
+- [ ] The form shows the estimated volume as units multiplied by 450 ml;
+      requests with 2 or more units are marked urgent.
+- [ ] Request changes persist in this browser's localStorage after reload.
+      They are not shared with other browsers or devices.
+- [ ] The response panel can reveal and hide its illustrative donor-response
+      details.
+- [ ] The page remains usable at 375 px and 1280 px, with mobile navigation
+      on the narrow layout.
 
 ## Done when
 
