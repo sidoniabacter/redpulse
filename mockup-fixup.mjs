@@ -91,6 +91,7 @@ for (const el of doc.elements) {
     set(el.id, { y: 598, height: 52 });
   }
   if (el.id === "f73936ed6c594045ab73") {
+    // dreptunghiul Login, care nu are coordonate exacte
     set(el.id, { y: 598, height: 52 });
   }
 }

@@ -2,6 +2,7 @@ const { expect, test } = require("@playwright/test");
 
 let browserErrors;
 
+// Înregistrează erorile de pagină și de consolă pentru fiecare scenariu.
 test.beforeEach(async ({ page }) => {
   browserErrors = [];
   page.on("pageerror", (error) => browserErrors.push(error.message));
@@ -12,10 +13,12 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+// Orice eroare de browser are ca rezultat testul eșuat.
 test.afterEach(() => {
   expect(browserErrors).toEqual([]);
 });
 
+// Verificări pentru legăturile dintre autentificare și recuperarea contului.
 test("the login page links to sign-up and password recovery", async ({
   page,
 }) => {
@@ -47,9 +50,9 @@ test("creates a demo account and shows the typed e-mail", async ({ page }) => {
   await page.getByLabel("Nume complet").fill("Ana Pop");
   await page.getByLabel("Adresă de e-mail").fill("ana@example.ro");
   await page.getByLabel("Parolă").fill("parola-demo-1");
-  await page.getByLabel(
-    "Accept termenii și politica de confidențialitate",
-  ).check();
+  await page
+    .getByLabel("Accept termenii și politica de confidențialitate")
+    .check();
   await page.getByRole("button", { name: "Creează contul" }).click();
 
   await expect(page).toHaveURL(/#\/signup-success$/);
@@ -80,7 +83,9 @@ test("sends the reset link and shows the typed e-mail", async ({ page }) => {
   await page.goto("/#\/recovery");
 
   await page.getByLabel("Adresă de e-mail").fill("ana@example.ro");
-  await page.getByRole("button", { name: "Trimite linkul de resetare" }).click();
+  await page
+    .getByRole("button", { name: "Trimite linkul de resetare" })
+    .click();
 
   await expect(page).toHaveURL(/#\/recovery-sent$/);
   await expect(

@@ -2,6 +2,7 @@ const { expect, test } = require("@playwright/test");
 
 let browserErrors;
 
+// Pregătește limba engleză și înregistrează erorile din browser.
 test.beforeEach(async ({ page }) => {
   browserErrors = [];
   page.on("pageerror", (error) => browserErrors.push(error.message));
@@ -17,10 +18,12 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/#\/login");
 });
 
+// Orice eroare de pagină sau consolă are ca rezultat testul eșuat.
 test.afterEach(() => {
   expect(browserErrors).toEqual([]);
 });
 
+// Verificări pentru pagina publică, limbă și navigarea după rol.
 test("opens the public landing page at root and loads page icons", async ({
   page,
 }) => {
@@ -192,6 +195,7 @@ test("language selection persists and translates every project page", async ({
   );
 });
 
+// Verificări pentru adaptarea interfeței pe ecranul mic.
 test("the language selector fits the landing page on a 320px screen", async ({
   page,
 }) => {
@@ -229,6 +233,7 @@ test("role buttons preselect the matching login role", async ({ page }) => {
   }
 });
 
+// Verificări pentru activarea butonului și validarea formularului.
 test("enables Login only when both fields contain text", async ({ page }) => {
   const email = page.getByLabel("E-mail address");
   const password = page.getByLabel("Password");

@@ -2,6 +2,7 @@ const { expect, test } = require("@playwright/test");
 
 let browserErrors;
 
+// Pregătește limba engleză și înregistrează erorile din browser.
 test.beforeEach(async ({ page }) => {
   browserErrors = [];
   page.on("pageerror", (error) => browserErrors.push(error.message));
@@ -16,10 +17,12 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+// Orice eroare de pagină sau consolă are ca rezultat testul eșuat.
 test.afterEach(() => {
   expect(browserErrors).toEqual([]);
 });
 
+// Verificări pentru legătura dintre autentificarea publică și cea de administrator.
 test("the donor login links to admin and keeps its own role dropdown", async ({
   page,
 }) => {
@@ -48,6 +51,7 @@ test("the donor login links to admin and keeps its own role dropdown", async ({
   await expect(adminLink).toHaveAttribute("href", "#/admin-login");
 });
 
+// Verificări pentru câmpurile, validarea și contul demonstrativ de administrator.
 test("the admin link opens the admin login with labeled fields", async ({
   page,
 }) => {

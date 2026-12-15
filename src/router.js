@@ -63,6 +63,8 @@ const roleRoutes = {
 // autentificării demonstrative. Pagina de cereri a adminului cere sesiunea
 // de administrator; fiecare rută de rol cere ca rolul autentificat să
 // corespundă rolului paginii. Orice altceva este lăsat să treacă.
+// Adica o pagină de rol poate fi accesată fără autentificare, dar nu poate fi accesată cu un rol greșit.
+// Aceasta permite testarea vizuală a panourilor demonstrative fără autentificare, dar păstrează protecția pentru fluxurile reale de lucru.
 router.beforeEach((to) => {
   if (to.path === "/admin-requests" && getAuth() !== "admin") {
     return "/admin-login";

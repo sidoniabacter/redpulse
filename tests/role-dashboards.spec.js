@@ -1,5 +1,6 @@
 const { expect, test } = require("@playwright/test");
 
+// Pregătește limba engleză înaintea fiecărui scenariu de dashboard.
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => {
@@ -7,6 +8,7 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+// Verificări pentru lista cererilor potrivite donatorului.
 test("donor mockup filters matched requests and opens request details", async ({
   page,
 }) => {
@@ -40,6 +42,7 @@ test("donor mockup filters matched requests and opens request details", async ({
   await expect(centerDistances).toHaveCount(2);
 });
 
+// Verificări pentru panoul principal al donatorului și navigarea acestuia.
 test("donor Home previews activity and links to matched requests", async ({
   page,
 }) => {
@@ -104,11 +107,13 @@ test("donor Home previews activity and links to matched requests", async ({
   await expect(homeLink).not.toHaveClass(/active/);
 });
 
+// Protecția rutelor verifică existența unei sesiuni active pentru rol.
 test("donor requests route requires a donor session", async ({ page }) => {
   await page.goto("/#/donor/requests");
   await expect(page).toHaveURL(/#\/login$/);
 });
 
+// Verificări pentru schimbarea limbii în dashboardurile donatorului și administratorului.
 test("dashboard language selector updates the whole mockup screen", async ({
   page,
 }) => {
@@ -153,6 +158,7 @@ test("dashboard language selector updates the whole mockup screen", async ({
   await expect(page).toHaveTitle("Admin dashboard | RedPulse");
 });
 
+// Verificări pentru editarea și crearea cererilor pacienților.
 test("patient mockup edits request details and shows a donor response", async ({
   page,
 }) => {
