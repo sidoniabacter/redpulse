@@ -1,7 +1,10 @@
-// Actualizează machetele de autentificare donator/admin, ca să corespundă
-// designului curent al aplicației.
-// Citește și rescrie docs/mockups/redpulse.excalidraw.
-//Adica machetele de autentificare donator/admin sunt actualizate pentru a corespunde designului curent al aplicației.
+// SCRIPT PRINCIPAL DE ACTUALIZARE – creează și modifică conținutul machetelor.
+// Acest fișier construiește machetele de autentificare donator/admin pentru
+// desktop și telefon, apoi rescrie docs/mockups/redpulse.excalidraw.
+//
+// Diferență față de mockup-fixup.mjs:
+// update.mjs efectuează actualizarea inițială/majoră și adaugă elemente noi;
+// fixup.mjs păstrează aceleași machete și schimbă doar aranjarea finală.
 import { readFileSync, writeFileSync } from "node:fs";
 
 const PATH = "docs/mockups/redpulse.excalidraw";

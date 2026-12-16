@@ -1,7 +1,11 @@
-// Aplică ajustările finale de aranjament machetelor Excalidraw
-// donator/admin.
-// Citește și rescrie docs/mockups/redpulse.excalidraw.
-//Adica daca utilizatorul este donator sau admin, se aplica ajustari finale de aranjament machetelor Excalidraw.
+// SCRIPT DE CORECȚII FINALE – nu construiește machete noi.
+// Acest fișier ajustează pozițiile, dimensiunile și elementele existente
+// pentru machetele de autentificare donator și admin în
+// docs/mockups/redpulse.excalidraw.
+//
+// Diferență față de mockup-update.mjs:
+// update.mjs adaugă/creează conținutul inițial; fixup.mjs doar aplică
+// corecții de aranjament peste un mockup creat anterior.
 import { readFileSync, writeFileSync } from "node:fs";
 
 const PATH = "docs/mockups/redpulse.excalidraw";
