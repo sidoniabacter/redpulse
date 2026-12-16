@@ -1,6 +1,7 @@
 // Aplică ajustările finale de aranjament machetelor Excalidraw
 // donator/admin.
 // Citește și rescrie docs/mockups/redpulse.excalidraw.
+//Adica daca utilizatorul este donator sau admin, se aplica ajustari finale de aranjament machetelor Excalidraw.
 import { readFileSync, writeFileSync } from "node:fs";
 
 const PATH = "docs/mockups/redpulse.excalidraw";

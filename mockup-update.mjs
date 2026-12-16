@@ -1,12 +1,14 @@
 // Actualizează machetele de autentificare donator/admin, ca să corespundă
 // designului curent al aplicației.
 // Citește și rescrie docs/mockups/redpulse.excalidraw.
+//Adica machetele de autentificare donator/admin sunt actualizate pentru a corespunde designului curent al aplicației.
 import { readFileSync, writeFileSync } from "node:fs";
 
 const PATH = "docs/mockups/redpulse.excalidraw";
 const doc = JSON.parse(readFileSync(PATH, "utf8"));
-const updateIds = Array.from({ length: 81 }, (_, index) =>
-  "mock-" + String(index + 1).padStart(3, "0"),
+const updateIds = Array.from(
+  { length: 81 },
+  (_, index) => "mock-" + String(index + 1).padStart(3, "0"),
 );
 const existingUpdateIds = new Set(
   doc.elements
