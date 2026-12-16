@@ -27,7 +27,7 @@ const passwordType = computed(() => (showPassword.value ? "text" : "password"));
 const loginDisabled = computed(
   () => !emailTyped.value.trim() || !passwordTyped.value,
 );
-const { t } = useLanguage();
+const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului în limba selectată.
 </script>
 
 <template>
@@ -44,7 +44,8 @@ const { t } = useLanguage();
     <slot name="before-fields"></slot>
 
     <div class="field">
-      <label for="email">{{ t("form.email") }}</label>
+      <label for="email">{{ t("form.email") }}</label> // Afișează eticheta
+      câmpului de e-mail, tradusă.
       <input
         id="email"
         name="email"
@@ -63,7 +64,8 @@ const { t } = useLanguage();
         class="mt-1 text-sm text-slate-500"
         aria-live="polite"
       >
-        {{ t("form.signingInAs", { email: emailTyped }) }}
+        {{ t("form.signingInAs", { email: emailTyped }) }} // Afișează un mesaj
+        de previzualizare live cu e-mailul introdus, tradus.
       </p>
       <p
         class="field-error"
@@ -71,12 +73,14 @@ const { t } = useLanguage();
         aria-live="polite"
         :hidden="!emailError"
       >
-        {{ emailError }}
+        {{ emailError }} // Afișează mesajul de eroare pentru câmpul de e-mail,
+        dacă există.
       </p>
     </div>
 
     <div class="field">
-      <label for="password">{{ t("form.password") }}</label>
+      <label for="password">{{ t("form.password") }}</label> // Afișează
+      eticheta câmpului de parolă, tradusă.
       <div class="password-control">
         <input
           id="password"
@@ -100,6 +104,8 @@ const { t } = useLanguage();
           @click="showPassword = !showPassword"
         >
           {{ showPassword ? t("form.hidePassword") : t("form.showPassword") }}
+          // Afișează textul butonului de comutare a vizibilității parolei,
+          tradus.
         </button>
       </div>
       <p
@@ -119,10 +125,12 @@ const { t } = useLanguage();
         aria-live="polite"
         :hidden="!passwordError"
       >
-        {{ passwordError }}
+        {{ passwordError }} // Afișează mesajul de eroare pentru câmpul de
+        parolă, dacă există.
       </p>
       <a class="forgot-link" href="#/recovery">
-        {{ t("form.forgotPassword") }}
+        {{ t("form.forgotPassword") }} // Afișează legătura "Am uitat parola",
+        tradusă.
       </a>
     </div>
 
@@ -133,7 +141,8 @@ const { t } = useLanguage();
       aria-live="assertive"
       :hidden="!credentialError"
     >
-      {{ credentialError }}
+      {{ credentialError }} // Afișează mesajul de eroare pentru acreditările //
+      incorecte, dacă există.
     </p>
     <button
       class="login-button"
@@ -142,7 +151,8 @@ const { t } = useLanguage();
       :disabled="loginDisabled"
       :class="{ 'opacity-50': loginDisabled }"
     >
-      {{ t("form.login") }}
+      {{ t("form.login") }} // Afișează textul butonului de autentificare,
+      tradus.
     </button>
   </form>
 </template>

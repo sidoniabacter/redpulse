@@ -6,10 +6,7 @@
 import "../../css/signup-recovery.css";
 import { ref } from "vue";
 import PageLayout from "../components/PageLayout.vue";
-import {
-  SIGNUP_EMAIL_KEY,
-  saveDemoEmail,
-} from "../lib/demo-flow.js";
+import { SIGNUP_EMAIL_KEY, saveDemoEmail } from "../lib/demo-flow.js";
 import { saveRole } from "../lib/app-config.js";
 import { useLanguage } from "../lib/language.js";
 
@@ -34,6 +31,8 @@ function createAccount() {
 </script>
 
 <template>
+  // Afișează pagina de creare cont, cu câmpurile și butonul de trimitere,
+  traduse.
   <PageLayout
     :welcome-eyebrow="t('signup.welcomeEyebrow')"
     :welcome-title="t('signup.welcomeTitle')"
@@ -106,7 +105,9 @@ function createAccount() {
         </label>
       </div>
 
-      <button class="login-button" type="submit">{{ t("signup.submit") }}</button>
+      <button class="login-button" type="submit">
+        {{ t("signup.submit") }}
+      </button>
     </form>
 
     <a class="secondary-link" href="#/login">

@@ -6,8 +6,9 @@
 import WelcomePanel from "./WelcomePanel.vue";
 import { useLanguage } from "../lib/language.js";
 
-const { t } = useLanguage();
+const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului în limba selectată.
 
+// Proprietățile definite pentru a primi textul și etichetele de pe pagină.
 defineProps({
   welcomeEyebrow: { type: String, required: true },
   welcomeTitle: { type: String, required: true },
@@ -26,6 +27,7 @@ defineProps({
 
 <template>
   <main class="page-shell">
+    // Panoul de bun venit
     <WelcomePanel
       :eyebrow="welcomeEyebrow"
       :title="welcomeTitle"
@@ -37,13 +39,18 @@ defineProps({
     <section class="login-panel" :aria-labelledby="cardTitleId">
       <div class="login-card">
         <p class="eyebrow">{{ cardEyebrow }}</p>
+        // Afișează eticheta de introducere a cardului, tradusă.
         <h2 :id="cardTitleId">{{ cardTitle }}</h2>
+        // Afișează titlul cardului, tradus.
         <p class="login-description">{{ cardDescription }}</p>
+        // Afișează descrierea cardului, tradusă.
         <p v-if="cardNotice" class="login-notice">{{ cardNotice }}</p>
+        // Afișează nota de avertisment a cardului, dacă există, tradusă.
         <slot></slot>
         <slot name="card-foot"></slot>
       </div>
       <p class="copyright">{{ t("common.copyright") }}</p>
+      // Afișează textul de copyright, tradus.
     </section>
   </main>
 </template>

@@ -7,10 +7,7 @@
 import "../../css/signup-recovery.css";
 import { ref } from "vue";
 import PageLayout from "../components/PageLayout.vue";
-import {
-  RECOVERY_EMAIL_KEY,
-  readDemoEmail,
-} from "../lib/demo-flow.js";
+import { RECOVERY_EMAIL_KEY, readDemoEmail } from "../lib/demo-flow.js";
 import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
@@ -32,12 +29,15 @@ document.title = t("title.recoverySent");
   >
     <p class="success-badge">
       <span class="bi bi-check-circle" aria-hidden="true"></span>
-      <span>{{ t("recoverySent.confirmation", { email }) }}</span>
+      <span>{{ t("recoverySent.confirmation", { email }) }}</span> // Afișează
+      mesajul de confirmare a trimiterii linkului de resetare, cu e-mailul
+      introdus, tradus.
     </p>
     <p class="form-note">{{ t("recoverySent.nextStep") }}</p>
 
     <a class="secondary-link" href="#/login">
-      {{ t("recovery.back") }}
+      {{ t("recovery.back") }} // Afișează legătura către pagina de
+      autentificare, tradusă.
     </a>
   </PageLayout>
 </template>

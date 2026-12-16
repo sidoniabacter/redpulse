@@ -6,10 +6,7 @@
 import "../../css/signup-recovery.css";
 import { ref } from "vue";
 import PageLayout from "../components/PageLayout.vue";
-import {
-  RECOVERY_EMAIL_KEY,
-  saveDemoEmail,
-} from "../lib/demo-flow.js";
+import { RECOVERY_EMAIL_KEY, saveDemoEmail } from "../lib/demo-flow.js";
 import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
@@ -60,7 +57,8 @@ function sendLink() {
     </form>
 
     <a class="secondary-link" href="#/login">
-      {{ t("recovery.back") }}
+      {{ t("recovery.back") }} // Afișează legătura către pagina de
+      autentificare, tradusă.
     </a>
   </PageLayout>
 </template>

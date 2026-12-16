@@ -13,6 +13,7 @@ const { t } = useLanguage();
 
 <template>
   <span class="status-badge" :class="`status-${status.toLowerCase()}`">
-    {{ t(`status.${status}`) }}
+    {{ t(`status.${status}`) }} // Afișează starea cererii tradusă, cu clasa CSS
+    corespunzătoare pentru culoare.
   </span>
 </template>

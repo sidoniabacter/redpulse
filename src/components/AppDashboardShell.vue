@@ -156,11 +156,11 @@ function handleNavigation(event, href) {
   if (href.startsWith("#")) {
     event.preventDefault();
     activeAnchor.value = href;
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" }); // Derulează lin la ancora din pagină și evidențiază elementul.
     return;
   }
 
-  event.preventDefault();
+  event.preventDefault(); // Navigarea pe pagină resetează evidențierea ancorei.
   activeAnchor.value = null;
   router.push(href);
 }
@@ -188,13 +188,16 @@ watch(
         RedPulse
       </RouterLink>
       <label class="mockup-search">
-        <span class="visually-hidden">{{ t("dashboard.search") }}</span>
+        <span class="visually-hidden">{{ t("dashboard.search") }}</span> //
+        Eticheta vizuală pentru câmpul de căutare, ascunsă vizual, dar
+        disponibilă pentru cititoarele de ecran.
         <i class="bi bi-search" aria-hidden="true"></i>
-        <input type="search" :placeholder="t('dashboard.search')" />
+        <input type="search" :placeholder="t('dashboard.search')" /> // Câmpul
+        de căutare cu pictogramă și text de substituent tradus.
       </label>
       <div class="mockup-top-actions">
         <button class="mockup-help" type="button">
-          {{ t("dashboard.help") }}
+          {{ t("dashboard.help") }} // Butonul de ajutor cu text tradus.
         </button>
         <button
           class="mockup-notification"
@@ -206,8 +209,12 @@ watch(
           <span class="notification-count">2</span>
         </button>
         <label class="mockup-language">
-          <span class="visually-hidden">{{ t("language.label") }}</span>
+          <span class="visually-hidden">{{ t("language.label") }}</span> //
+          Eticheta vizuală pentru selectorul de limbă, ascunsă vizual, dar
+          disponibilă pentru cititoarele de ecran.
           <select :value="language" @change="setLanguage($event.target.value)">
+            // Selectorul de limbă cu opțiuni traduse și apel la funcția de
+            schimbare a limbii.
             <option value="ro">RO</option>
             <option value="en">EN</option>
           </select>
@@ -219,7 +226,10 @@ watch(
     <div class="mockup-dashboard-layout">
       <aside class="mockup-sidebar">
         <nav :aria-label="t('dashboard.navLabel')">
+          // Eticheta vizuală pentru navigarea laterală, tradusă.
           <template v-for="item of navItems" :key="item.key">
+            // Iterează prin elementele de navigare și le afișează ca legături
+            sau elemente dezactivate.
             <a
               v-if="item.href"
               :href="item.href"
@@ -227,11 +237,13 @@ watch(
               @click="handleNavigation($event, item.href)"
             >
               <i class="bi" :class="item.icon" aria-hidden="true"></i>
-              {{ item.label }}
+              {{ item.label }} // Afișează pictograma și eticheta elementului de
+              navigare.
             </a>
             <span v-else class="mockup-nav-disabled" aria-disabled="true">
               <i class="bi" :class="item.icon" aria-hidden="true"></i>
-              {{ item.label }}
+              {{ item.label }} // Afișează pictograma și eticheta elementului de
+              navigare dezactivat.
             </span>
           </template>
         </nav>
@@ -247,19 +259,23 @@ watch(
           </span>
           <div v-if="props.role === 'admin'" class="mockup-profile-links">
             <a :href="baseRoute" @click="handleNavigation($event, baseRoute)">
-              {{ t("dashboard.profile") }}
+              {{ t("dashboard.profile") }} // Afișează legătura către profilul
+              utilizatorului, cu text tradus.
             </a>
             <span aria-hidden="true">·</span>
             <RouterLink to="/login" @click="emit('sign-out')">
-              {{ t("dashboard.logout") }}
+              {{ t("dashboard.logout") }} // Afișează legătura de deconectare,
+              cu text tradus.
             </RouterLink>
           </div>
           <template v-else>
             <a :href="baseRoute" @click="handleNavigation($event, baseRoute)">
-              {{ t(`role.${role}`) }} · {{ t("dashboard.profile") }}
+              {{ t(`role.${role}`) }} · {{ t("dashboard.profile") }} // Afișează
+              rolul utilizatorului și legătura către profil, cu text tradus.
             </a>
             <RouterLink to="/login" @click="emit('sign-out')">
-              {{ t("dashboard.logout") }}
+              {{ t("dashboard.logout") }} // Afișează legătura de deconectare,
+              cu text tradus.
             </RouterLink>
           </template>
         </div>
@@ -271,6 +287,7 @@ watch(
     </div>
 
     <nav class="mockup-bottom-nav" :aria-label="t('dashboard.mobileNav')">
+      // Eticheta vizuală pentru navigarea mobilă, tradusă.
       <a
         v-for="item of mobileNavItems"
         :key="item.key"
@@ -279,11 +296,13 @@ watch(
         @click="handleNavigation($event, item.href)"
       >
         <i class="bi" :class="item.icon" aria-hidden="true"></i>
-        <span>{{ item.label }}</span>
+        <span>{{ item.label }}</span> // Afișează pictograma și eticheta
+        elementului de navigare mobil.
       </a>
       <RouterLink to="/login" @click="emit('sign-out')">
         <i class="bi bi-person" aria-hidden="true"></i>
-        <span>{{ t("dashboard.profile") }}</span>
+        <span>{{ t("dashboard.profile") }}</span> // Afișează pictograma și
+        eticheta legăturii de profil în navigarea mobilă.
       </RouterLink>
     </nav>
   </div>

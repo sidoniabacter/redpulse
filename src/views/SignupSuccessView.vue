@@ -6,10 +6,7 @@
 import "../../css/signup-recovery.css";
 import { ref } from "vue";
 import PageLayout from "../components/PageLayout.vue";
-import {
-  SIGNUP_EMAIL_KEY,
-  readDemoEmail,
-} from "../lib/demo-flow.js";
+import { SIGNUP_EMAIL_KEY, readDemoEmail } from "../lib/demo-flow.js";
 import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
@@ -18,6 +15,7 @@ document.title = t("title.signupSuccess");
 </script>
 
 <template>
+  // Afișează pagina de succes a creării contului, cu e-mailul introdus, tradus.
   <PageLayout
     :welcome-eyebrow="t('signup.welcomeEyebrow')"
     :welcome-title="t('signup.welcomeTitle')"

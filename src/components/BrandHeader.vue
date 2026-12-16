@@ -14,6 +14,7 @@ defineProps({
 
 <template>
   <a class="brand" :href="href" :aria-label="t('brand.home')">
+    // Afișează legătura mărcii cu textul tradus pentru accesibilitate.
     <span class="brand-mark" aria-hidden="true"></span>
     <span>RedPulse</span>
     <span class="bi bi-heart-pulse text-white" aria-hidden="true"></span>

@@ -9,8 +9,8 @@ defineProps({
   request: { type: Object, required: true },
 });
 
-const emit = defineEmits(["edit", "close"]);
-const { t } = useLanguage();
+const emit = defineEmits(["edit", "close"]); // Evenimentele sunt declanșate când utilizatorul dă click pe butoanele "Editează" sau "Închide".
+const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului în limba selectată.
 </script>
 
 <template>
@@ -21,11 +21,12 @@ const { t } = useLanguage();
           {{
             request.status === "Open"
               ? t("dashboard.requestActive", {
-                group: request.bloodGroup,
-              })
+                  group: request.bloodGroup,
+                })
               : t(`status.${request.status}`)
           }}
         </h2>
+        // Afișează titlul cardului de cerere, indicând grupa sanguină necesară
         <p>
           {{ request.hospital }} ·
           {{ t("dashboard.createdToday") }}
@@ -42,9 +43,7 @@ const { t } = useLanguage();
 
     <p class="request-units">
       {{ t("dashboard.unitsNeeded", { count: request.units }) }}
-      <template v-if="request.urgent">
-        · {{ t("dashboard.urgent") }}
-      </template>
+      <template v-if="request.urgent"> · {{ t("dashboard.urgent") }} </template>
     </p>
 
     <p class="request-progress-label">
@@ -64,7 +63,8 @@ const { t } = useLanguage();
         class="mockup-button"
         @click="emit('edit', request)"
       >
-        {{ t("dashboard.editRequest") }}
+        {{ t("dashboard.editRequest") }} // Butonul declanșează evenimentul
+        `edit` cu cererea atunci când este apăsat.
       </button>
       <button
         type="button"

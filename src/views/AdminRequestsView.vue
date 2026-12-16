@@ -8,11 +8,7 @@ import { computed, ref, watchEffect } from "vue";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
 import RequestTable from "../components/RequestTable.vue";
 import { clearAuth } from "../lib/app-config.js";
-import {
-  closeRequest,
-  removeRequest,
-  requests,
-} from "../lib/request-store.js";
+import { closeRequest, removeRequest, requests } from "../lib/request-store.js";
 import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
@@ -21,9 +17,7 @@ const filter = ref("All");
 const filteredRequests = computed(() =>
   filter.value === "All"
     ? requests.value
-    : requests.value.filter(
-        (request) => request.status === filter.value,
-      ),
+    : requests.value.filter((request) => request.status === filter.value),
 );
 
 // Actualizează titlul browserului când se schimbă limba selectată.
@@ -45,8 +39,11 @@ watchEffect(() => {
           {{ t("adminRequests.filterLabel") }}
           <select v-model="filter">
             <option value="All">{{ t("adminRequests.allStatuses") }}</option>
+            // Afișează opțiunea "Toate stările" tradusă.
             <option value="Open">{{ t("status.Open") }}</option>
+            // Afișează opțiunea "Deschis" tradusă.
             <option value="Matched">{{ t("status.Matched") }}</option>
+            // Afișează opțiunea "Potrivit" tradusă.
             <option value="Closed">{{ t("status.Closed") }}</option>
           </select>
         </label>

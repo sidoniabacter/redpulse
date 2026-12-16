@@ -26,8 +26,7 @@ const showAllCenters = ref(false);
 const matchedRequests = computed(() =>
   requests.value.filter((request) => {
     const matchesGroup =
-      appliedGroup.value === "all" ||
-      request.bloodGroup === appliedGroup.value;
+      appliedGroup.value === "all" || request.bloodGroup === appliedGroup.value;
     const matchesDistance =
       appliedDistance.value === "any" ||
       request.distanceKm <= Number(appliedDistance.value);
@@ -85,10 +84,12 @@ function toggleRequest(id) {
         </select>
       </label>
       <button class="mockup-button" type="submit">
-        {{ t("dashboard.applyFilters") }}
+        {{ t("dashboard.applyFilters") }} // Butonul aplică filtrele selectate
+        și refiltrează lista de cereri.
       </button>
       <span class="new-request-count">
-        {{ t("dashboard.newRequests", { count: newRequestCount }) }}
+        {{ t("dashboard.newRequests", { count: newRequestCount }) }} // Afișează
+        numărul de cereri noi, tradus.
       </span>
     </form>
 
@@ -109,6 +110,7 @@ function toggleRequest(id) {
               v-if="expandedRequest === request.id"
               class="matched-request-details"
             >
+              // Afișează detaliile cererii doar dacă cardul este extins.
               {{ request.hospital }} ·
               {{
                 t("dashboard.distanceKm", {

@@ -79,10 +79,7 @@ watchEffect(() => {
           <span class="dashboard-home-card-icon" aria-hidden="true">
             <i class="bi bi-file-earmark-medical"></i>
           </span>
-          <p
-            id="patient-home-request-title"
-            class="dashboard-home-card-label"
-          >
+          <p id="patient-home-request-title" class="dashboard-home-card-label">
             {{ t("dashboard.homeRequestLabel") }}
           </p>
           <template v-if="activeRequest">
@@ -130,10 +127,12 @@ watchEffect(() => {
             <i class="bi bi-bell"></i>
           </span>
           <p class="dashboard-home-card-label">
-            {{ t("dashboard.recentActivity") }}
+            {{ t("dashboard.recentActivity") }} // Afișează eticheta panoului de
+            activitate, tradus.
           </p>
           <h2 id="patient-home-activity-title">
-            {{ t("dashboard.activityStatus") }}
+            {{ t("dashboard.activityStatus") }} // Afișează titlul panoului de
+            activitate, tradus.
           </h2>
           <span
             v-if="activeRequest"
@@ -158,6 +157,7 @@ watchEffect(() => {
         <i class="bi bi-hospital" aria-hidden="true"></i>
         <div>
           <h2>{{ t("dashboard.donorHomeNextStep") }}</h2>
+          // Afișează titlul notei de sub panou, tradus.
           <p>{{ t("dashboard.medicalNote") }}</p>
         </div>
       </aside>

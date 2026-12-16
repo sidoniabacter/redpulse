@@ -10,8 +10,8 @@ defineProps({
   total: { type: Number, required: true },
 });
 
-const emit = defineEmits(["close", "remove"]);
-const { t } = useLanguage();
+const emit = defineEmits(["close", "remove"]); // Evenimentele sunt declanșate când utilizatorul dă click pe butoanele "Închide" sau "Șterge".
+const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului în limba selectată.
 </script>
 
 <template>
@@ -24,6 +24,7 @@ const { t } = useLanguage();
         })
       }}
     </p>
+    // Afișează numărul de cereri afișate și totalul, tradus.
     <table v-if="requests.length" class="request-table">
       <thead>
         <tr>
@@ -36,16 +37,20 @@ const { t } = useLanguage();
       </thead>
       <tbody>
         <tr v-for="request of requests" :key="request.id">
+          // Iterează prin lista de cereri și afișează câmpurile relevante în
+          rânduri.
           <td>
             {{ request.patient }}
             <span
               v-if="request.createdBy === 'apartinator'"
               class="relative-tag"
             >
-              {{ t("dashboard.createdByRelative") }}
+              {{ t("dashboard.createdByRelative") }} // Afișează un mesaj dacă
+              cererea a fost creată de un aparținător.
             </span>
           </td>
           <td>{{ request.bloodGroup }}</td>
+          // Afișează grupa sanguină a cererii.
           <td>{{ request.hospital }}</td>
           <td><StatusBadge :status="request.status" /></td>
           <td>
@@ -54,21 +59,24 @@ const { t } = useLanguage();
               class="table-action"
               @click="emit('close', request.id)"
             >
-              {{ t("adminRequests.close") }}
+              {{ t("adminRequests.close") }} // Butonul declanșează evenimentul
+              `close` cu ID-ul cererii atunci când este apăsat.
             </button>
             <button
               type="button"
               class="table-action"
               @click="emit('remove', request.id)"
             >
-              {{ t("adminRequests.delete") }}
+              {{ t("adminRequests.delete") }} // Butonul declanșează evenimentul
+              `remove` cu ID-ul cererii atunci când este apăsat.
             </button>
           </td>
         </tr>
       </tbody>
     </table>
     <p v-else class="empty-state">
-      {{ t("adminRequests.empty") }}
+      {{ t("adminRequests.empty") }} // Afișează un mesaj dacă nu există cereri
+      de afișat, tradus.
     </p>
   </div>
 </template>

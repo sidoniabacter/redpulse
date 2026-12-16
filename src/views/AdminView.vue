@@ -45,7 +45,7 @@ function submitAdminLogin({ email, password }) {
   credentialError.value = "";
   const emailInput = document.querySelector("#email");
   const passwordInput = document.querySelector("#password");
-
+  // Validarea câmpurilor și a credențialelor, cu mesaje de eroare traduse.
   if (!email) {
     emailError.value = t("form.emailMissing");
     emailInput?.setAttribute("aria-invalid", "true");
@@ -110,7 +110,8 @@ function submitAdminLogin({ email, password }) {
     </DemoAccount>
 
     <a class="secondary-link" href="#/login">
-      {{ t("admin.publicLoginLink") }}
+      {{ t("admin.publicLoginLink") }} // Afișează legătura către pagina de
+      autentificare publică, tradusă.
     </a>
   </PageLayout>
 </template>

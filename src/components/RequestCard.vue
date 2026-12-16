@@ -8,8 +8,8 @@ defineProps({
   request: { type: Object, required: true },
 });
 
-const emit = defineEmits(["view"]);
-const { t } = useLanguage();
+const emit = defineEmits(["view"]); // Evenimentul este declanșat când utilizatorul dă click pe butonul "Vezi cererea".
+const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului în limba selectată.
 </script>
 
 <template>
@@ -17,6 +17,8 @@ const { t } = useLanguage();
     <header class="matched-request-heading">
       <div>
         <h2>{{ t("dashboard.requestFor", { group: request.bloodGroup }) }}</h2>
+        // Afișează titlul cardului de cerere potrivită, indicând grupa sanguină
+        necesară.
         <p>
           {{ request.hospital }} · {{ t("dashboard.city") }} ·
           {{ request.updated }}
@@ -31,14 +33,17 @@ const { t } = useLanguage();
       </span>
     </header>
     <p v-if="request.createdBy === 'apartinator'" class="relative-tag">
-      {{ t("dashboard.createdByRelative") }}
+      {{ t("dashboard.createdByRelative") }} // Afișează un mesaj dacă cererea a
+      fost creată de un aparținător.
     </p>
     <p class="matched-request-summary">
       {{ t("dashboard.patient") }}: {{ request.patient }} ·
-      {{ t("dashboard.unitsNeeded", { count: request.units }) }}
+      {{ t("dashboard.unitsNeeded", { count: request.units }) }} // Afișează
+      numele pacientului și numărul de unități de sânge necesare.
     </p>
     <p class="matched-request-note">
-      {{ request.note || t("dashboard.preliminaryMatch") }}
+      {{ request.note || t("dashboard.preliminaryMatch") }} // Afișează nota
+      cererii sau un mesaj implicit dacă nu există notă.
     </p>
     <slot></slot>
     <footer class="matched-request-footer">
@@ -48,7 +53,8 @@ const { t } = useLanguage();
         :class="{ primary: request.urgent }"
         @click="emit('view', request.id)"
       >
-        {{ t("dashboard.seeRequest") }}
+        {{ t("dashboard.seeRequest") }} // Butonul declanșează evenimentul
+        `view` cu ID-ul cererii atunci când este apăsat.
       </button>
     </footer>
   </article>
