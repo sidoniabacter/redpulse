@@ -50,6 +50,10 @@ const router = createRouter({
   ],
 });
 
+// Rutele de rol sunt folosite pentru a verifica dacă utilizatorul autentificat are
+// permisiunea de a accesa pagina. Dacă nu, routerul redirecționează la
+// pagina de autentificare.
+
 const roleRoutes = {
   "/donor": "donator",
   "/donor/requests": "donator",
