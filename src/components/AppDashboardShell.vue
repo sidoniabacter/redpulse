@@ -20,9 +20,10 @@ const emit = defineEmits(["sign-out"]);
 const route = useRoute();
 const router = useRouter();
 const { language, setLanguage, t } = useLanguage();
-// Ancora din pagină pe care a dat clic ultima dată utilizatorul (de ex.
+// Ancora din pagină pe care a dat click ultima dată utilizatorul (de ex.
 // "#notifications"); o valoare non-null înseamnă că evidențierea urmează
-// clicul, nu ruta.
+// clickul, nu ruta. Adica dacă utilizatorul dă click pe o ancoră (buton evidentiat),
+//  aceasta rămâne evidențiată până la următoarea navigare, chiar dacă ruta nu se schimbă.
 const activeAnchor = ref(null);
 // Ruta către care punctează marca și elementul "Acasă" pentru acest rol.
 const baseRoute = computed(() => {
@@ -33,7 +34,7 @@ const baseRoute = computed(() => {
 });
 // Elementele barei laterale pe rol. Elementele cu href: null (Utilizatori,
 // Grupe de sânge la admin) sunt doar pentru afișare: desenate gri și
-// fără clic.
+// fără click.
 const navItems = computed(() => {
   if (props.role === "admin") {
     return [
@@ -143,7 +144,7 @@ function isActive(item) {
     : route.path === item.href && activeAnchor.value === null;
 }
 
-// Interceptează clicurile din navigare: elementele-ancoră derulează lin
+// Interceptează clickurile din navigare: elementele-ancoră derulează lin
 // și se aprind fără să schimbe ruta; elementele de pagină resetează
 // evidențierea ancorei și navighează.
 function handleNavigation(event, href) {
@@ -166,7 +167,8 @@ function handleNavigation(event, href) {
 
 // Orice schimbare de rută șterge evidențierea unei ancore, ca o ancoră să
 // nu rămână aprinsă după plecarea printr-o legătură care ocolește
-// handlerul de clic de mai sus (de ex. un RouterLink).
+// handlerul de click de mai sus (de ex. un RouterLink).
+// Adică dacă utilizatorul navighează printr-un RouterLink, evidențierea ancorei se resetează.
 watch(
   () => route.fullPath,
   () => {
@@ -205,10 +207,7 @@ watch(
         </button>
         <label class="mockup-language">
           <span class="visually-hidden">{{ t("language.label") }}</span>
-          <select
-            :value="language"
-            @change="setLanguage($event.target.value)"
-          >
+          <select :value="language" @change="setLanguage($event.target.value)">
             <option value="ro">RO</option>
             <option value="en">EN</option>
           </select>

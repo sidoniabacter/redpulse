@@ -1,5 +1,6 @@
 <script setup>
 // Afișează legătura mărcii RedPulse și pictograma heart-pulse.
+//Adică se creează un antet de marcă cu legătură și pictogramă.
 import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();

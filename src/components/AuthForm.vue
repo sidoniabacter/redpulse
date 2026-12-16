@@ -19,11 +19,11 @@ const emit = defineEmits(["submit"]);
 const emailTyped = ref("");
 const passwordTyped = ref("");
 const showPassword = ref(false);
-const passwordType = computed(() =>
-  showPassword.value ? "text" : "password",
-);
+const passwordType = computed(() => (showPassword.value ? "text" : "password"));
 // Butonul rămâne dezactivat până când ambele câmpuri au conținut;
 // validarea reală are loc în scriptul paginii de rol la trimitere.
+// Adica, dacă utilizatorul șterge totul din câmpuri,
+//  butonul devine din nou dezactivat.
 const loginDisabled = computed(
   () => !emailTyped.value.trim() || !passwordTyped.value,
 );
@@ -55,7 +55,7 @@ const { t } = useLanguage();
         required
         v-model.trim="emailTyped"
       />
-      <!-- Previzualizare live de la cursul 5: v-model + interpolare în
+      <!-- Previzualizare live: v-model + interpolare în
            timpul tastării. Doar pentru afișare — niciodată citită de
            scripturile din js/. -->
       <p
@@ -99,11 +99,7 @@ const { t } = useLanguage();
           :aria-pressed="String(showPassword)"
           @click="showPassword = !showPassword"
         >
-          {{
-            showPassword
-              ? t("form.hidePassword")
-              : t("form.showPassword")
-          }}
+          {{ showPassword ? t("form.hidePassword") : t("form.showPassword") }}
         </button>
       </div>
       <p

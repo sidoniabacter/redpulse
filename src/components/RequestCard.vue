@@ -1,7 +1,7 @@
 <script setup>
 // Un card de cerere potrivită pe pagina de cereri a donatorului. Pur de
 // prezentare: primește o cerere din stoc, îi arată câmpurile și transmite
-// clicul "Vezi cererea" părintelui prin evenimentul `view`.
+// clickul "Vezi cererea" părintelui prin evenimentul `view`.
 import { useLanguage } from "../lib/language.js";
 
 defineProps({
@@ -23,10 +23,7 @@ const { t } = useLanguage();
         </p>
       </div>
       <!-- Cererile urgente primesc insigna; în rest se afișează distanța. -->
-      <span
-        v-if="request.urgent"
-        class="urgency-badge"
-      >
+      <span v-if="request.urgent" class="urgency-badge">
         {{ t("dashboard.urgent") }}
       </span>
       <span v-else class="distance-badge">
@@ -41,10 +38,7 @@ const { t } = useLanguage();
       {{ t("dashboard.unitsNeeded", { count: request.units }) }}
     </p>
     <p class="matched-request-note">
-      {{
-        request.note ||
-        t("dashboard.preliminaryMatch")
-      }}
+      {{ request.note || t("dashboard.preliminaryMatch") }}
     </p>
     <slot></slot>
     <footer class="matched-request-footer">

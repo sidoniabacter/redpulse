@@ -27,8 +27,7 @@ function createRequest() {
     units.value < 1 ||
     !approved.value
   ) {
-    error.value =
-      "Complete all fields and confirm the request details.";
+    error.value = "Complete all fields and confirm the request details.";
     return;
   }
 
@@ -48,7 +47,7 @@ function createRequest() {
   error.value = "";
 }
 
-// Șterge mesajul de validare inline imediat ce utilizatorul editează din
+// Șterge mesajul de validare din interiorul formularului imediat ce utilizatorul editează din
 // nou orice câmp.
 function clearError() {
   if (error.value) {
@@ -95,12 +94,9 @@ function clearError() {
       I confirm that these details are correct
     </label>
     <p class="request-summary">
-      Summary: {{ units || 0 }} units × 450 ml =
-      {{ volume }} ml
+      Summary: {{ units || 0 }} units × 450 ml = {{ volume }} ml
     </p>
     <p v-if="error" class="inline-error" role="alert">{{ error }}</p>
-    <button type="submit" class="dashboard-button primary">
-      Save request
-    </button>
+    <button type="submit" class="dashboard-button primary">Save request</button>
   </form>
 </template>

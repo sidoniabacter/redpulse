@@ -59,7 +59,9 @@ export function initLoginForm() {
   }
 
   // Comută nota cu datele demonstrative între deschis și închis și
-  // schimbă eticheta butonului.
+  // schimbă eticheta butonului. Adica dacă utilizatorul dă click pe butonul de toggle,
+  //  nota cu datele demonstrative se va deschide sau se va închide și textul butonului
+  // se va schimba corespunzător.
   demoToggle.addEventListener("click", () => {
     const isExpanded = demoToggle.getAttribute("aria-expanded") === "true";
     demoToggle.setAttribute("aria-expanded", String(!isExpanded));
@@ -112,11 +114,7 @@ export function initLoginForm() {
 
     // Adresă de e-mail malformată.
     if (emailInput.validity.typeMismatch) {
-      showFieldError(
-        emailInput,
-        emailError,
-        t("form.emailInvalid"),
-      );
+      showFieldError(emailInput, emailError, t("form.emailInvalid"));
       return;
     }
 

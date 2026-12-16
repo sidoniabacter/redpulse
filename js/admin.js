@@ -109,13 +109,9 @@ export function initAdminForm() {
       return;
     }
 
-    // Adresă de e-mail malformată.
+    // Adresă de e-mail malformată. Adica nu respectă sintaxa de e-mail (ex. lipsă @ sau domeniu).
     if (emailInput.validity.typeMismatch) {
-      showFieldError(
-        emailInput,
-        emailError,
-        t("form.emailInvalid"),
-      );
+      showFieldError(emailInput, emailError, t("form.emailInvalid"));
       return;
     }
 
