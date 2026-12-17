@@ -91,9 +91,7 @@ document.title = t("dashboard.donorHomeTitle");
         <i class="bi bi-heart-pulse" aria-hidden="true"></i>
         <div>
           <h2>{{ t("dashboard.donorHomeNextStep") }}</h2>
-          // Afișează titlul notei de sub panou, tradus.
           <p>{{ t("dashboard.donorHomeSafety") }}</p>
-          // Afișează textul notei de sub panou, tradus.
         </div>
       </aside>
     </div>

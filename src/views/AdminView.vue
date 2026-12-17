@@ -110,8 +110,7 @@ function submitAdminLogin({ email, password }) {
     </DemoAccount>
 
     <a class="secondary-link" href="#/login">
-      {{ t("admin.publicLoginLink") }} // Afișează legătura către pagina de
-      autentificare publică, tradusă.
+      {{ t("admin.publicLoginLink") }}
     </a>
   </PageLayout>
 </template>

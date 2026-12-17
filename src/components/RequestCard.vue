@@ -17,14 +17,11 @@ const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului 
     <header class="matched-request-heading">
       <div>
         <h2>{{ t("dashboard.requestFor", { group: request.bloodGroup }) }}</h2>
-        // Afișează titlul cardului de cerere potrivită, indicând grupa sanguină
-        necesară.
         <p>
           {{ request.hospital }} · {{ t("dashboard.city") }} ·
           {{ request.updated }}
         </p>
       </div>
-      <!-- Cererile urgente primesc insigna; în rest se afișează distanța. -->
       <span v-if="request.urgent" class="urgency-badge">
         {{ t("dashboard.urgent") }}
       </span>
@@ -33,17 +30,14 @@ const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului 
       </span>
     </header>
     <p v-if="request.createdBy === 'apartinator'" class="relative-tag">
-      {{ t("dashboard.createdByRelative") }} // Afișează un mesaj dacă cererea a
-      fost creată de un aparținător.
+      {{ t("dashboard.createdByRelative") }}
     </p>
     <p class="matched-request-summary">
       {{ t("dashboard.patient") }}: {{ request.patient }} ·
-      {{ t("dashboard.unitsNeeded", { count: request.units }) }} // Afișează
-      numele pacientului și numărul de unități de sânge necesare.
+      {{ t("dashboard.unitsNeeded", { count: request.units }) }}
     </p>
     <p class="matched-request-note">
-      {{ request.note || t("dashboard.preliminaryMatch") }} // Afișează nota
-      cererii sau un mesaj implicit dacă nu există notă.
+      {{ request.note || t("dashboard.preliminaryMatch") }}
     </p>
     <slot></slot>
     <footer class="matched-request-footer">
@@ -53,8 +47,7 @@ const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului 
         :class="{ primary: request.urgent }"
         @click="emit('view', request.id)"
       >
-        {{ t("dashboard.seeRequest") }} // Butonul declanșează evenimentul
-        `view` cu ID-ul cererii atunci când este apăsat.
+        {{ t("dashboard.seeRequest") }}
       </button>
     </footer>
   </article>

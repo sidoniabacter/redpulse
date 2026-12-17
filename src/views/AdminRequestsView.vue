@@ -39,11 +39,8 @@ watchEffect(() => {
           {{ t("adminRequests.filterLabel") }}
           <select v-model="filter">
             <option value="All">{{ t("adminRequests.allStatuses") }}</option>
-            // Afișează opțiunea "Toate stările" tradusă.
             <option value="Open">{{ t("status.Open") }}</option>
-            // Afișează opțiunea "Deschis" tradusă.
             <option value="Matched">{{ t("status.Matched") }}</option>
-            // Afișează opțiunea "Potrivit" tradusă.
             <option value="Closed">{{ t("status.Closed") }}</option>
           </select>
         </label>

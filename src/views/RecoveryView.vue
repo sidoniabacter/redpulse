@@ -57,8 +57,7 @@ function sendLink() {
     </form>
 
     <a class="secondary-link" href="#/login">
-      {{ t("recovery.back") }} // Afișează legătura către pagina de
-      autentificare, tradusă.
+      {{ t("recovery.back") }}
     </a>
   </PageLayout>
 </template>

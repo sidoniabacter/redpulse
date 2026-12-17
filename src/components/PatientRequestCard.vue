@@ -26,7 +26,6 @@ const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului 
               : t(`status.${request.status}`)
           }}
         </h2>
-        // Afișează titlul cardului de cerere, indicând grupa sanguină necesară
         <p>
           {{ request.hospital }} ·
           {{ t("dashboard.createdToday") }}
@@ -49,8 +48,6 @@ const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului 
     <p class="request-progress-label">
       {{ t("dashboard.progress") }}
     </p>
-    <!-- Cei trei pași ai poveștii demonstrative de progres; contoarele
-         sunt conținut demonstrativ fix, nu date din stoc. -->
     <div class="request-progress">
       <span>{{ t("dashboard.published") }}</span>
       <span>{{ t("dashboard.seenBy", { count: 2 }) }}</span>
@@ -63,8 +60,7 @@ const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului 
         class="mockup-button"
         @click="emit('edit', request)"
       >
-        {{ t("dashboard.editRequest") }} // Butonul declanșează evenimentul
-        `edit` cu cererea atunci când este apăsat.
+        {{ t("dashboard.editRequest") }}
       </button>
       <button
         type="button"

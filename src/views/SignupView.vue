@@ -31,8 +31,6 @@ function createAccount() {
 </script>
 
 <template>
-  // Afișează pagina de creare cont, cu câmpurile și butonul de trimitere,
-  traduse.
   <PageLayout
     :welcome-eyebrow="t('signup.welcomeEyebrow')"
     :welcome-title="t('signup.welcomeTitle')"

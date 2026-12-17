@@ -15,7 +15,6 @@ document.title = t("title.signupSuccess");
 </script>
 
 <template>
-  // Afișează pagina de succes a creării contului, cu e-mailul introdus, tradus.
   <PageLayout
     :welcome-eyebrow="t('signup.welcomeEyebrow')"
     :welcome-title="t('signup.welcomeTitle')"

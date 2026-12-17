@@ -20,14 +20,10 @@ defineProps({
 
     <div class="welcome-copy">
       <p class="eyebrow">{{ eyebrow }}</p>
-      // Afișează eticheta de introducere a panoului, tradusă.
       <h1 :id="titleId">{{ title }}</h1>
-      // Afișează titlul panoului, tradus.
       <p class="welcome-description">{{ description }}</p>
-      // Afișează descrierea panoului, tradusă.
     </div>
 
     <p class="panel-note">{{ note }}</p>
-    // Afișează nota de sub panou, tradusă.
   </section>
 </template>

@@ -16,34 +16,22 @@ defineProps({
 
 <template>
   <main class="dashboard-shell">
-    // Containerul principal al panoului, cu antet și titlu.
     <header class="dashboard-header">
-      // Antetul panoului, cu legătura mărcii și navigarea între roluri.
       <RouterLink class="dashboard-brand" to="/">
-        // Legătura mărcii RedPulse, cu pictograma heart-pulse și textul
-        "RedPulse".
         <i class="bi bi-heart-pulse-fill" aria-hidden="true"></i>
         RedPulse
       </RouterLink>
       <nav class="dashboard-nav" aria-label="Role dashboards">
-        // Navigarea între panourile de rol, cu legături către fiecare rol și
-        butonul de ieșire.
-        <RouterLink to="/donor">Donor</RouterLink> // Legătura către panoul de
-        rol Donor.
+        <RouterLink to="/donor">Donor</RouterLink>
         <RouterLink to="/patient">Patient</RouterLink>
         <RouterLink to="/relative">Relative</RouterLink>
-        <RouterLink to="/login" @click="clearAuth"> Sign out </RouterLink> //
-        Legătura de ieșire, care apelează funcția clearAuth pentru a șterge
-        datele de autentificare.
+        <RouterLink to="/login" @click="clearAuth"> Sign out </RouterLink>
       </nav>
     </header>
     <section class="dashboard-heading">
       <p>{{ eyebrow }}</p>
-      // Afișează textul de introducere sau descriere a panoului.
       <h1>{{ title }}</h1>
-      // Afișează titlul panoului, specific fiecărui rol.
-      <span>Signed in as: {{ role }}</span> // Afișează rolul utilizatorului
-      conectat.
+      <span>Signed in as: {{ role }}</span>
     </section>
     <slot></slot>
   </main>

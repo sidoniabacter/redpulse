@@ -38,14 +38,10 @@ const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului 
       emit('submit', { email: emailTyped, password: passwordTyped })
     "
   >
-    <!-- Slot numit pentru câmpuri specifice paginii, plasate înaintea
-         câmpului de e-mail (acum selectorul de rol pe pagina de
-         autentificare). -->
     <slot name="before-fields"></slot>
 
     <div class="field">
-      <label for="email">{{ t("form.email") }}</label> // Afișează eticheta
-      câmpului de e-mail, tradusă.
+      <label for="email">{{ t("form.email") }}</label>
       <input
         id="email"
         name="email"
@@ -56,16 +52,12 @@ const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului 
         required
         v-model.trim="emailTyped"
       />
-      <!-- Previzualizare live: v-model + interpolare în
-           timpul tastării. Doar pentru afișare — niciodată citită de
-           scripturile din js/. -->
       <p
         v-if="livePreview && emailTyped"
         class="mt-1 text-sm text-slate-500"
         aria-live="polite"
       >
-        {{ t("form.signingInAs", { email: emailTyped }) }} // Afișează un mesaj
-        de previzualizare live cu e-mailul introdus, tradus.
+        {{ t("form.signingInAs", { email: emailTyped }) }}
       </p>
       <p
         class="field-error"
@@ -73,14 +65,12 @@ const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului 
         aria-live="polite"
         :hidden="!emailError"
       >
-        {{ emailError }} // Afișează mesajul de eroare pentru câmpul de e-mail,
-        dacă există.
+        {{ emailError }}
       </p>
     </div>
 
     <div class="field">
-      <label for="password">{{ t("form.password") }}</label> // Afișează
-      eticheta câmpului de parolă, tradusă.
+      <label for="password">{{ t("form.password") }}</label>
       <div class="password-control">
         <input
           id="password"
@@ -92,9 +82,6 @@ const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului 
           required
           v-model="passwordTyped"
         />
-        <!-- #password-toggle este legat și de scriptul din js/; acest
-             handler Vue comută doar tipul câmpului, restul aparține
-             scriptului. -->
         <button
           class="password-toggle"
           id="password-toggle"
@@ -104,8 +91,6 @@ const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului 
           @click="showPassword = !showPassword"
         >
           {{ showPassword ? t("form.hidePassword") : t("form.showPassword") }}
-          // Afișează textul butonului de comutare a vizibilității parolei,
-          tradus.
         </button>
       </div>
       <p
@@ -125,12 +110,10 @@ const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului 
         aria-live="polite"
         :hidden="!passwordError"
       >
-        {{ passwordError }} // Afișează mesajul de eroare pentru câmpul de
-        parolă, dacă există.
+        {{ passwordError }}
       </p>
       <a class="forgot-link" href="#/recovery">
-        {{ t("form.forgotPassword") }} // Afișează legătura "Am uitat parola",
-        tradusă.
+        {{ t("form.forgotPassword") }}
       </a>
     </div>
 
@@ -141,8 +124,7 @@ const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului 
       aria-live="assertive"
       :hidden="!credentialError"
     >
-      {{ credentialError }} // Afișează mesajul de eroare pentru acreditările //
-      incorecte, dacă există.
+      {{ credentialError }}
     </p>
     <button
       class="login-button"
@@ -151,8 +133,7 @@ const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului 
       :disabled="loginDisabled"
       :class="{ 'opacity-50': loginDisabled }"
     >
-      {{ t("form.login") }} // Afișează textul butonului de autentificare,
-      tradus.
+      {{ t("form.login") }}
     </button>
   </form>
 </template>

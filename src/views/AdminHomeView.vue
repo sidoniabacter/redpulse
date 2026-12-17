@@ -53,29 +53,22 @@ watchEffect(() => {
   <AppDashboardShell role="admin" @sign-out="clearAuth">
     <div class="admin-home-page">
       <header class="mockup-page-heading admin-home-heading">
-        // Antetul paginii, cu titlul și subtitlul, traduse.
         <h1>{{ t("adminHome.title") }}</h1>
         <p>{{ t("adminHome.subtitle") }}</p>
       </header>
-      // Afișează cardurile de rezumat, cele mai noi cereri și cifrele de
-      activitate.
       <section
         class="admin-home-summary"
         :aria-label="t('adminHome.summaryLabel')"
       >
-        // Afișează cardurile de rezumat cu numărul de cereri active, potrivite,
-        // închise și totalul, traduse.
         <article
           v-for="stat of summaryStats"
           :key="stat.label"
           class="admin-home-stat"
         >
           <span class="admin-home-stat-label" :class="stat.tone">
-            {{ t(stat.label) }} // Afișează eticheta cardului de rezumat
-            tradusă, cu clasa CSS corespunzătoare pentru culoare.
+            {{ t(stat.label) }}
           </span>
-          <strong>{{ stat.value }}</strong> // Afișează valoarea cardului de
-          rezumat.
+          <strong>{{ stat.value }}</strong>
         </article>
       </section>
 
@@ -86,30 +79,23 @@ watchEffect(() => {
         >
           <header class="admin-home-panel-heading">
             <h2 id="admin-recent-title">{{ t("adminHome.recentTitle") }}</h2>
-            // Afișează titlul panoului de cereri recente, tradus.
             <p>{{ t("adminHome.recentDescription") }}</p>
-            // Afișează descrierea panoului de cereri recente, tradus.
           </header>
 
           <ul v-if="recentRequests.length" class="admin-home-request-list">
             <li v-for="request of recentRequests" :key="request.id">
-              <span>{{ request.patient }} · {{ request.bloodGroup }}</span> //
-              Afișează numele pacientului și grupa sanguină a cererii.
+              <span>{{ request.patient }} · {{ request.bloodGroup }}</span>
               <span
                 class="admin-home-status"
                 :class="statusTones[request.status]"
               >
-                {{ t(`status.${request.status}`) }} // Afișează starea cererii
-                tradusă, cu clasa CSS corespunzătoare pentru
+                {{ t(`status.${request.status}`) }}
               </span>
             </li>
           </ul>
           <p v-else>{{ t("adminHome.recentEmpty") }}</p>
-          // Afișează un mesaj dacă nu există cereri recente de afișat, tradus.
-
           <RouterLink class="admin-home-open-requests" to="/admin-requests">
-            {{ t("adminHome.openRequests") }} // Afișează linkul către pagina de
-            cereri, tradus.
+            {{ t("adminHome.openRequests") }}
           </RouterLink>
         </section>
 
@@ -119,16 +105,13 @@ watchEffect(() => {
         >
           <header class="admin-home-panel-heading">
             <h2 id="admin-activity-title">
-              {{ t("adminHome.activityTitle") }} // Afișează titlul panoului de
-              activitate, tradus.
+              {{ t("adminHome.activityTitle") }}
             </h2>
             <p>{{ t("adminHome.activityDescription") }}</p>
           </header>
           <p>{{ t("adminHome.activityOpen", { count: openCount }) }}</p>
-          // Afișează numărul de cereri active, tradus.
           <p class="admin-home-review-note">
-            {{ t("adminHome.activityMatched", { count: matchedCount }) }} //
-            Afișează numărul de cereri potrivite, tradus.
+            {{ t("adminHome.activityMatched", { count: matchedCount }) }}
           </p>
           <p class="admin-home-privacy-note">
             {{ t("adminHome.privacyNote") }}

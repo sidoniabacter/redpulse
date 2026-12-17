@@ -21,8 +21,6 @@ const isExpanded = ref(false); // Starea de vizibilitate a notei demonstrative; 
 
 <template>
   <section class="demo-account">
-    // Containerul notei demonstrative, cu butonul de comutare și caseta de
-    detalii.
     <button
       class="demo-toggle"
       id="demo-toggle"
@@ -31,8 +29,6 @@ const isExpanded = ref(false); // Starea de vizibilitate a notei demonstrative; 
       aria-controls="demo-details"
       @click="isExpanded = !isExpanded"
     >
-      // Butonul de comutare a notei demonstrative; comută starea isExpanded la
-      click.
       {{
         isExpanded
           ? props.hideLabel || t("form.hideDemoToggle")
@@ -45,10 +41,9 @@ const isExpanded = ref(false); // Starea de vizibilitate a notei demonstrative; 
       :aria-label="detailsLabel"
       :hidden="!isExpanded"
     >
-      <strong>{{ noteTitle }}</strong> // Afișează titlul notei demonstrative.
+      <strong>{{ noteTitle }}</strong>
       <slot></slot>
-      <small>{{ t("form.prototypeNote") }}</small> // Afișează nota despre
-      prototip, tradusă.
+      <small>{{ t("form.prototypeNote") }}</small>
     </aside>
   </section>
 </template>

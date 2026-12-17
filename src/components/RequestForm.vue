@@ -94,12 +94,9 @@ function clearError() {
       I confirm that these details are correct
     </label>
     <p class="request-summary">
-      Summary: {{ units || 0 }} units × 450 ml = {{ volume }} ml // Afișează un
-      rezumat aproximativ al volumului de sânge necesar, calculat pe baza
-      numărului de unități.
+      Summary: {{ units || 0 }} units × 450 ml = {{ volume }} ml
     </p>
     <p v-if="error" class="inline-error" role="alert">{{ error }}</p>
-    // Afișează mesajul de eroare dacă există.
     <button type="submit" class="dashboard-button primary">Save request</button>
   </form>
 </template>

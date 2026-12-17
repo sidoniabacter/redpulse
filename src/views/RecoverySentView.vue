@@ -29,15 +29,12 @@ document.title = t("title.recoverySent");
   >
     <p class="success-badge">
       <span class="bi bi-check-circle" aria-hidden="true"></span>
-      <span>{{ t("recoverySent.confirmation", { email }) }}</span> // Afișează
-      mesajul de confirmare a trimiterii linkului de resetare, cu e-mailul
-      introdus, tradus.
+      <span>{{ t("recoverySent.confirmation", { email }) }}</span>
     </p>
     <p class="form-note">{{ t("recoverySent.nextStep") }}</p>
 
     <a class="secondary-link" href="#/login">
-      {{ t("recovery.back") }} // Afișează legătura către pagina de
-      autentificare, tradusă.
+      {{ t("recovery.back") }}
     </a>
   </PageLayout>
 </template>

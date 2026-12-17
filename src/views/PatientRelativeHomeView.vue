@@ -100,8 +100,6 @@ watchEffect(() => {
                 · {{ t("dashboard.urgent") }}
               </template>
             </p>
-            <!-- "Open" se citește ca forma mai prietenoasă "în așteptarea
-                 unui donator". -->
             <span class="request-status-badge">
               {{
                 activeRequest.status === "Open"
@@ -127,12 +125,10 @@ watchEffect(() => {
             <i class="bi bi-bell"></i>
           </span>
           <p class="dashboard-home-card-label">
-            {{ t("dashboard.recentActivity") }} // Afișează eticheta panoului de
-            activitate, tradus.
+            {{ t("dashboard.recentActivity") }}
           </p>
           <h2 id="patient-home-activity-title">
-            {{ t("dashboard.activityStatus") }} // Afișează titlul panoului de
-            activitate, tradus.
+            {{ t("dashboard.activityStatus") }}
           </h2>
           <span
             v-if="activeRequest"
@@ -157,7 +153,6 @@ watchEffect(() => {
         <i class="bi bi-hospital" aria-hidden="true"></i>
         <div>
           <h2>{{ t("dashboard.donorHomeNextStep") }}</h2>
-          // Afișează titlul notei de sub panou, tradus.
           <p>{{ t("dashboard.medicalNote") }}</p>
         </div>
       </aside>

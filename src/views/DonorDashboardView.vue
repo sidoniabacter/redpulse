@@ -84,12 +84,10 @@ function toggleRequest(id) {
         </select>
       </label>
       <button class="mockup-button" type="submit">
-        {{ t("dashboard.applyFilters") }} // Butonul aplică filtrele selectate
-        și refiltrează lista de cereri.
+        {{ t("dashboard.applyFilters") }}
       </button>
       <span class="new-request-count">
-        {{ t("dashboard.newRequests", { count: newRequestCount }) }} // Afișează
-        numărul de cereri noi, tradus.
+        {{ t("dashboard.newRequests", { count: newRequestCount }) }}
       </span>
     </form>
 
@@ -110,7 +108,6 @@ function toggleRequest(id) {
               v-if="expandedRequest === request.id"
               class="matched-request-details"
             >
-              // Afișează detaliile cererii doar dacă cardul este extins.
               {{ request.hospital }} ·
               {{
                 t("dashboard.distanceKm", {
