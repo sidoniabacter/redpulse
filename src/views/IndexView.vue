@@ -1,3 +1,23 @@
+<script setup>
+// Pagina publică de intrare (#/): selectarea rolului pentru Donator,
+// Pacient și Aparținător (fiecare duce la autentificare cu rolul
+// preselectat în interogarea URL) plus legătura de autentificare Admin.
+// Este și singura pagină cu selectorul RO/EN care setează preferința de
+// limbă pentru tot proiectul.
+import "../../css/index.css";
+import { useLanguage } from "../lib/language.js";
+
+const { language, setLanguage, t } = useLanguage();
+document.title = t("title.landing");
+
+// Salvează alegerea pentru tot proiectul, apoi recitește titlul, pentru
+// că document.title fusese capturat cu limba anterioară.
+function changeLanguage(nextLanguage) {
+  setLanguage(nextLanguage);
+  document.title = t("title.landing");
+}
+</script>
+
 <template>
   <main class="landing-page">
     <header class="site-header">
@@ -86,23 +106,3 @@
     </footer>
   </main>
 </template>
-
-<script setup>
-// Pagina publică de intrare (#/): selectarea rolului pentru Donator,
-// Pacient și Aparținător (fiecare duce la autentificare cu rolul
-// preselectat în interogarea URL) plus legătura de autentificare Admin.
-// Este și singura pagină cu selectorul RO/EN care setează preferința de
-// limbă pentru tot proiectul.
-import "../../css/index.css";
-import { useLanguage } from "../lib/language.js";
-
-const { language, setLanguage, t } = useLanguage();
-document.title = t("title.landing");
-
-// Salvează alegerea pentru tot proiectul, apoi recitește titlul, pentru
-// că document.title fusese capturat cu limba anterioară.
-function changeLanguage(nextLanguage) {
-  setLanguage(nextLanguage);
-  document.title = t("title.landing");
-}
-</script>
