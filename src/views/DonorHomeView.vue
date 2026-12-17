@@ -86,7 +86,8 @@ document.title = t("dashboard.donorHomeTitle");
           </RouterLink>
         </section>
       </div>
-
+      // Afișează o notă de informare pentru donatori, cu un titlu și un text de
+      siguranță. --- IGNORE ---
       <aside class="dashboard-home-note">
         <i class="bi bi-heart-pulse" aria-hidden="true"></i>
         <div>
