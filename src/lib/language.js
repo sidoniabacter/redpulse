@@ -327,6 +327,7 @@ const messages = {
     "dashboard.privacyNote":
       "Contact details are shared only after you choose to continue.",
     "dashboard.interestedDonor": "Interested donor",
+    "dashboard.anonymousDonor": "Anonymous donor",
     "dashboard.donorGroup": "Declared group: A+",
     "dashboard.confirmAtCenter": "Availability is confirmed at the center.",
     "dashboard.viewResponse": "View response",
@@ -334,6 +335,9 @@ const messages = {
       "The donor is interested. Eligibility is confirmed by medical staff.",
     "dashboard.requestClosed": "This request is closed.",
     "dashboard.noPatientRequest": "There is no active request right now.",
+    "dashboard.activeTab": "Active",
+    "dashboard.historyTab": "History",
+    "dashboard.noHistoryRequest": "No closed or fulfilled requests yet.",
     "dashboard.medicalNote":
       "Matching and eligibility are confirmed by medical staff.",
     "dashboard.editTitle": "Edit my request",
@@ -369,13 +373,41 @@ const messages = {
     "dashboard.unitsCount": "Number of units",
     "dashboard.hospitalCenter": "Hospital / medical center",
     "dashboard.hospitalPlaceholder": "Search the hospital",
+    "dashboard.wardDepartment": "Hospital ward / department",
+    "dashboard.wardPlaceholder": "e.g. Surgery, Oncology, Pediatrics",
     "dashboard.cityLabel": "City",
     "dashboard.neededBy": "Needed by",
     "dashboard.chooseDate": "Choose a date",
     "dashboard.urgencyLevel": "Urgency level",
     "dashboard.urgencyNormal": "Normal",
     "dashboard.urgencyHigh": "Raised",
+    "dashboard.bloodComponent": "Blood component",
+    "dashboard.allComponents": "All components",
+    "dashboard.componentWholeBlood": "Whole blood",
+    "dashboard.componentPlatelets": "Platelets",
+    "dashboard.componentPlasma": "Plasma",
     "dashboard.publisher": "Published by",
+    "dashboard.patientReference": "Patient reference / CTS note",
+    "dashboard.ctsNotePlaceholder": "Mention patient name/initials at CTS reception",
+    "dashboard.copyAppeal": "Copy / Share Appeal",
+    "dashboard.appealCopied": "Copied!",
+    "dashboard.componentDonors": "Compatible donors: {donors}",
+    "dashboard.myPledge": "My pledge",
+    "dashboard.donationCenter": "Donation center",
+    "dashboard.centerPlaceholder": "e.g. Regional Transfusion Center",
+    "dashboard.plannedDate": "Planned donation date",
+    "dashboard.withdrawPledge": "Withdraw my pledge",
+    "dashboard.markCompleted": "Mark completed",
+    "dashboard.eligibilityWarning": "Eligibility advisory",
+    "dashboard.eligibilityWarningDetail": "You are not currently eligible to donate. Resolve this before pledging or visiting the center.",
+    "dashboard.hideChecklist": "Hide pre-donation checklist",
+    "dashboard.showChecklist": "Show pre-donation checklist",
+    "dashboard.intsPreDonationNote": "Practical tips before you donate:",
+    "dashboard.intsIdCard": "Bring a valid photo ID card (Carte de Identitate).",
+    "dashboard.intsHydrate": "Drink plenty of water before and after donation.",
+    "dashboard.intsBreakfast": "Eat a light, non-fatty breakfast before donating.",
+    "dashboard.intsNoAlcohol": "No alcohol for 48 hours prior to donation.",
+    "dashboard.intsBenefits": "You may receive meal vouchers and a 1-day work leave certificate.",
     "dashboard.privateDetailsNote":
       "The patient's exact details and room number remain private.",
     "dashboard.consentPublish":
@@ -445,6 +477,21 @@ const messages = {
       "Str. Pandurilor 1 · Cluj-Napoca · donations Monday–Saturday",
     "dashboard.centerMunicipalDetails":
       "Str. Traian 3 · Cluj-Napoca · donations Monday–Friday",
+    "dashboard.centerBucuresti": "Bucharest Transfusion Center",
+    "dashboard.centerBucurestiDetails":
+      "Str. Constantin Caracaș 2 · București · donations Monday–Friday",
+    "dashboard.centerTimisoara": "Timișoara Transfusion Center",
+    "dashboard.centerTimisoaraDetails":
+      "Str. Martir Marius Ciopec 1 · Timișoara · donations Monday–Friday",
+    "dashboard.centerIasi": "Iași Transfusion Center",
+    "dashboard.centerIasiDetails":
+      "Str. Nicolae Bălcescu 21 · Iași · donations Monday–Friday",
+    "dashboard.centerBrasov": "Brașov Transfusion Center",
+    "dashboard.centerBrasovDetails":
+      "Str. Victor Babeș 21 · Brașov · donations Monday–Friday",
+    "dashboard.centerConstanta": "Constanța Transfusion Center",
+    "dashboard.centerConstantaDetails":
+      "Str. Nicolae Iorga 85 · Constanța · donations Monday–Friday",
     "dashboard.noCenters": "No centers match your search.",
     "dashboard.centersMapLabel": "Map with approximate locations",
     "dashboard.centersStaffNote":
@@ -523,6 +570,7 @@ const messages = {
     "dashboard.reopenRequest": "Reopen",
     "dashboard.expiredHint":
       "Target date ({date}) has passed — update the date or close if no longer needed.",
+    "dashboard.expiringSoon": "Expiring soon",
     "dashboard.liveResponseSummary":
       "Interested donor ({group}, {city}) · recorded in this browser",
     "dashboard.noLiveResponsesYet":
@@ -551,11 +599,24 @@ const messages = {
     "dashboard.eligibilityStatusDeferred":
       "Temporary pause recommended: consult center medical staff before traveling.",
     "dashboard.resetEligibility": "Reset self-check",
+    "dashboard.donationLogTitle": "Personal donation log",
+    "dashboard.donationLogSubtitle": "Track your past donations and cooldown reminders.",
+    "dashboard.downloadCalendar": "Download .ics calendar",
+    "dashboard.donationDate": "Donation date",
+    "dashboard.donationCenter": "Center",
+    "dashboard.addDonation": "Add entry",
+    "dashboard.showLog": "Show log",
+    "dashboard.hideLog": "Hide log",
+    "dashboard.centerUnknown": "Unknown center",
+    "dashboard.remove": "Remove",
+    "dashboard.noDonationsYet": "No donations recorded yet.",
     "dashboard.centerAddressLabel": "Address",
     "dashboard.centerPhoneLabel": "Phone",
     "dashboard.centerTypesLabel": "Accepted donations",
     "dashboard.centerBookingLabel": "Appointments",
     "dashboard.centerOfficialLink": "Official INTS guidelines",
+    "dashboard.openInGoogleMaps": "Open in Google Maps",
+    "dashboard.openInOpenStreetMap": "Open in OpenStreetMap",
     "dashboard.centerTypesAll": "Whole blood, platelets, plasma",
     "dashboard.centerTypesWholeBlood": "Whole blood",
     "dashboard.centerBookingWalkIn":
@@ -876,6 +937,7 @@ const messages = {
     "dashboard.privacyNote":
       "Datele de contact se partajează doar după ce alegi să continui.",
     "dashboard.interestedDonor": "Donator interesat",
+    "dashboard.anonymousDonor": "Donator anonim",
     "dashboard.donorGroup": "Grupa declarată: A+",
     "dashboard.confirmAtCenter":
       "Eligibilitatea se confirmă la centrul de donare.",
@@ -884,6 +946,10 @@ const messages = {
       "Donatorul este interesat. Personalul medical confirmă eligibilitatea.",
     "dashboard.requestClosed": "Această cerere este închisă.",
     "dashboard.noPatientRequest": "Momentan nu există o cerere activă.",
+    "dashboard.activeTab": "Active",
+    "dashboard.historyTab": "Istoric",
+    "dashboard.noHistoryRequest":
+      "Nu există încă cereri închise sau îndeplinite.",
     "dashboard.medicalNote":
       "Potrivirea și eligibilitatea se confirmă de personalul medical.",
     "dashboard.editTitle": "Editează cererea mea",
@@ -920,13 +986,41 @@ const messages = {
     "dashboard.unitsCount": "Număr de unități",
     "dashboard.hospitalCenter": "Spital / centru medical",
     "dashboard.hospitalPlaceholder": "Caută spitalul",
+    "dashboard.wardDepartment": "Salon / departament spital",
+    "dashboard.wardPlaceholder": "de exemplu, Chirurgie, Oncologie, Pediatrie",
     "dashboard.cityLabel": "Oraș",
     "dashboard.neededBy": "Data necesară",
     "dashboard.chooseDate": "Alege data",
     "dashboard.urgencyLevel": "Nivel de urgență",
     "dashboard.urgencyNormal": "Normală",
     "dashboard.urgencyHigh": "Ridicată",
+    "dashboard.bloodComponent": "Componentă de sânge",
+    "dashboard.allComponents": "Toate componentele",
+    "dashboard.componentWholeBlood": "Sânge total",
+    "dashboard.componentPlatelets": "Trombocite",
+    "dashboard.componentPlasma": "Plasmă",
     "dashboard.publisher": "Persoana care publică",
+    "dashboard.patientReference": "Referința pacientului / notă CTS",
+    "dashboard.ctsNotePlaceholder": "Mencionați numele/inițialele pacientului la recepția CTS",
+    "dashboard.copyAppeal": "Copiază / Distribuie apelul",
+    "dashboard.appealCopied": "Copiat!",
+    "dashboard.componentDonors": "Donatori compatibili: {donors}",
+    "dashboard.myPledge": "Pledarea mea",
+    "dashboard.donationCenter": "Centrul de donare",
+    "dashboard.centerPlaceholder": "de exemplu, Centrul Regional de Transfuzie",
+    "dashboard.plannedDate": "Data planificată a donației",
+    "dashboard.withdrawPledge": "Retrageți pledarea",
+    "dashboard.markCompleted": "Marcați ca îndeplinit",
+    "dashboard.eligibilityWarning": "Avertisment de eligibilitate",
+    "dashboard.eligibilityWarningDetail": "Nu sunteți în prezent eligibil(a) să donați. Rezolvați această situație înainte de a pleda sau de a vizita centrul.",
+    "dashboard.hideChecklist": "Ascundeți lista pre-donație",
+    "dashboard.showChecklist": "Afișați lista pre-donație",
+    "dashboard.intsPreDonationNote": "Sfaturi practice înainte de donație:",
+    "dashboard.intsIdCard": "Aduceți o carte de identitate cu fotografie validă.",
+    "dashboard.intsHydrate": "Băutați multe lichide înainte și după donație.",
+    "dashboard.intsBreakfast": "Mâncați un mic dejun ușor, fără grasimi, înainte de donație.",
+    "dashboard.intsNoAlcohol": "Nu consumați alcool în 48 de ore înainte de donație.",
+    "dashboard.intsBenefits": "Puteți primi bouchéte de masă și un certificat de concediu de o zi de la muncă.",
     "dashboard.privateDetailsNote":
       "Detaliile exacte ale pacientului și salonului rămân private.",
     "dashboard.consentPublish":
@@ -997,6 +1091,21 @@ const messages = {
       "Str. Pandurilor 1 · Cluj-Napoca · donări luni–sâmbătă",
     "dashboard.centerMunicipalDetails":
       "Str. Traian 3 · Cluj-Napoca · donări luni–vineri",
+    "dashboard.centerBucuresti": "Centrul de Transfuzie București",
+    "dashboard.centerBucurestiDetails":
+      "Str. Constantin Caracaș 2 · București · donări luni–vineri",
+    "dashboard.centerTimisoara": "Centrul de Transfuzie Timișoara",
+    "dashboard.centerTimisoaraDetails":
+      "Str. Martir Marius Ciopec 1 · Timișoara · donări luni–vineri",
+    "dashboard.centerIasi": "Centrul de Transfuzie Iași",
+    "dashboard.centerIasiDetails":
+      "Str. Nicolae Bălcescu 21 · Iași · donări luni–vineri",
+    "dashboard.centerBrasov": "Centrul de Transfuzie Brașov",
+    "dashboard.centerBrasovDetails":
+      "Str. Victor Babeș 21 · Brașov · donări luni–vineri",
+    "dashboard.centerConstanta": "Centrul de Transfuzie Constanța",
+    "dashboard.centerConstantaDetails":
+      "Str. Nicolae Iorga 85 · Constanța · donări luni–vineri",
     "dashboard.noCenters": "Niciun centru nu corespunde căutării.",
     "dashboard.centersMapLabel": "HARTĂ CU LOCAȚII APROXIMATIVE",
     "dashboard.centersStaffNote":
@@ -1075,6 +1184,7 @@ const messages = {
     "dashboard.reopenRequest": "Redeschide",
     "dashboard.expiredHint":
       "Data țintă ({date}) a trecut — actualizează data sau închide cererea.",
+    "dashboard.expiringSoon": "Expiră în curând",
     "dashboard.liveResponseSummary":
       "Donator interesat ({group}, {city}) · înregistrat în acest browser",
     "dashboard.noLiveResponsesYet":
@@ -1103,11 +1213,24 @@ const messages = {
     "dashboard.eligibilityStatusDeferred":
       "Amânare recomandată: consultă personalul medical al centrului înainte de deplasare.",
     "dashboard.resetEligibility": "Resetează evaluarea",
+    "dashboard.donationLogTitle": "Istoricul personal de donații",
+    "dashboard.donationLogSubtitle": "Urmărește donațiile trecute și amintirile de cooldown.",
+    "dashboard.downloadCalendar": "Descarcă .ics calendar",
+    "dashboard.donationDate": "Data donației",
+    "dashboard.donationCenter": "Centrul",
+    "dashboard.addDonation": "Adaugă intrare",
+    "dashboard.showLog": "Afișează istoricul",
+    "dashboard.hideLog": "Ascunde istoricul",
+    "dashboard.centerUnknown": "Centrul necunoscut",
+    "dashboard.remove": "Șterge",
+    "dashboard.noDonationsYet": "Nicio donație înregistrată încă.",
     "dashboard.centerAddressLabel": "Adresă",
     "dashboard.centerPhoneLabel": "Telefon",
     "dashboard.centerTypesLabel": "Tipuri de donare",
     "dashboard.centerBookingLabel": "Programări",
     "dashboard.centerOfficialLink": "Ghid oficial INTS",
+    "dashboard.openInGoogleMaps": "Deschide în Google Maps",
+    "dashboard.openInOpenStreetMap": "Deschide în OpenStreetMap",
     "dashboard.centerTypesAll": "Sânge total, trombocite, plasmă",
     "dashboard.centerTypesWholeBlood": "Sânge total",
     "dashboard.centerBookingWalkIn":

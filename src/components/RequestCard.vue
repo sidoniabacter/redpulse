@@ -10,6 +10,7 @@ const props = defineProps({
   request: { type: Object, required: true },
   donorGroup: { type: String, default: "" },
   isCompatibleMatch: { type: Boolean, default: false },
+  isExpiringSoon: { type: Boolean, default: false },
 });
 
 const emit = defineEmits(["view"]);
@@ -30,6 +31,9 @@ const displayCity = computed(() => props.request.city || t("dashboard.city"));
       </div>
       <span v-if="request.urgent" class="urgency-badge">
         {{ t("dashboard.urgent") }}
+      </span>
+      <span v-else-if="isExpiringSoon" class="expiring-badge">
+        {{ t("dashboard.expiringSoon") }}
       </span>
       <span v-else class="distance-badge">
         {{ t("dashboard.distanceKm", { distance: request.distanceKm }) }}

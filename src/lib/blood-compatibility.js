@@ -5,7 +5,8 @@
 
 export const BLOOD_GROUPS = ["O-", "O+", "A-", "A+", "B-", "B+", "AB-", "AB+"];
 
-// Standard RBC compatibility matrix: donor group -> compatible recipient groups.
+// Standard RBC / whole-blood / platelet compatibility matrix:
+// donor group -> compatible recipient groups.
 export const CAN_DONATE_TO = {
   "O-": BLOOD_GROUPS,
   "O+": ["O+", "A+", "B+", "AB+"],
@@ -16,6 +17,23 @@ export const CAN_DONATE_TO = {
   "AB-": ["AB-", "AB+"],
   "AB+": ["AB+"],
 };
+
+// Standard plasma ABO compatibility matrix (inverse of RBC compatibility):
+// AB is the universal plasma donor; O is the universal plasma recipient.
+export const PLASMA_CAN_DONATE_TO = {
+  "AB-": BLOOD_GROUPS,
+  "AB+": BLOOD_GROUPS,
+  "A-": ["A-", "A+", "O-", "O+"],
+  "A+": ["A-", "A+", "O-", "O+"],
+  "B-": ["B-", "B+", "O-", "O+"],
+  "B+": ["B-", "B+", "O-", "O+"],
+  "O-": ["O-", "O+"],
+  "O+": ["O-", "O+"],
+};
+
+function matrixForComponent(component) {
+  return component === "plasma" ? PLASMA_CAN_DONATE_TO : CAN_DONATE_TO;
+}
 
 /**
  * Normalizes a blood group string so "0+"/"0-" and "O+"/"O-" map identically.
@@ -36,28 +54,33 @@ export function isSameBloodGroup(a, b) {
 }
 
 /**
- * Returns true if a donor with `donorGroup` can donate RBCs to `recipientGroup`.
+ * Returns true if a donor with `donorGroup` can donate the given `component`
+ * ("wholeBlood", "platelets", or "plasma") to `recipientGroup`.
  */
-export function canDonateTo(donorGroup, recipientGroup) {
+export function canDonateTo(donorGroup, recipientGroup, component = "wholeBlood") {
   const donor = normalizeBloodGroup(donorGroup);
   const recipient = normalizeBloodGroup(recipientGroup);
-  if (!donor || !recipient || !CAN_DONATE_TO[donor]) return false;
-  return CAN_DONATE_TO[donor].includes(recipient);
+  const table = matrixForComponent(component);
+  if (!donor || !recipient || !table[donor]) return false;
+  return table[donor].includes(recipient);
 }
 
 /**
  * Lists all recipient blood groups that `donorGroup` can donate to.
  */
-export function getCompatibleRecipients(donorGroup) {
+export function getCompatibleRecipients(donorGroup, component = "wholeBlood") {
   const donor = normalizeBloodGroup(donorGroup);
-  return CAN_DONATE_TO[donor] ? [...CAN_DONATE_TO[donor]] : [];
+  const table = matrixForComponent(component);
+  return table[donor] ? [...table[donor]] : [];
 }
 
 /**
- * Lists all donor blood groups from which `recipientGroup` can receive RBCs.
+ * Lists all donor blood groups from which `recipientGroup` can receive.
  */
-export function getCompatibleDonors(recipientGroup) {
+export function getCompatibleDonors(recipientGroup, component = "wholeBlood") {
   const recipient = normalizeBloodGroup(recipientGroup);
   if (!recipient) return [];
-  return BLOOD_GROUPS.filter((donor) => canDonateTo(donor, recipient));
+  return BLOOD_GROUPS.filter((donor) =>
+    canDonateTo(donor, recipient, component),
+  );
 }

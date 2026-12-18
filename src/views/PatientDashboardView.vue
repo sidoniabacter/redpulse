@@ -10,9 +10,11 @@ import PatientRequestCard from "../components/PatientRequestCard.vue";
 import { clearAuth } from "../lib/app-config.js";
 import {
   closeRequest,
+  completePledge,
   fulfillRequest,
   isUrgentUnits,
   publishDraft,
+  reopenRequest,
   requestRecency,
   requests,
   updateRequest,
@@ -27,18 +29,46 @@ const { t } = useLanguage();
 const router = useRouter();
 const editingId = ref(null);
 const responseExpanded = ref(false);
+const activeTab = ref("active");
 
-const visibleRequests = computed(() =>
-  requests.value
-    .filter(
-      (request) =>
-        request.status !== "Closed" && request.status !== "Fulfilled",
-    )
+// Cererile demo (seed) nu au `createdBy` și rămân vizibile tuturor rolurilor;
+// cererile create în aplicație sunt vizibile doar rolului creator.
+function matchesRole(request) {
+  return !request.createdBy || request.createdBy === props.role;
+}
+
+function sortByRecency(list) {
+  return list
     .slice()
     .sort((a, b) => {
       const diff = requestRecency(b) - requestRecency(a);
       return diff !== 0 ? diff : b.id - a.id;
-    }),
+    });
+}
+
+const visibleRequests = computed(() =>
+  sortByRecency(
+    requests.value.filter(
+      (request) =>
+        matchesRole(request) &&
+        request.status !== "Closed" &&
+        request.status !== "Fulfilled",
+    ),
+  ),
+);
+
+const historyRequests = computed(() =>
+  sortByRecency(
+    requests.value.filter(
+      (request) =>
+        matchesRole(request) &&
+        (request.status === "Closed" || request.status === "Fulfilled"),
+    ),
+  ),
+);
+
+const displayedRequests = computed(() =>
+  activeTab.value === "history" ? historyRequests.value : visibleRequests.value,
 );
 
 // Răspunsurile reale înregistrate de donatori în acest browser.
@@ -109,12 +139,20 @@ function publishCurrentDraft(request) {
   publishDraft(request.id);
 }
 
-function fulfillCurrentRequest(request) {
+function fulfillCurrentRequest(request, pledge) {
+  if (pledge) {
+    completePledge(request.id, pledge.id);
+    return;
+  }
   fulfillRequest(request.id);
 }
 
 function closeCurrentRequest(request) {
   closeRequest(request.id);
+}
+
+function reopenCurrentRequest(request) {
+  reopenRequest(request.id);
 }
 
 function openCreator() {
@@ -142,17 +180,46 @@ function openCreator() {
 
     <div class="patient-dashboard-grid">
       <div id="my-request" class="patient-request-list">
+        <div class="request-tabs" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            class="request-tab"
+            :class="{ active: activeTab === 'active' }"
+            :aria-selected="String(activeTab === 'active')"
+            @click="activeTab = 'active'"
+          >
+            {{ t("dashboard.activeTab") }} ({{ visibleRequests.length }})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="request-tab"
+            :class="{ active: activeTab === 'history' }"
+            :aria-selected="String(activeTab === 'history')"
+            @click="activeTab = 'history'"
+          >
+            {{ t("dashboard.historyTab") }} ({{ historyRequests.length }})
+          </button>
+        </div>
         <PatientRequestCard
-          v-for="request in visibleRequests"
+          v-for="request in displayedRequests"
           :key="request.id"
           :request="request"
           @edit="openEditor"
           @publish="publishCurrentDraft"
           @fulfill="fulfillCurrentRequest"
           @close="closeCurrentRequest"
+          @reopen="reopenCurrentRequest"
         />
-        <div v-if="visibleRequests.length === 0" class="mockup-empty-state">
-          <p>{{ t("dashboard.noPatientRequest") }}</p>
+        <div v-if="displayedRequests.length === 0" class="mockup-empty-state">
+          <p>
+            {{
+              activeTab === "history"
+                ? t("dashboard.noHistoryRequest")
+                : t("dashboard.noPatientRequest")
+            }}
+          </p>
         </div>
       </div>
 

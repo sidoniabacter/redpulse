@@ -13,6 +13,7 @@ import {
   isSameBloodGroup,
 } from "../lib/blood-compatibility.js";
 import { getProfileForRole } from "../lib/demo-account.js";
+import { getCentersForCity } from "../lib/centers-data.js";
 import { requests } from "../lib/request-store.js";
 import { useLanguage } from "../lib/language.js";
 
@@ -23,21 +24,33 @@ const donorProfile = getProfileForRole("donator");
 const selectedGroup = ref("all");
 const selectedDistance = ref("any");
 const compatibleOnly = ref(false);
+const selectedComponent = ref("all");
 const appliedGroup = ref("all");
 const appliedDistance = ref("any");
 const appliedCompatibleOnly = ref(false);
+const appliedComponent = ref("all");
 const showAllCenters = ref(false);
 
 const donorGroup = computed(() => donorProfile.value.bloodGroup);
+const donorCity = computed(() => donorProfile.value.city || "Cluj-Napoca");
+const nearestCenters = computed(() => getCentersForCity(donorCity.value));
+const nearestCenter = computed(() => nearestCenters.value[0] ?? null);
 
-const matchedRequests = computed(() =>
-  requests.value.filter((request) => {
+const matchedRequests = computed(() => {
+  let list = requests.value.filter((request) => {
     const matchesGroup =
       appliedGroup.value === "all" ||
       isSameBloodGroup(request.bloodGroup, appliedGroup.value);
+    const matchesComponent =
+      appliedComponent.value === "all" ||
+      (request.component || "wholeBlood") === appliedComponent.value;
     const matchesCompatible =
       !appliedCompatibleOnly.value ||
-      canDonateTo(donorGroup.value, request.bloodGroup);
+      canDonateTo(
+        donorGroup.value,
+        request.bloodGroup,
+        request.component || "wholeBlood",
+      );
     const matchesDistance =
       appliedDistance.value === "any" ||
       request.distanceKm <= Number(appliedDistance.value);
@@ -47,15 +60,42 @@ const matchedRequests = computed(() =>
       request.status !== "Draft" &&
       request.status !== "Fulfilled" &&
       matchesGroup &&
+      matchesComponent &&
       matchesCompatible &&
       matchesDistance
     );
-  }),
-);
+  });
+
+  return list.sort((a, b) => {
+    const aUrgent = a.urgent ? 0 : 1;
+    const bUrgent = b.urgent ? 0 : 1;
+    if (aUrgent !== bUrgent) return aUrgent - bUrgent;
+
+    const aDate = a.neededBy ? new Date(`${a.neededBy}T23:59:59`) : null;
+    const bDate = b.neededBy ? new Date(`${b.neededBy}T23:59:59`) : null;
+    if (aDate && bDate) return aDate.getTime() - bDate.getTime();
+    if (aDate) return -1;
+    if (bDate) return 1;
+    return 0;
+  });
+});
 
 const newRequestCount = computed(
   () => requests.value.filter((request) => request.status === "Open").length,
 );
+
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+const tomorrow = new Date(today);
+tomorrow.setDate(tomorrow.getDate() + 1);
+
+function isExpiringSoon(request) {
+  if (!request.neededBy) return false;
+  const d = new Date(`${request.neededBy}T23:59:59`);
+  if (Number.isNaN(d.getTime())) return false;
+  d.setHours(0, 0, 0, 0);
+  return d.getTime() === today.getTime() || d.getTime() === tomorrow.getTime();
+}
 
 document.title = t("dashboard.donorTitle");
 
@@ -63,6 +103,7 @@ function applyFilters() {
   appliedGroup.value = selectedGroup.value;
   appliedDistance.value = selectedDistance.value;
   appliedCompatibleOnly.value = compatibleOnly.value;
+  appliedComponent.value = selectedComponent.value;
 }
 
 function openRequest(id) {
@@ -95,6 +136,15 @@ function openRequest(id) {
           <option value="10">10 km</option>
         </select>
       </label>
+      <label class="mockup-field">
+        {{ t("dashboard.bloodComponent") }}
+        <select v-model="selectedComponent" @change="applyFilters">
+          <option value="all">{{ t("dashboard.allComponents") }}</option>
+          <option value="wholeBlood">{{ t("dashboard.componentWholeBlood") }}</option>
+          <option value="platelets">{{ t("dashboard.componentPlatelets") }}</option>
+          <option value="plasma">{{ t("dashboard.componentPlasma") }}</option>
+        </select>
+      </label>
       <label class="donor-compat-toggle">
         <input
           v-model="compatibleOnly"
@@ -124,6 +174,7 @@ function openRequest(id) {
             :request="request"
             :donor-group="donorGroup"
             :is-compatible-match="canDonateTo(donorGroup, request.bloodGroup)"
+            :is-expiring-soon="isExpiringSoon(request)"
             @view="openRequest"
           >
           </RequestCard>
@@ -153,7 +204,13 @@ function openRequest(id) {
           <i class="map-marker primary-marker" aria-hidden="true"></i>
           <i class="map-marker secondary-marker" aria-hidden="true"></i>
         </div>
-        <p class="center-distance">{{ t("dashboard.centerDistance") }}</p>
+        <p class="center-distance">
+          {{
+            nearestCenter
+              ? `${t(nearestCenter.nameKey)} · ${nearestCenter.city}`
+              : t("dashboard.centerDistance")
+          }}
+        </p>
         <p v-if="showAllCenters" class="center-distance">
           {{ t("dashboard.secondCenter") }}
         </p>

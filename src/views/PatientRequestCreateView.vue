@@ -35,9 +35,12 @@ const form = reactive({
   bloodGroup: "A+",
   units: 2,
   hospital: "",
+  ward: "",
   city: roleProfile.value.city || "Cluj-Napoca",
   neededBy: "",
   urgency: "normal",
+  component: "wholeBlood",
+  ctsNote: "",
   consent: false,
 });
 
@@ -52,11 +55,14 @@ function requestFields() {
     patient: patientInitials.value || "Pacient",
     bloodGroup: form.bloodGroup,
     hospital: form.hospital.trim() || "-",
+    ward: form.ward.trim() || "",
     units: Number(form.units),
     distanceKm: 5,
     city: form.city.trim() || "Cluj-Napoca",
     neededBy: form.neededBy,
     urgencyLevel: form.urgency,
+    component: form.component,
+    ctsNote: form.ctsNote.trim() || "",
     urgent: isUrgentUnits(form.units) || form.urgency === "high",
     updated: "just now",
     createdBy: props.role,
@@ -125,6 +131,13 @@ function cancel() {
             />
           </label>
           <label class="mockup-field">
+            {{ t("dashboard.wardDepartment") }}
+            <input
+              v-model.trim="form.ward"
+              :placeholder="t('dashboard.wardPlaceholder')"
+            />
+          </label>
+          <label class="mockup-field">
             {{ t("dashboard.cityLabel") }}
             <input v-model.trim="form.city" required />
           </label>
@@ -138,6 +151,21 @@ function cancel() {
               <option value="normal">{{ t("dashboard.urgencyNormal") }}</option>
               <option value="high">{{ t("dashboard.urgencyHigh") }}</option>
             </select>
+          </label>
+          <label class="mockup-field">
+            {{ t("dashboard.bloodComponent") }}
+            <select v-model="form.component">
+              <option value="wholeBlood">{{ t("dashboard.componentWholeBlood") }}</option>
+              <option value="platelets">{{ t("dashboard.componentPlatelets") }}</option>
+              <option value="plasma">{{ t("dashboard.componentPlasma") }}</option>
+            </select>
+          </label>
+          <label class="mockup-field">
+            {{ t("dashboard.patientReference") }}
+            <input
+              v-model.trim="form.ctsNote"
+              :placeholder="t('dashboard.ctsNotePlaceholder')"
+            />
           </label>
           <label class="mockup-field">
             {{ t("dashboard.publisher") }}

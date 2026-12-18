@@ -687,3 +687,67 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
   - Adding a server backend or BaaS SDK now: would enable multi-device sync, but introduces new dependencies, hosting, and GDPR/security scope not requested for the static prototype.
   - Standardizing UI labels exclusively on `O` or `0`: would conflict with either Romanian patient notation (`0+`/`0-`) or compatibility-matrix notation (`O+`/`O-`), whereas internal normalization supports both transparently.
   - Presenting app checks as medical clearance: rejected under WHO and INTS guidance because only transfusion center staff confirm eligibility and compatibility.
+
+## 2026-12-18: Single new dependency for directed donations (date-fns)
+
+- Decision: Add `date-fns` as the only new dependency for the
+  directed-donations work (date math for expiry highlighting, .ics strings,
+  cooldown days) and build everything else — .ics export, clipboard appeal
+  copy, Haversine distances, pledge IDs — on browser-native APIs.
+
+- Why: date-fns is popular, tree-shakeable, and has no known
+  vulnerabilities; native APIs cover the remaining needs, so fewer packages
+  mean a smaller bundle and less supply-chain surface for a client-side
+  prototype. The cost is hand-rolled .ics string building that must be kept
+  RFC 5545-correct by hand.
+
+- Rejected: leaflet for an interactive centers map — it conflicted with the
+  pinned test expecting exactly 2 center cards and the spec kept a live map
+  out of scope, so real Google Maps/OpenStreetMap links are used instead;
+  adding a share/library or an ID library (crypto.randomUUID is native);
+  adding any further package for features already covered by the standard
+  library.
+
+## 2026-12-18: Centers page keeps a Cluj-only default list
+
+- Decision: Keep the donor centers empty-search default list at the two
+  Cluj-Napoca centers, with the other five cities reachable through search,
+  and show the full center list sorted by real Haversine distance only after
+  a granted geolocation; on geolocation denial the search box falls back to
+  the "Cluj-Napoca" city stub.
+
+- Why: The pinned Playwright test expects exactly 2 center cards on an empty
+  search and the search value "Cluj-Napoca" after "Use my location" in a
+  denied-permission browser; the expanded 7-city dataset must not break it.
+  The cost is that visitors who never search or grant location never see the
+  other cities, and the fallback overwrites whatever the visitor had typed.
+
+- Rejected: Showing all 7 centers by default (breaks the pinned test and
+  buries the Cluj default); making "Use my location" only show a note
+  without filling the stub (test pins the filled value); a live leaflet map
+  (rejected in the dependency decision above).
+
+## 2026-12-18: Request history tab, ownership filter, and per-pledge completion
+
+- Decision: Split the patient/relative request list into an Active/History
+  tab pair (Active default, History holds Closed/Fulfilled with a Reopen
+  button), hide requests that carry a `createdBy` different from the signed-in
+  role while seed requests without `createdBy` stay visible to everyone, and
+  make a per-pledge "Mark completed" call completePledge on that pledge
+  instead of fulfilling the whole request.
+
+- Why: Closed/Fulfilled requests stay reachable and reversible by their
+  owner without re-cluttering the active list; the ownership filter keeps
+  the shared demo store believable once relatives create their own requests,
+  while seed data remains visible to all roles (the pinned tests depend on
+  that); completing one donor's pledge is a pledge-level fact, not a
+  whole-request one. The costs are two more localized strings, a tab state
+  per page visit, and an emit contract change on PatientRequestCard
+  (fulfill now passes the pledge as a second argument).
+
+- Rejected: Showing Closed/Fulfilled inline with active requests (the
+  2026-12-15 ordering decision deliberately hid them from role views);
+  hiding seed requests too (they have no createdBy, so the page would start
+  empty — same reason the earlier role-filter proposal was refused);
+  keeping the whole-request fulfill for per-pledge buttons, which marked
+  every unit done because one donor finished theirs.

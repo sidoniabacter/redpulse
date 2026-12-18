@@ -1,11 +1,16 @@
 <script setup>
 // Pagina centrelor de donare (#/donor/centers): listează centrele cu adresă,
 // telefon, tipuri de donare și link oficial INTS; folosește geolocația
-// browserului doar la cerere și revine la orașul demonstrativ dacă nu este permisă.
+// browserului doar la cerere și calculează distanța reală Haversine quando
+// permisiunea este acordată.
 import { computed, ref, watchEffect } from "vue";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
 import { clearAuth } from "../lib/app-config.js";
-import { DONATION_CENTERS } from "../lib/centers-data.js";
+import {
+  DONATION_CENTERS,
+  distanceKmBetween,
+  getCentersForCity,
+} from "../lib/centers-data.js";
 import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
@@ -13,12 +18,29 @@ const { t } = useLanguage();
 const search = ref("");
 const expandedCenter = ref(null);
 const locationNote = ref("");
+const userLocation = ref(null); // { lat, lon }
+const distances = ref({}); // centerId -> km
 
 const centers = DONATION_CENTERS;
+// Lista implicită rămâne doar Cluj (comportament fixat de teste); noile
+// orașe ies la suprafață prin căutare sau prin locația acordată.
+const demoCity = "Cluj-Napoca";
 
 const visibleCenters = computed(() => {
   const query = search.value.trim().toLowerCase();
-  if (!query) return centers;
+  if (!query) {
+    if (userLocation.value) {
+      // Cu locație acordată: toate centrele, cea mai aproapică primul.
+      return centers
+        .slice()
+        .sort(
+          (a, b) =>
+            (distances.value[a.id] ?? Number.POSITIVE_INFINITY) -
+            (distances.value[b.id] ?? Number.POSITIVE_INFINITY),
+        );
+    }
+    return getCentersForCity(demoCity);
+  }
   return centers.filter((center) =>
     `${t(center.nameKey)} ${center.city} ${center.postalCode} ${center.address}`
       .toLowerCase()
@@ -26,14 +48,32 @@ const visibleCenters = computed(() => {
   );
 });
 
+function centerDistanceKm(center) {
+  if (!userLocation.value || !center.lat || !center.lon) return null;
+  return distanceKmBetween(
+    userLocation.value.lat,
+    userLocation.value.lon,
+    center.lat,
+    center.lon,
+  );
+}
+
 function toggleCenter(id) {
   expandedCenter.value = expandedCenter.value === id ? null : id;
 }
 
-async function useMyLocation() {
-  search.value = "Cluj-Napoca";
+function computeDistances(lat, lon) {
+  userLocation.value = { lat, lon };
+  const next = {};
+  for (const center of centers) {
+    next[center.id] = distanceKmBetween(lat, lon, center.lat, center.lon);
+  }
+  distances.value = next;
+}
 
+async function useMyLocation() {
   if (!navigator.geolocation) {
+    search.value = demoCity;
     locationNote.value = t("dashboard.geoFallbackNote");
     return;
   }
@@ -42,27 +82,34 @@ async function useMyLocation() {
     if (navigator.permissions?.query) {
       const perm = await navigator.permissions.query({ name: "geolocation" });
       if (perm.state !== "granted") {
+        search.value = demoCity;
         locationNote.value = t("dashboard.geoFallbackNote");
         return;
       }
     } else {
+      search.value = demoCity;
       locationNote.value = t("dashboard.geoFallbackNote");
       return;
     }
 
     navigator.geolocation.getCurrentPosition(
       (position) => {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        computeDistances(lat, lon);
         locationNote.value = t("dashboard.geoSuccessNote", {
-          lat: position.coords.latitude.toFixed(2),
-          lon: position.coords.longitude.toFixed(2),
+          lat: lat.toFixed(2),
+          lon: lon.toFixed(2),
         });
       },
       () => {
+        search.value = demoCity;
         locationNote.value = t("dashboard.geoFallbackNote");
       },
       { timeout: 3000 },
     );
   } catch {
+    search.value = demoCity;
     locationNote.value = t("dashboard.geoFallbackNote");
   }
 }
@@ -119,7 +166,10 @@ watchEffect(() => {
               <p>
                 {{
                   t("dashboard.centerDistanceSchedule", {
-                    distance: center.distance,
+                    distance:
+                      userLocation && center.lat && center.lon
+                        ? centerDistanceKm(center).toFixed(1)
+                        : center.distance,
                     hours: center.hours,
                   })
                 }}
@@ -161,6 +211,23 @@ watchEffect(() => {
                   rel="noopener noreferrer"
                 >
                   {{ t("dashboard.centerOfficialLink") }}
+                </a>
+              </p>
+              <p class="center-map-links">
+                <a
+                  :href="center.mapUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {{ t("dashboard.openInGoogleMaps") }}
+                </a>
+                <span class="map-link-separator">·</span>
+                <a
+                  :href="center.openStreetMapUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {{ t("dashboard.openInOpenStreetMap") }}
                 </a>
               </p>
             </div>

@@ -1,7 +1,6 @@
 // Leagă rutele cu hash de componentele de pagină din src/views/.
 // Istoria cu hash menține aplicația funcțională pe GitHub Pages, care nu
-// poate reface căi arbitrare către index.html (aceeași alegere ca în
-// task-list).
+// poate reface căi arbitrare către index.html.
 import { createRouter, createWebHashHistory } from "vue-router";
 import IndexView from "./views/IndexView.vue";
 import LoginView from "./views/LoginView.vue";
