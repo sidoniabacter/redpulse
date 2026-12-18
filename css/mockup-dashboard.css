@@ -1629,3 +1629,244 @@
 .mockup-button.danger:hover {
   background: #fdecea;
 }
+
+/* Patient/relative blood group page, matching the mockup: the search
+   row, the big pink group card and the edit card next to it. */
+.pr-bg-search {
+  max-width: 420px;
+  margin-bottom: 16px;
+}
+
+.pr-bg-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.pr-bg-display {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 320px;
+  padding: 32px;
+  border-radius: 20px;
+  background: #f9c9cb;
+}
+
+.pr-bg-display-label {
+  margin: 0;
+  color: #7c2d34;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.pr-bg-value {
+  margin: 0;
+  color: #4a1d21;
+  font-size: clamp(4rem, 12vw, 7.5rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.pr-bg-edit-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  background: var(--color-surface);
+}
+
+.pr-bg-edit-card h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.pr-bg-form {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+
+.pr-bg-form .mockup-button {
+  justify-self: start;
+}
+
+.pr-bg-note {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 0.85rem;
+}
+
+.pr-bg-no-match {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 0.85rem;
+}
+
+.pr-bg-reset-title {
+  margin-top: 12px;
+}
+
+/* Patient/relative profile page, matching the mockup: one card with
+   the avatar, the mockup field list and the edit buttons. */
+.pr-profile-card {
+  display: grid;
+  gap: 16px;
+  max-width: 720px;
+  padding: 24px;
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  background: var(--color-surface);
+}
+
+.pr-profile-fields {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.pr-profile-field {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.pr-profile-field dt {
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+}
+
+.pr-profile-field dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.pr-profile-field input {
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.pr-profile-note {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 0.85rem;
+}
+
+.pr-profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .pr-bg-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pr-bg-display {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 680px) {
+  .pr-bg-search .mockup-button,
+  .pr-bg-edit-card .mockup-button,
+  .pr-profile-actions .mockup-button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .pr-profile-field {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Donor centers page, matching the mockup: the map placeholder with
+   pin dots on the left, the center cards and the yellow staff note on
+   the right. The map is a demo placeholder, not a real map. */
+.centers-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.centers-map {
+  position: relative;
+  min-height: 320px;
+  border-radius: 12px;
+  background: #e7efe9;
+  overflow: hidden;
+}
+
+.centers-map-label {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: #5c6b60;
+}
+
+.centers-map-pin {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-brand);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.centers-map-pin.pin-1 {
+  top: 32%;
+  left: 38%;
+}
+
+.centers-map-pin.pin-2 {
+  top: 46%;
+  left: 58%;
+}
+
+.centers-map-pin.pin-3 {
+  top: 62%;
+  left: 30%;
+}
+
+.centers-map-pin.pin-4 {
+  top: 70%;
+  left: 62%;
+}
+
+.centers-staff-note {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #fdf3d7;
+  color: #6b5b1e;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 900px) {
+  .centers-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .centers-map {
+    min-height: 220px;
+  }
+}

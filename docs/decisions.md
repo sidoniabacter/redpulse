@@ -635,3 +635,44 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
   the admin "Users" and "Blood Groups" nav items until real account
   management exists, because the mockups include those screens and demo
   data is the project's established pattern for them.
+
+## 2026-12-15: Patient/relative mockup pages as separate components
+
+- Decision: Implement the mockup layouts for the blood-group and profile
+  screens as new patient/relative-only views
+  (PatientBloodGroupView.vue, PatientProfileView.vue) and point only the
+  patient/relative routes at them, leaving the shared
+  BloodGroupView.vue and ProfileView.vue (and the donor routes) exactly
+  as they were.
+
+- Why: The mockups for patient/relative differ from what the donor pages
+  already show, and the user asked to keep donor as it is; separate
+  components keep the donor pages and their tests untouched, with zero
+  regression risk. The cost is duplicated account logic
+  (demo-account usage, edit/save/cancel flow) across two pairs of
+  components and two extra files to maintain.
+
+- Rejected: Adding a role branch inside the shared views, because it
+  would double both templates in already large files and every future
+  edit would have to consider two layouts at once; restyling the shared
+  views for all roles, because the user explicitly asked to leave donor
+  as it is now; moving the shared logic into a new lib module, because
+  the duplication is small (a few reactive bindings) and premature
+  abstraction would cost more than it saves.
+
+## 2026-12-16: Admin screens match the compatibility and profile pictures
+
+- Decision: Restyle the admin compatibility matrix into the mockup's
+  two-column layout — selected group opens a side detail card with
+  "Can donate to" / "Can receive from" (computed as the inverse of the
+  donation table) and the eligibility note, the legend rendered as chips —
+  and add an admin profile route (#/admin/profile) served by the shared
+  ProfileView with administrator data and the picture's field order.
+- Why: The pictures show both admin screens in the same visual language
+  as the role pages finished earlier the same day. The cost is one more
+  guarded route and a demo e-mail branch for admin in demo-account.js.
+- Rejected: A separate AdminProfileView component — the picture is the
+  same card as the donor/patient mockups, so a role branch in the shared
+  view avoids a fourth copy of the account logic; moving the "Can receive
+  from" lists into hard-coded data — they are derivable from the single
+  canDonateTo table, and duplicating them invites drift.

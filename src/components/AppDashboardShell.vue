@@ -258,7 +258,10 @@ watch(
             }}
           </span>
           <div v-if="props.role === 'admin'" class="mockup-profile-links">
-            <a :href="baseRoute" @click="handleNavigation($event, baseRoute)">
+            <a
+              href="/admin/profile"
+              @click="handleNavigation($event, '/admin/profile')"
+            >
               {{ t("dashboard.profile") }}
             </a>
             <span aria-hidden="true">·</span>

@@ -29,7 +29,14 @@ history.
   matrix with group highlighting.
 - Notifications, blood-group selection, and profile screens exist for the
   donor, patient, and relative roles with client-side demo data. The demo
-  profile (name, blood group, city) is stored in localStorage.
+  profile (name, blood group, city) is stored in localStorage. Donor,
+  patient, relative, and admin share one blood-group component and one
+  profile component (donor and admin show a Role row instead of the phone
+  row), both matching the mockup pictures. The donor centers page shows a
+  demo map placeholder next to the center cards and a yellow staff note.
+  The admin compatibility matrix highlights the selected group and opens
+  a side detail card with "Can donate to" / "Can receive from"; the admin
+  has a profile route at #/admin/profile.
 - Demo authentication is client-side only. The selected role is saved in
   localStorage; the current demo-auth gate uses sessionStorage. This is not
   production authentication or a shared server-backed service.
@@ -39,7 +46,7 @@ history.
 
 ## Verification
 
-- Last recorded before this documentation update: production build, all 51
+- Last recorded before this documentation update: production build, all 56
   Playwright tests, and `bin/check` passed (green, with six existing
   documentation warnings). This documentation update has not rerun those
   checks.

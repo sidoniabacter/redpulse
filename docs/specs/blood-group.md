@@ -2,9 +2,11 @@
 
 Status: draft · Owner: project owner
 
-A shared screen at `#/donor/blood-group`, `#/patient/blood-group`, and
+A screen at `#/donor/blood-group`, `#/patient/blood-group`, and
 `#/relative/blood-group`, following the "LARGE · ... VIZUALIZARE/SCHIMBARE
-GRUPA DE SANGE" mockups in `docs/mockups/redpulse.excalidraw`.
+GRUPA DE SANGE" mockups in `docs/mockups/redpulse.excalidraw`. All three
+roles share one component with the mockup layout: the big group card and
+the side edit card.
 
 ## Goal
 
@@ -31,6 +33,19 @@ group and correct it when it was entered wrong.
 - [ ] The saved group is used by the profile page; it persists across
       reloads in this browser only.
 - [ ] The page remains usable at 375 px and 1280 px.
+
+### Mockup layout (all roles, including donor)
+
+- [ ] The page shows a "Blood group search" field; in change mode it
+      filters the group options, and an unmatched search shows a
+      "no group matches" note.
+- [ ] The saved group is shown as huge letters inside a large light-pink
+      rounded card labeled "Your blood group".
+- [ ] A side card titled "Edit blood group" holds the "See details"
+      expansion and the red "Edit blood group" button.
+- [ ] After saving a group different from the one the page opened with,
+      the side card offers "Reset blood group" with a "Reset" button that
+      reverts to the original group.
 
 ## Done when
 

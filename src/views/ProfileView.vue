@@ -1,9 +1,11 @@
 <script setup>
-// Pagina de profil (#/donor/profile, #/patient/profile,
-// #/relative/profile), potrivită machetei „Profil”. Datele vin din contul
-// demonstrativ partajat; „Editează profilul” schimbă numele și localitatea
-// în browser, „Schimbă parola” este doar o notă demonstrativă — nimic nu
-// este trimis către un server.
+// Pagina de profil pentru toate rolurile (#/donor/profile,
+// #/patient/profile, #/relative/profile, #/admin/profile), potrivită
+// machetelor „Profil”: card cu avatar, câmpurile din machetă și
+// butoanele roșii „Salvează modificările” / „Anulează modificările”
+// în modul de editare. Machetele donatorului și administratorului arată
+// rândul „Rol” în locul telefonului. Datele vin din contul demonstrativ;
+// nimic nu e trimis.
 import { computed, reactive, ref, watchEffect } from "vue";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
 import { clearAuth } from "../lib/app-config.js";
@@ -15,7 +17,7 @@ import {
 import { useLanguage } from "../lib/language.js";
 
 const props = defineProps({
-  // "donator", "pacient" sau "apartinator".
+  // „donator”, „pacient”, „apartinator” sau „admin”.
   role: { type: String, required: true },
 });
 
@@ -40,6 +42,42 @@ const initials = computed(() =>
     .join(""),
 );
 const demoEmail = demoEmailForRole(props.role);
+
+// Machetele arată rândul „Rol” pentru donator și administrator, fără
+// telefon; pacientul și aparținătorul văd telefonul demonstrativ și
+// fără rândul de rol. Ordinea câmpurilor urmează macheta fiecărui rol.
+const profileFields = computed(() => {
+  if (props.role === "donator") {
+    return ["name", "email", "bloodGroup", "role", "locality"];
+  }
+  if (props.role === "admin") {
+    return ["name", "email", "bloodGroup", "locality", "role"];
+  }
+  return ["name", "email", "phone", "locality", "bloodGroup"];
+});
+
+// Eticheta localizată a unui câmp din profil.
+function profileFieldLabel(field) {
+  const labels = {
+    name: "dashboard.fullName",
+    email: "form.email",
+    phone: "dashboard.phoneLabel",
+    bloodGroup: "dashboard.bloodGroupTitle",
+    role: "dashboard.roleField",
+    locality: "dashboard.locality",
+  };
+  return labels[field];
+}
+
+// Valoarea afișată a unui câmp neteditabil din profil.
+function profileFieldValue(field) {
+  if (field === "name") return demoProfile.value.name;
+  if (field === "email") return demoEmail;
+  if (field === "phone") return t("dashboard.phoneUnavailable");
+  if (field === "bloodGroup") return demoProfile.value.bloodGroup;
+  if (field === "role") return t(`role.${props.role}`);
+  return demoProfile.value.city;
+}
 
 watchEffect(() => {
   document.title = t("title.profile");
@@ -74,7 +112,7 @@ function cancelEdit() {
       <p>{{ t("dashboard.profileSubtitle") }}</p>
     </header>
 
-    <section class="profile-card">
+    <section class="pr-profile-card">
       <div class="profile-header">
         <span class="profile-avatar" aria-hidden="true">{{ initials }}</span>
         <div>
@@ -85,69 +123,72 @@ function cancelEdit() {
         </div>
       </div>
 
-      <dl class="profile-fields">
-        <div class="profile-field">
-          <dt>{{ t("dashboard.fullName") }}</dt>
+      <dl class="pr-profile-fields">
+        <div
+          v-for="field of profileFields"
+          :key="field"
+          class="pr-profile-field"
+        >
+          <dt>{{ t(profileFieldLabel(field)) }}</dt>
           <dd>
-            <template v-if="mode === 'edit'">
-              <input v-model.trim="editForm.name" required />
+            <template v-if="field === 'name' && mode === 'edit'">
+              <input
+                v-model.trim="editForm.name"
+                required
+                :aria-label="t('dashboard.fullName')"
+              />
             </template>
-            <template v-else>{{ demoProfile.name }}</template>
-          </dd>
-        </div>
-        <div class="profile-field">
-          <dt>{{ t("form.email") }}</dt>
-          <dd>{{ demoEmail }}</dd>
-        </div>
-        <div class="profile-field">
-          <dt>{{ t("dashboard.bloodGroupNeeded") }}</dt>
-          <dd>{{ demoProfile.bloodGroup }}</dd>
-        </div>
-        <div class="profile-field">
-          <dt>{{ t("dashboard.roleField") }}</dt>
-          <dd>{{ t(`role.${role}`) }}</dd>
-        </div>
-        <div class="profile-field">
-          <dt>{{ t("dashboard.locality") }}</dt>
-          <dd>
-            <template v-if="mode === 'edit'">
-              <input v-model.trim="editForm.city" required />
+            <template v-else-if="field === 'locality' && mode === 'edit'">
+              <input
+                v-model.trim="editForm.city"
+                required
+                :aria-label="t('dashboard.locality')"
+              />
             </template>
-            <template v-else>{{ demoProfile.city }}</template>
+            <template v-else>{{ profileFieldValue(field) }}</template>
           </dd>
         </div>
       </dl>
 
-      <div class="profile-actions">
+      <p class="pr-profile-note">
+        {{ t("dashboard.profileDemoNote") }}
+      </p>
+
+      <div class="pr-profile-actions">
         <template v-if="mode === 'edit'">
           <button
             type="button"
             class="mockup-button primary"
             @click="saveProfile"
           >
-            {{ t("dashboard.saveProfile") }}
+            {{ t("dashboard.saveChanges") }}
           </button>
-          <button type="button" class="mockup-button" @click="cancelEdit">
-            {{ t("dashboard.cancel") }}
+          <button
+            type="button"
+            class="mockup-button"
+            @click="cancelEdit"
+          >
+            {{ t("dashboard.cancelChanges") }}
           </button>
         </template>
-        <button
-          v-else
-          type="button"
-          class="mockup-button"
-          @click="openEditor"
-        >
-          {{ t("dashboard.editProfile") }}
-        </button>
-        <button
-          type="button"
-          class="mockup-button"
-          @click="passwordNoteVisible = !passwordNoteVisible"
-        >
-          {{ t("dashboard.changePassword") }}
-        </button>
+        <template v-else>
+          <button
+            type="button"
+            class="mockup-button primary"
+            @click="openEditor"
+          >
+            {{ t("dashboard.editProfile") }}
+          </button>
+          <button
+            type="button"
+            class="mockup-button"
+            @click="passwordNoteVisible = !passwordNoteVisible"
+          >
+            {{ t("dashboard.changePassword") }}
+          </button>
+        </template>
       </div>
-      <p v-if="passwordNoteVisible" class="profile-note">
+      <p v-if="passwordNoteVisible" class="pr-profile-note">
         {{ t("dashboard.changePasswordNote") }}
       </p>
     </section>

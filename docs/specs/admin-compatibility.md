@@ -28,7 +28,11 @@ matrix, and can highlight one donor group's row and column.
 - [ ] A legend explains that a checkmark means "can donate to", rows are
       donors and columns are recipients.
 - [ ] When I select a group (for example A+), its row and column are
-      highlighted and a summary line names the selected group.
+      highlighted, a summary line names the selected group, and a side
+      detail card opens with the group in large letters, "Can donate to",
+      "Can receive from", and the note that final eligibility is confirmed
+      at the donation center.
+- [ ] The legend items are rendered as small chips below the matrix.
 - [ ] When I select the same group again (or use the clear control), the
       highlight and summary disappear.
 - [ ] The page remains usable at 375 px and 1280 px.

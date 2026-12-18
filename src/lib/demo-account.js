@@ -56,5 +56,6 @@ export function updateDemoProfile(changes) {
 export function demoEmailForRole(role) {
   if (role === "pacient") return "pacient@redpulse.test";
   if (role === "apartinator") return "apartinator@redpulse.test";
+  if (role === "admin") return "admin@redpulse.test";
   return "donor@redpulse.test";
 }

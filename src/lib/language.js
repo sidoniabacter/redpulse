@@ -234,6 +234,11 @@ const messages = {
       "Row = donor · Column = recipient",
     "adminCompat.selected": "Selected group: {group}",
     "adminCompat.clearSelection": "Clear selection",
+    "adminCompat.selectedLabel": "SELECTED GROUP",
+    "adminCompat.canDonateLabel": "Can donate to",
+    "adminCompat.canReceiveLabel": "Can receive from",
+    "adminCompat.eligibilityNote":
+      "Final eligibility is confirmed at the donation center.",
     "home.welcomeEyebrow": "Thank you for being here",
     "home.welcomeTitle": "Your generosity can change a life.",
     "home.welcomeDescription":
@@ -441,6 +446,9 @@ const messages = {
     "dashboard.centerMunicipalDetails":
       "Str. Traian 3 · Cluj-Napoca · donations Monday–Friday",
     "dashboard.noCenters": "No centers match your search.",
+    "dashboard.centersMapLabel": "Map with approximate locations",
+    "dashboard.centersStaffNote":
+      "For details about the chosen center, ask the staff.",
     "dashboard.profileTitle": "Profile",
     "dashboard.profileSubtitle": "Your account data · demo data.",
     "dashboard.memberSince": "member since November 2026",
@@ -452,6 +460,17 @@ const messages = {
     "dashboard.changePasswordNote":
       "Demo prototype: the password is not changed and nothing is sent.",
     "dashboard.saveProfile": "Save",
+    "dashboard.groupSearch": "Blood group search",
+    "dashboard.yourGroup": "Your blood group",
+    "dashboard.saveGroup": "Save",
+    "dashboard.resetGroupTitle": "Reset blood group",
+    "dashboard.groupSearchNoMatch": "No group matches your search.",
+    "dashboard.phoneLabel": "Phone number",
+    "dashboard.phoneUnavailable": "Not available",
+    "dashboard.saveChanges": "Save changes",
+    "dashboard.cancelChanges": "Cancel changes",
+    "dashboard.profileDemoNote":
+      "The data is fictional · used only in this mockup.",
   },
   ro: {
     "title.landing": "RedPulse | Donează sânge. Oferă viață.",
@@ -668,6 +687,11 @@ const messages = {
     "adminCompat.axesNote": "Rândul = donatorul · Coloana = primitorul",
     "adminCompat.selected": "Grupa selectată: {group}",
     "adminCompat.clearSelection": "Șterge selecția",
+    "adminCompat.selectedLabel": "GRUPĂ SELECTATĂ",
+    "adminCompat.canDonateLabel": "Poate dona către",
+    "adminCompat.canReceiveLabel": "Poate primi de la",
+    "adminCompat.eligibilityNote":
+      "Eligibilitatea finală se confirmă la centrul de donare.",
     "home.welcomeEyebrow": "Îți mulțumim că ești aici",
     "home.welcomeTitle": "Generozitatea ta poate schimba o viață.",
     "home.welcomeDescription":
@@ -878,6 +902,9 @@ const messages = {
     "dashboard.centerMunicipalDetails":
       "Str. Traian 3 · Cluj-Napoca · donări luni–vineri",
     "dashboard.noCenters": "Niciun centru nu corespunde căutării.",
+    "dashboard.centersMapLabel": "HARTĂ CU LOCAȚII APROXIMATIVE",
+    "dashboard.centersStaffNote":
+      "Pentru detalii despre centrul ales, contactează personalul.",
     "dashboard.profileTitle": "Profil",
     "dashboard.profileSubtitle": "Datele contului tău · date demonstrative.",
     "dashboard.memberSince": "membru din noiembrie 2026",
@@ -889,6 +916,17 @@ const messages = {
     "dashboard.changePasswordNote":
       "Prototip demonstrativ: parola nu se schimbă și nu se trimite nimic.",
     "dashboard.saveProfile": "Salvează",
+    "dashboard.groupSearch": "Grupe de sânge – Căutare",
+    "dashboard.yourGroup": "Grupa ta de sânge",
+    "dashboard.saveGroup": "Salvează",
+    "dashboard.resetGroupTitle": "Resetează grupa de sânge",
+    "dashboard.groupSearchNoMatch": "Nicio grupă nu corespunde căutării.",
+    "dashboard.phoneLabel": "Număr de telefon",
+    "dashboard.phoneUnavailable": "Nespecificat",
+    "dashboard.saveChanges": "Salvează modificările",
+    "dashboard.cancelChanges": "Anulează modificările",
+    "dashboard.profileDemoNote":
+      "Datele sunt fictive · folosite doar în această machetă.",
   },
 };
 

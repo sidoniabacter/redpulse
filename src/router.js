@@ -114,6 +114,11 @@ const router = createRouter({
     { path: "/admin-requests", component: AdminRequestsView },
     { path: "/admin-users", component: AdminUsersView },
     { path: "/admin-compatibility", component: AdminCompatibilityView },
+    {
+      path: "/admin/profile",
+      component: ProfileView,
+      props: { role: "admin" },
+    },
   ],
 });
 
@@ -149,9 +154,12 @@ const roleRoutes = {
 // Aceasta permite testarea vizuală a panourilor demonstrative fără autentificare, dar păstrează protecția pentru fluxurile reale de lucru.
 router.beforeEach((to) => {
   if (
-    ["/admin-requests", "/admin-users", "/admin-compatibility"].includes(
-      to.path,
-    ) &&
+    [
+      "/admin-requests",
+      "/admin-users",
+      "/admin-compatibility",
+      "/admin/profile",
+    ].includes(to.path) &&
     getAuth() !== "admin"
   ) {
     return "/admin-login";

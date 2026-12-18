@@ -1,8 +1,10 @@
 <script setup>
 // Pagina centrelor de donare (#/donor/centers), potrivită machetei
-// „Centre și hartă”. Centrele sunt date demonstrative fixe; căutarea
-// filtrează lista în browser, iar „Folosește locația mea” completează
-// orașul demonstrativ fără să solicite geolocația reală.
+// „Centre și hartă”: un substitut de hartă cu puncte pe stânga și
+// cardurile centrelor cu nota galbenă pe dreapta. Centrele sunt date
+// demonstrative fixe; căutarea filtrează lista în browser, iar
+// „Folosește locația mea” completează orașul demonstrativ fără să
+// solicite geolocația reală.
 import { computed, ref, watchEffect } from "vue";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
 import { clearAuth } from "../lib/app-config.js";
@@ -77,39 +79,64 @@ watchEffect(() => {
       </span>
     </form>
 
-    <div class="centers-list">
-      <article
-        v-for="center of visibleCenters"
-        :key="center.id"
-        class="center-card"
+    <div class="centers-layout">
+      <div
+        class="centers-map"
+        role="img"
+        :aria-label="t('dashboard.centersMapLabel')"
       >
-        <header class="center-card-heading">
-          <h2>{{ t(center.nameKey) }}</h2>
-          <p>
-            {{
-              t("dashboard.centerDistanceSchedule", {
-                distance: center.distance,
-                hours: center.hours,
-              })
-            }}
-          </p>
-        </header>
-        <button
-          type="button"
-          class="mockup-button"
-          :aria-expanded="String(expandedCenter === center.id)"
-          @click="toggleCenter(center.id)"
-        >
-          {{ t("dashboard.seeDetails") }}
-        </button>
-        <p v-if="expandedCenter === center.id" class="center-card-details">
-          {{ t(center.detailsKey) }}
-        </p>
-      </article>
+        <span class="centers-map-label">
+          {{ t("dashboard.centersMapLabel") }}
+        </span>
+        <span class="centers-map-pin pin-1"></span>
+        <span class="centers-map-pin pin-2"></span>
+        <span class="centers-map-pin pin-3"></span>
+        <span class="centers-map-pin pin-4"></span>
+      </div>
 
-      <p v-if="visibleCenters.length === 0" class="mockup-empty-state">
-        {{ t("dashboard.noCenters") }}
-      </p>
+      <div class="centers-side">
+        <div class="centers-list">
+          <article
+            v-for="center of visibleCenters"
+            :key="center.id"
+            class="center-card"
+          >
+            <header class="center-card-heading">
+              <h2>{{ t(center.nameKey) }}</h2>
+              <p>
+                {{
+                  t("dashboard.centerDistanceSchedule", {
+                    distance: center.distance,
+                    hours: center.hours,
+                  })
+                }}
+              </p>
+            </header>
+            <button
+              type="button"
+              class="mockup-button"
+              :aria-expanded="String(expandedCenter === center.id)"
+              @click="toggleCenter(center.id)"
+            >
+              {{ t("dashboard.seeDetails") }}
+            </button>
+            <p
+              v-if="expandedCenter === center.id"
+              class="center-card-details"
+            >
+              {{ t(center.detailsKey) }}
+            </p>
+          </article>
+
+          <p v-if="visibleCenters.length === 0" class="mockup-empty-state">
+            {{ t("dashboard.noCenters") }}
+          </p>
+        </div>
+
+        <p class="centers-staff-note">
+          {{ t("dashboard.centersStaffNote") }}
+        </p>
+      </div>
     </div>
   </AppDashboardShell>
 </template>

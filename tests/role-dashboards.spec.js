@@ -178,6 +178,125 @@ test("donor centers page filters by search and fills the city stub", async ({
   await expect(page.locator(".center-card-details").first()).toBeVisible();
 });
 
+// Verificări pentru pagina grupei de sânge a pacientului, potrivită
+// machetei: cardul mare roz, căutarea, salvarea și resetarea grupei.
+test("patient blood group page matches the mockup and resets a change", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "pacient");
+  });
+  await page.goto("/#/patient/blood-group");
+  await expect(
+    page.getByRole("heading", { name: "Blood group", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText("Your blood group")).toBeVisible();
+  await expect(page.locator(".pr-bg-value")).toHaveText("A+");
+
+  // Căutarea filtrează opțiunile selectului în modul de schimbare.
+  await page.getByRole("button", { name: "Edit blood group" }).click();
+  await page.getByLabel("Blood group search").fill("AB");
+  await expect(page.locator(".pr-bg-form select option")).toHaveCount(2);
+  await page.getByLabel("Blood group search").fill("zz");
+  await expect(
+    page.getByText("No group matches your search."),
+  ).toBeVisible();
+
+  // Salvarea unei grupe diferite actualizează cardul mare și oferă
+  // „Reset blood group”, care revine la grupa de la intrarea în pagină.
+  await page.getByLabel("Blood group search").fill("");
+  await page
+    .getByRole("combobox", { name: "Blood group", exact: true })
+    .selectOption("O+");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.locator(".pr-bg-value")).toHaveText("O+");
+  await expect(
+    page.getByRole("heading", { name: "Reset blood group" }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Reset", exact: true })
+    .click();
+  await expect(page.locator(".pr-bg-value")).toHaveText("A+");
+});
+
+// Verificări pentru pagina de profil a pacientului, potrivită machetei:
+// ordinea câmpurilor, telefonul demonstrativ și editarea cu salvare.
+test("patient profile page matches the mockup and saves edits", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "pacient");
+  });
+  await page.goto("/#/patient/profile");
+  await expect(
+    page.getByRole("heading", { name: "Profile", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText("Phone number")).toBeVisible();
+  await expect(page.getByText("Not available")).toBeVisible();
+  await expect(page.getByText(/The data is fictional/)).toBeVisible();
+
+  // Modul de editare: Salvează modificările aplică, Anulează le pierde.
+  await page.getByRole("button", { name: "Edit profile" }).click();
+  await page.getByLabel("Full name").fill("Andrei P.");
+  await page
+    .getByRole("button", { name: "Cancel changes" })
+    .click();
+  await expect(page.getByText("Andrei Popescu").first()).toBeVisible();
+
+  await page.getByRole("button", { name: "Edit profile" }).click();
+  await page.getByLabel("Full name").fill("Andrei P.");
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(page.getByText("Andrei P.").first()).toBeVisible();
+  await expect(page.locator(".profile-avatar")).toHaveText("AP");
+});
+
+// Verificări pentru pagina grupei de sânge a donatorului, potrivită
+// machetei: același card roz ca la pacient, cu salvare și resetare.
+test("donor blood group page matches the mockup and resets a change", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "donator");
+  });
+  await page.goto("/#/donor/blood-group");
+  await expect(
+    page.getByRole("heading", { name: "Blood group", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText("Your blood group")).toBeVisible();
+  await expect(page.locator(".pr-bg-value")).toHaveText("A+");
+
+  await page.getByRole("button", { name: "Edit blood group" }).click();
+  await page
+    .getByRole("combobox", { name: "Blood group", exact: true })
+    .selectOption("O+");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.locator(".pr-bg-value")).toHaveText("O+");
+  await page.getByRole("button", { name: "Reset", exact: true }).click();
+  await expect(page.locator(".pr-bg-value")).toHaveText("A+");
+});
+
+// Verificări pentru profilul donatorului, potrivit machetei: arată
+// rândul „Role” și fără telefonul pe care îl vede pacientul.
+test("donor profile page matches the mockup and hides the phone row", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "donator");
+  });
+  await page.goto("/#/donor/profile");
+  await expect(
+    page.getByRole("heading", { name: "Profile", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText("Role")).toBeVisible();
+  await expect(page.getByText("Donor", { exact: true })).toBeVisible();
+  await expect(page.getByText("Phone number")).toHaveCount(0);
+  await expect(page.getByText(/The data is fictional/)).toBeVisible();
+
+  await page.getByRole("button", { name: "Edit profile" }).click();
+  await page.getByRole("button", { name: "Cancel changes" }).click();
+  await expect(page.getByText("Andrei Popescu").first()).toBeVisible();
+});
+
 // Verificări pentru schimbarea limbii în dashboardurile donatorului și administratorului.
 test("dashboard language selector updates the whole mockup screen", async ({
   page,
@@ -547,7 +666,8 @@ test("admin compatibility matrix highlights the selected group", async ({
   await expect(page.locator(".compat-matrix thead th")).toHaveCount(9);
   await expect(page.getByText("Checkmark = can donate to")).toBeVisible();
 
-  // Selectarea A+ evidențiază rândul și coloana și arată rezumatul.
+  // Selectarea A+ evidențiază rândul și coloana, arată rezumatul și
+  // deschide cardul lateral din machetă.
   await page.locator(".compat-matrix tbody th", { hasText: "A+" }).click();
   await expect(page.getByText("Selected group: A+")).toBeVisible();
   await expect(
@@ -556,6 +676,11 @@ test("admin compatibility matrix highlights the selected group", async ({
   await expect(
     page.locator(".compat-matrix thead th.selected"),
   ).toHaveText("A+");
+  await expect(
+    page.getByText("Can donate to", { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText("A+, AB+")).toBeVisible();
+  await expect(page.getByText("O-, O+, A-, A+")).toBeVisible();
 
   await page.getByRole("button", { name: "Clear selection" }).click();
   await expect(page.getByText(/Selected group:/)).toHaveCount(0);
@@ -569,6 +694,27 @@ test("admin users and compatibility routes require an admin session", async ({
   await expect(page).toHaveURL(/#\/admin-login$/);
   await page.goto("/#/admin-compatibility");
   await expect(page).toHaveURL(/#\/admin-login$/);
+  await page.goto("/#/admin/profile");
+  await expect(page).toHaveURL(/#\/admin-login$/);
+});
+
+// Verificări pentru profilul administratorului, potrivit machetei:
+// rândul „Role” cu „Administrator” și fără telefonul pacientului.
+test("admin profile page matches the mockup and hides the phone row", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "admin");
+  });
+  await page.goto("/#/admin/profile");
+  await expect(
+    page.getByRole("heading", { name: "Profile", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText("Role")).toBeVisible();
+  await expect(page.getByText("Administrator", { exact: true })).toBeVisible();
+  await expect(page.getByText("Phone number")).toHaveCount(0);
+  await expect(page.getByText("admin@redpulse.test")).toBeVisible();
+  await expect(page.getByText(/The data is fictional/)).toBeVisible();
 });
 
 test("patient and donor mockups fit phone and desktop widths", async ({

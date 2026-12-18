@@ -478,6 +478,78 @@
   font-weight: 600;
 }
 
+/* Mockup layout: the matrix on the left, the selected-group detail card
+   on the right; the legend items rendered as small chips. */
+.compat-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(230px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.compat-chip {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid #7fae9d;
+  border-radius: 999px;
+  background: #eef6f2;
+  color: #4d6f61;
+  font-size: 0.78rem;
+}
+
+.compat-detail-card {
+  padding: 16px 18px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-surface, #fff);
+}
+
+.compat-detail-label {
+  margin: 0;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-muted);
+}
+
+.compat-detail-group {
+  margin: 4px 0 12px;
+  font-family: var(--font-display, inherit);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-brand-deep);
+}
+
+.compat-detail-facts {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.compat-detail-facts dt {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.compat-detail-facts dd {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--color-ink-muted);
+}
+
+.compat-detail-note {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-brand);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 900px) {
+  .compat-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 680px) {
   .admin-users-actions .mockup-button {
     width: 100%;
