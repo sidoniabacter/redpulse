@@ -22,13 +22,20 @@ TODO: one line per part: what it is responsible for.
   routes to the page components in src/views/ — IndexView (the landing at
   #/), LoginView (#/login), HomeView (#/home), AdminView (#/admin-login),
   AdminHomeView (#/admin-home), AdminRequestsView (#/admin-requests),
+  AdminUsersView (#/admin-users),
+  AdminCompatibilityView (#/admin-compatibility),
   SignupView (#/signup),
   SignupSuccessView (#/signup-success), RecoveryView (#/recovery),
   RecoverySentView (#/recovery-sent), DonorHomeView (#/donor),
   DonorDashboardView (#/donor/requests),
+  DonorRequestDetailsView (#/donor/requests/:id),
+  DonorCentersView (#/donor/centers),
   PatientRelativeHomeView (#/patient and #/relative),
-  PatientDashboardView (#/patient/requests), and
-  RelativeDashboardView (#/relative/requests). Patient and relative routes
+  PatientDashboardView (#/patient/requests),
+  PatientRequestCreateView (#/patient/requests/new and
+  #/relative/requests/new), NotificationsView, BloodGroupView, and
+  ProfileView at the matching /notifications, /blood-group, and /profile
+  routes for each role. Patient and relative routes
   share the same home overview and request-panel design.
   The layout follows the task-list reference project (main.js + router.js +
   App.vue shell, views/ for pages, components/ for reusable pieces)
@@ -44,10 +51,12 @@ TODO: one line per part: what it is responsible for.
   `src/lib/request-store.js` as reactive in-memory data.
 - **Shared logic**: src/lib/app-config.js – role labels and local/session
   storage helpers; src/lib/request-store.js – reactive demo requests and
-  in-memory actions; src/lib/demo-flow.js – the
-  sessionStorage handoff from the sign-up/recovery forms to their success
-  pages (display only; nothing is stored or sent); src/lib/language.js – the
-  shared Romanian/English messages and saved language preference
+  in-memory actions; src/lib/demo-account.js – the shared demo profile
+  (name, blood group, city) saved in localStorage; src/lib/demo-flow.js –
+  the sessionStorage handoff from the sign-up/recovery forms to their
+  success pages (display only; nothing is stored or sent);
+  src/lib/language.js – the shared Romanian/English messages and saved
+  language preference
 - **Scripts**: the routed Vue login views own login validation and role
   navigation; `js/` retains the earlier standalone demo scripts
 - **Tests**: tests/ directory – Playwright browser tests
@@ -76,8 +85,11 @@ TODO: who calls whom, and through what (HTTP, a function call, a queue, a file).
   #/relative. Their shared request panel is at the corresponding /requests
   route.
 - Admin sign-in opens the mockup-based Home dashboard at #/admin-home;
-  Requests opens the existing demo moderation panel at #/admin-requests.
-  The admin dashboard language selector uses the shared saved preference.
+  Requests opens the demo moderation panel at #/admin-requests (closing a
+  request asks for confirmation), Users opens #/admin-users (demo account
+  list with an actions panel), and Blood Groups opens #/admin-compatibility
+  (donor/recipient matrix). The admin dashboard language selector uses the
+  shared saved preference.
 - Each view imports its stylesheet; dashboard views share the responsive
   mockup shell and CSS
 - The landing page's language selector stores the choice in localStorage;

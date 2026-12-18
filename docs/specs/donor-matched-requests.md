@@ -28,7 +28,8 @@ in a responsive dashboard.
       filters without reloading; submitting the filter form applies them too.
 - [ ] Each request shows its blood group, hospital, patient initials, units,
       urgency or distance, and a "View request" action.
-- [ ] "View request" expands additional request details.
+- [ ] "View request" opens that request's full details screen at
+      `#/donor/requests/<id>` (see donor-request-details.md).
 - [ ] Closed requests are excluded. Open and Matched requests can appear,
       subject to the selected filters.
 - [ ] A request created by a relative carries a relative-created label.

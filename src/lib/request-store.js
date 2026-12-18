@@ -158,6 +158,18 @@ export function closeRequest(id) {
   }
 }
 
+// Acțiunea „Publică din nou”: readuce o cerere Închisă la starea Deschisă
+// și îi reîmprospătează momentul de activitate, ca să reapară în listele
+// de rol și la donatori.
+export function reopenRequest(id) {
+  const request = requests.value.find((item) => item.id === id);
+  if (request) {
+    request.status = "Open";
+    request.updatedAt = Date.now();
+    saveRequests();
+  }
+}
+
 // Aplică modificări arbitrare de câmpuri (dialogul de editare) și
 // actualizează updatedAt, ca cererea să revină sus în listele ordonate
 // după ultima activitate.

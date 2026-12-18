@@ -27,8 +27,10 @@ status, so the prototype shows the moderation view from the mockup.
       table shows only the requests with that status, without a reload.
 - [ ] When the selected filter has no requests, an empty-state message
       replaces the table.
-- [ ] When I click Close on a row, its status becomes Closed and it remains
-      in the table when the filter includes Closed.
+- [ ] When I click Close on a row, a confirmation dialog asks "Close
+      request #REQ-x?" with the three consequence lines from the mockup
+      (group and city, donor visibility, patient notification); only the
+      "Close request" button applies the change, "Cancel" keeps the status.
 - [ ] When I click Delete on a row, that request is removed from the shared
       list and from localStorage.
 - [ ] A counter line shows how many requests are currently displayed out of

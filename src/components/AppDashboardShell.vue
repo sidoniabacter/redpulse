@@ -53,13 +53,13 @@ const navItems = computed(() => {
       {
         key: "users",
         label: t("dashboard.users"),
-        href: null,
+        href: "/admin-users",
         icon: "bi-people",
       },
       {
         key: "blood-groups",
         label: t("dashboard.bloodGroups"),
-        href: null,
+        href: "/admin-compatibility",
         icon: "bi-droplet",
       },
     ];
@@ -82,14 +82,20 @@ const navItems = computed(() => {
       {
         key: "centers",
         label: t("dashboard.centers"),
-        href: "#nearby-centers",
+        href: "/donor/centers",
         icon: "bi-geo-alt",
       },
       {
         key: "notifications",
         label: t("dashboard.notifications"),
-        href: "#notifications",
+        href: "/donor/notifications",
         icon: "bi-bell",
+      },
+      {
+        key: "blood-groups",
+        label: t("dashboard.bloodGroups"),
+        href: "/donor/blood-group",
+        icon: "bi-droplet-half",
       },
     ];
   }
@@ -110,8 +116,14 @@ const navItems = computed(() => {
     {
       key: "notifications",
       label: t("dashboard.notifications"),
-      href: "#activity",
+      href: `${baseRoute.value}/notifications`,
       icon: "bi-bell",
+    },
+    {
+      key: "blood-groups",
+      label: t("dashboard.bloodGroups"),
+      href: `${baseRoute.value}/blood-group`,
+      icon: "bi-droplet-half",
     },
   ];
 });
@@ -255,7 +267,10 @@ watch(
             </RouterLink>
           </div>
           <template v-else>
-            <a :href="baseRoute" @click="handleNavigation($event, baseRoute)">
+            <a
+              :href="`${baseRoute}/profile`"
+              @click="handleNavigation($event, `${baseRoute}/profile`)"
+            >
               {{ t(`role.${role}`) }} · {{ t("dashboard.profile") }}
             </a>
             <RouterLink to="/login" @click="emit('sign-out')">

@@ -2,17 +2,17 @@
 // Pagina de cereri a pacientului/aparținătorului (#/patient/requests,
 // #/relative/requests): o listă cu toate cererile active, sortate după
 // ultima activitate, fiecare card cu propriile butoane Editează și
-// Închide, plus "Creează cerere" în antetul paginii. Cele două dialoguri
-// de mai jos (editare și creare) sunt formularele bilingve ale acestei
-// vizualizări; ele scriu prin stocul partajat de cereri, care se salvează
+// Închide, plus „Creează cerere” în antetul paginii, care duce la pagina
+// dedicată de creare (#/patient/requests/new, #/relative/requests/new).
+// Dialogul de mai jos (editare) este formularul bilingve al acestei
+// vizualizări; el scrie prin stocul partajat de cereri, care se salvează
 // în localStorage și hrănește paginile donatorului și ale adminului.
 import { computed, reactive, ref, watchEffect } from "vue";
+import { useRouter } from "vue-router";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
 import PatientRequestCard from "../components/PatientRequestCard.vue";
-import StatusBadge from "../components/StatusBadge.vue";
 import { clearAuth } from "../lib/app-config.js";
 import {
-  addRequest,
   closeRequest,
   isUrgentUnits,
   requestRecency,
@@ -28,15 +28,16 @@ const props = defineProps({
 });
 
 const { t } = useLanguage();
-// Id-ul cererii aflate în dialogul de editare, null când niciun dialog nu
-// este deschis.
+const router = useRouter();
+// Id-ul cererii aflate în dialogul de editare, null când dialogul este
+// închis.
 const editingId = ref(null);
-const creating = ref(false);
 const responseExpanded = ref(false);
 
 // Toate cererile active, cele mai recent activitate primele. Cererile
 // închise dispar din paginile pacientului și ale donatorului, dar rămân
-// vizibile adminului.
+// vizibile adminului. Ciornele (Draft) rămân aici, ca să poată fi
+// finalizaate din același loc.
 const visibleRequests = computed(() =>
   requests.value
     .filter((request) => request.status !== "Closed")
@@ -60,16 +61,9 @@ const editForm = reactive({
   hospital: "",
   units: 1,
 });
-const createForm = reactive({
-  patient: "",
-  bloodGroup: "A+",
-  hospital: "",
-  units: 1,
-});
 // Rezumate aproximative de afișat: o unitate înseamnă circa 450 ml de
 // sânge integral.
 const volume = computed(() => Number(editForm.units || 0) * 450);
-const createVolume = computed(() => Number(createForm.units || 0) * 450);
 
 // Actualizează titlul browserului când se schimbă limba selectată.
 watchEffect(() => {
@@ -109,34 +103,13 @@ function closeCurrentRequest(request) {
   closeRequest(request.id);
 }
 
-// Deschide dialogul gol "Creează cerere".
+// Deschide pagina dedicată de creare a cererii pentru rolul curent.
 function openCreator() {
-  creating.value = true;
-}
-
-// Creează cererea în stoc: Deschisă, marcată ca creată de acest rol
-// (ceea ce alimentează eticheta de aparținător în alte părți) și cu
-// marcajul "just now". Dialogul se resetează apoi pentru următoarea
-// înregistrare.
-function sendNewRequest() {
-  addRequest({
-    patient: createForm.patient.trim(),
-    bloodGroup: createForm.bloodGroup,
-    hospital: createForm.hospital.trim(),
-    units: Number(createForm.units),
-    status: "Open",
-    distanceKm: 5,
-    urgent: isUrgentUnits(createForm.units),
-    updated: "just now",
-    createdBy: props.role,
-  });
-  creating.value = false;
-  Object.assign(createForm, {
-    patient: "",
-    bloodGroup: "A+",
-    hospital: "",
-    units: 1,
-  });
+  router.push(
+    props.role === "apartinator"
+      ? "/relative/requests/new"
+      : "/patient/requests/new",
+  );
 }
 </script>
 
@@ -265,70 +238,6 @@ function sendNewRequest() {
           </button>
           <button type="submit" class="mockup-button primary">
             {{ t("dashboard.saveChanges") }}
-          </button>
-        </div>
-      </form>
-    </div>
-
-    <div
-      v-if="creating"
-      class="request-edit-overlay"
-      @click.self="creating = false"
-    >
-      <form
-        class="request-edit-dialog"
-        role="dialog"
-        aria-modal="true"
-        :aria-label="t('dashboard.createTitle')"
-        @submit.prevent="sendNewRequest"
-      >
-        <h2>{{ t("dashboard.createTitle") }}</h2>
-        <div class="request-edit-fields">
-          <label class="mockup-field">
-            {{ t("dashboard.patientName") }}
-            <input v-model.trim="createForm.patient" required />
-          </label>
-          <label class="mockup-field">
-            {{ t("dashboard.group") }}
-            <select v-model="createForm.bloodGroup">
-              <option>A+</option>
-              <option>A-</option>
-              <option>B+</option>
-              <option>B-</option>
-              <option>AB+</option>
-              <option>AB-</option>
-              <option>0+</option>
-              <option>0-</option>
-            </select>
-          </label>
-          <label class="mockup-field">
-            {{ t("dashboard.hospital") }}
-            <input v-model.trim="createForm.hospital" required />
-          </label>
-          <label class="mockup-field">
-            {{ t("dashboard.units") }}
-            <input
-              v-model.number="createForm.units"
-              type="number"
-              min="1"
-              max="10"
-              required
-            />
-          </label>
-          <p class="request-summary">
-            {{ createForm.units }} × 450 ml = {{ createVolume }} ml
-          </p>
-        </div>
-        <div class="request-edit-actions">
-          <button
-            type="button"
-            class="mockup-button"
-            @click="creating = false"
-          >
-            {{ t("dashboard.cancel") }}
-          </button>
-          <button type="submit" class="mockup-button primary">
-            {{ t("dashboard.sendRequest") }}
           </button>
         </div>
       </form>

@@ -6,7 +6,7 @@ import { computed, watchEffect } from "vue";
 import { RouterLink } from "vue-router";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
 import { clearAuth } from "../lib/app-config.js";
-import { requests } from "../lib/request-store.js";
+import { requests, reopenRequest } from "../lib/request-store.js";
 import { useLanguage } from "../lib/language.js";
 
 const props = defineProps({
@@ -42,6 +42,14 @@ const activeRequest = computed(() => {
   );
   return own[0] ?? requests.value.find((request) => request.id === 1) ?? null;
 });
+
+// Starea finală din machetă: cererea închisă arată progresul complet și
+// oferă acțiunea „Publică din nou”.
+function publishAgain() {
+  if (activeRequest.value) {
+    reopenRequest(activeRequest.value.id);
+  }
+}
 
 // Păstrează titlul browserului sincronizat cu titlul paginii pe rol.
 watchEffect(() => {
@@ -107,6 +115,26 @@ watchEffect(() => {
                   : t(`status.${activeRequest.status}`)
               }}
             </span>
+            <template v-if="activeRequest.status === 'Closed'">
+              <p class="request-progress-label">
+                {{ t("dashboard.progress") }}
+              </p>
+              <div class="request-progress">
+                <span>{{ t("dashboard.published") }}</span>
+                <span>{{ t("dashboard.seenBy", { count: 2 }) }}</span>
+                <span>{{ t("status.Closed") }}</span>
+              </div>
+              <p class="request-closed-note">
+                {{ t("dashboard.requestClosedByMe") }}
+              </p>
+              <button
+                type="button"
+                class="mockup-button"
+                @click="publishAgain"
+              >
+                {{ t("dashboard.publishAgain") }}
+              </button>
+            </template>
           </template>
           <p v-else class="dashboard-home-card-copy">
             {{ t("dashboard.noPatientRequest") }}

@@ -336,3 +336,156 @@
     width: 100%;
   }
 }
+
+/* Action confirmations in the admin panels (close request, delete
+   account): a visually separated block with a title and two buttons. */
+.admin-confirm {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--color-line);
+  border-left: 4px solid #c0392b;
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.admin-confirm p {
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.admin-confirm .admin-confirm-title {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.admin-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* Users page filter: search plus role, on one row. */
+.admin-users-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.admin-users-filter .table-counter {
+  margin-left: auto;
+}
+
+.admin-users-note {
+  margin: 0 0 12px;
+  color: var(--color-ink-muted);
+}
+
+/* Account actions panel: details, role change, suspend, delete with
+   confirmation. */
+.admin-users-panel {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 20px;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+
+.admin-users-panel-heading h2,
+.admin-users-panel-heading p {
+  margin: 0;
+}
+
+.admin-users-panel-heading p {
+  margin-top: 4px;
+  color: var(--color-ink-muted);
+}
+
+.admin-users-state {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.admin-users-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 16px;
+}
+
+/* Blood group compatibility matrix: square checkmark cells, the
+   selected group's row and column highlighted. */
+.compat-matrix-wrap {
+  overflow-x: auto;
+}
+
+.compat-matrix-caption {
+  margin: 0 0 10px;
+  color: var(--color-ink-muted);
+  font-size: 0.85rem;
+}
+
+.compat-matrix {
+  border-collapse: collapse;
+}
+
+.compat-matrix th,
+.compat-matrix td {
+  min-width: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-line);
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.compat-matrix thead th,
+.compat-matrix tbody th {
+  background: var(--color-paper);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.compat-matrix td {
+  cursor: pointer;
+}
+
+.compat-matrix .selected {
+  background: #fdeaea;
+  font-weight: 700;
+}
+
+.compat-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 12px 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.85rem;
+}
+
+.compat-selected {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 0;
+  font-weight: 600;
+}
+
+@media (max-width: 680px) {
+  .admin-users-actions .mockup-button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .admin-confirm-actions .mockup-button {
+    flex: 1;
+    min-height: 44px;
+  }
+}

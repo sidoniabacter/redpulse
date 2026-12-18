@@ -610,3 +610,28 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
 - Decision: Have `AppDashboardShell.vue` emit `sign-out` from its logout links and let the six parent views call `clearAuth`, while the links continue navigating to `/login`.
 - Why: This keeps authentication cleanup in the parent and gives the shared shell a meaningful event alongside its `role` prop, bringing the project to five components with both props and emits. The cost is maintaining the event contract and listener in each parent view.
 - Rejected: Calling `clearAuth` directly inside the shell, because it couples shared UI to authentication storage; adding an event with no real behavior just to meet the component count.
+
+## 2026-12-15: Mockup dashboard screens as demo-only routes
+
+- Decision: Implement the remaining Excalidraw mockup screens (patient
+  create-request page and closed state, donor request details and centers,
+  admin users and compatibility matrix, plus notifications, blood-group,
+  and profile screens) as Vue routes backed only by client-side demo data,
+  with a shared localStorage demo profile and a dedicated create-request
+  page instead of the previous create dialog.
+
+- Why: The mockups define full screens, and the project has no backend, so
+  routes with static or localStorage-backed demo data match the existing
+  dashboards and keep every screen reachable and testable in the browser.
+  The cost is that notifications, role/account changes, and donor responses
+  are page-local or browser-local only — nothing is persisted server-side,
+  and the four test accounts remain fake.
+
+- Rejected: Keeping the create dialog inside the requests list, because the
+  mockup shows a full create-request page with consent and draft actions;
+  persisting the new screens' state in localStorage, because only the
+  shared demo profile and requests need to survive reloads, and stale
+  demo notifications would contradict the "no backend" stance; disabling
+  the admin "Users" and "Blood Groups" nav items until real account
+  management exists, because the mockups include those screens and demo
+  data is the project's established pattern for them.

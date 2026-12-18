@@ -20,8 +20,16 @@ history.
   activity timestamps. Patient/relative and donor lists hide Closed requests;
   the admin list retains them as history.
 - Requests with at least two units are marked urgent. Patient/relative can
-  create, edit, and close requests; donors can filter and review them; admins
-  can filter, close, and delete them.
+  create (dedicated page with draft support), edit, and close requests; the
+  closed state on Home offers "Publish again". Donors can filter requests,
+  open a per-request details page with demo seen/interested actions, and
+  browse a donation-centers page. Admins can filter requests (closing asks
+  for confirmation), delete them, manage a demo user list with role change,
+  suspend, and confirmed deletion, and view the blood-group compatibility
+  matrix with group highlighting.
+- Notifications, blood-group selection, and profile screens exist for the
+  donor, patient, and relative roles with client-side demo data. The demo
+  profile (name, blood group, city) is stored in localStorage.
 - Demo authentication is client-side only. The selected role is saved in
   localStorage; the current demo-auth gate uses sessionStorage. This is not
   production authentication or a shared server-backed service.
@@ -31,9 +39,9 @@ history.
 
 ## Verification
 
-- Last recorded before this documentation update: production build and all
-  46 Playwright tests passed; `bin/check` was green with six existing
-  documentation warnings. This documentation update has not rerun those
+- Last recorded before this documentation update: production build, all 51
+  Playwright tests, and `bin/check` passed (green, with six existing
+  documentation warnings). This documentation update has not rerun those
   checks.
 
 ## Open questions

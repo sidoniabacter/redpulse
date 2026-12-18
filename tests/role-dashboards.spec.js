@@ -23,9 +23,11 @@ test("donor mockup filters matched requests and opens request details", async ({
   await expect(page.locator(".matched-request-card")).toHaveCount(2);
 
   await page.getByRole("button", { name: "View request" }).first().click();
+  await expect(page).toHaveURL(/#\/donor\/requests\/\d+$/);
   await expect(
-    page.locator(".matched-request-details").first(),
+    page.getByRole("heading", { name: "Request details" }),
   ).toBeVisible();
+  await page.goBack();
   await page.getByLabel("Blood group").selectOption("A+");
   await page.getByRole("button", { name: "Apply filters" }).click();
   await expect(page.locator(".matched-request-card")).toHaveCount(1);
@@ -111,6 +113,69 @@ test("donor Home previews activity and links to matched requests", async ({
 test("donor requests route requires a donor session", async ({ page }) => {
   await page.goto("/#/donor/requests");
   await expect(page).toHaveURL(/#\/login$/);
+});
+
+// Verificări pentru pagina de detalii a cererii donatorului: acțiunile
+// demonstrative și starea de cerere inexistentă.
+test("donor request details shows demo actions and a not-found state", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "donator");
+  });
+  await page.goto("/#/donor/requests");
+  await page.getByRole("button", { name: "View request" }).first().click();
+  await expect(
+    page.getByRole("heading", { name: "Request details" }),
+  ).toBeVisible();
+  await expect(page.getByText(/limited information/)).toBeVisible();
+
+  await page.getByRole("button", { name: "Mark as seen" }).click();
+  await expect(page.getByText("After viewing")).toBeVisible();
+  await expect(
+    page.getByText(/You have seen this request/),
+  ).toBeVisible();
+
+  await page.getByRole("button", { name: "I'm interested" }).click();
+  await expect(
+    page.getByText(/Your demo response was recorded/),
+  ).toBeVisible();
+
+  // O cerere inexistentă arată starea goală cu legătură înapoi.
+  await page.goto("/#/donor/requests/9999");
+  await expect(page.getByText(/no longer available|not found/i)).toBeVisible();
+  await page.getByRole("link", { name: "Back to matched requests" }).click();
+  await expect(page).toHaveURL(/#\/donor\/requests$/);
+});
+
+// Verificări pentru pagina centrelor de donare: filtrare și butonul de
+// locație demonstrativ.
+test("donor centers page filters by search and fills the city stub", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "donator");
+  });
+  await page.goto("/#/donor/centers");
+  await expect(
+    page.getByRole("heading", { name: "Donation centers" }),
+  ).toBeVisible();
+  await expect(page.locator(".center-card")).toHaveCount(2);
+
+  await page.getByLabel("City or postal code").fill("municipal");
+  await expect(page.locator(".center-card")).toHaveCount(1);
+
+  await page.getByLabel("City or postal code").fill("nowhere");
+  await expect(page.getByText("No centers match your search.")).toBeVisible();
+
+  await page.getByRole("button", { name: "Use my location" }).click();
+  await expect(page.getByLabel("City or postal code")).toHaveValue(
+    "Cluj-Napoca",
+  );
+  await expect(page.locator(".center-card")).toHaveCount(2);
+
+  await page.getByRole("button", { name: "See details" }).first().click();
+  await expect(page.locator(".center-card-details").first()).toBeVisible();
 });
 
 // Verificări pentru schimbarea limbii în dashboardurile donatorului și administratorului.
@@ -200,10 +265,13 @@ test("patient requests list shows the most recent request first", async ({
   await expect(cards.nth(1)).toContainText("Active request · 0-");
 
   await page.getByRole("button", { name: "Create request" }).click();
-  await page.getByLabel("Patient initials").fill("T.P.");
-  await page.getByLabel("Blood group").selectOption("B+");
-  await page.getByLabel("Hospital").fill("Spitalul Nou");
-  await page.getByRole("button", { name: "Send request" }).click();
+  await page.getByLabel("Required blood group").selectOption("B+");
+  await page.getByLabel("Hospital / medical center").fill("Spitalul Nou");
+  await page.getByLabel("Needed by").fill("2026-12-01");
+  await page
+    .getByLabel("I confirm I have consent to publish this request.")
+    .check();
+  await page.getByRole("button", { name: "Publish request" }).click();
   await expect(cards.first()).toContainText("Spitalul Nou");
 
   const oldestCard = page
@@ -353,9 +421,14 @@ test("admin Home matches the mockup and opens the requests panel", async ({
   await expect(
     page.locator(".mockup-sidebar nav a.active"),
   ).toHaveText("Dashboard");
+  // Toate cele patru elemente de navigare admin sunt legături reale:
+  // Utilizatori și Grupe de sânge duc la panourile lor noi.
+  await expect(
+    page.locator(".mockup-sidebar nav a"),
+  ).toHaveCount(4);
   await expect(
     page.locator(".mockup-sidebar .mockup-nav-disabled"),
-  ).toHaveCount(2);
+  ).toHaveCount(0);
 
   await page.setViewportSize({ width: 375, height: 812 });
   await expect(page.locator(".mockup-bottom-nav a.active")).toHaveText(
@@ -393,7 +466,109 @@ test("admin requests panel filters and closes requests", async ({ page }) => {
   await page.getByLabel("Filter by status").selectOption("Open");
   await expect(page.getByText("Showing 2 of 3 requests")).toBeVisible();
   await page.getByRole("button", { name: "Close" }).first().click();
+  await expect(
+    page.getByText(/Close request #REQ-\d+\?/),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Cancel" }).click();
+  await expect(page.getByText("Showing 2 of 3 requests")).toBeVisible();
+
+  await page.getByRole("button", { name: "Close" }).first().click();
+  await page
+    .getByRole("button", { name: "Close request", exact: true })
+    .click();
   await expect(page.getByText("Showing 1 of 3 requests")).toBeVisible();
+});
+
+// Verificări pentru panoul de utilizatori al adminului: filtrare, panoul
+// de acțiuni și ștergerea cu confirmare.
+test("admin users panel filters, changes roles and confirms deletion", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "admin");
+  });
+  await page.goto("/#/admin-users");
+  await expect(
+    page.getByRole("heading", { name: "Manage users" }),
+  ).toBeVisible();
+  await expect(page.locator(".request-table tbody tr")).toHaveCount(4);
+
+  await page.getByLabel("Search users").fill("a.m.");
+  await expect(page.locator(".request-table tbody tr")).toHaveCount(1);
+  await page.getByLabel("Search users").fill("");
+  await page
+    .getByRole("combobox", { name: "Role", exact: true })
+    .selectOption("pacient");
+  await expect(page.locator(".request-table tbody tr")).toHaveCount(1);
+  await page
+    .getByRole("combobox", { name: "Role", exact: true })
+    .selectOption("all");
+
+  // Panoul de acțiuni pentru primul cont și schimbarea rolului.
+  await page.getByRole("button", { name: "Actions" }).first().click();
+  await expect(page.getByText(/Account: /)).toBeVisible();
+  await page
+    .getByRole("combobox", { name: "Change role" })
+    .selectOption("apartinator");
+  await expect(
+    page.locator(".request-table tbody tr").first(),
+  ).toContainText("Relative");
+
+  // Suspendarea schimbă starea afișată în panou.
+  await page.getByRole("button", { name: "Suspend account" }).click();
+  await expect(page.getByText(/Account: Suspended/)).toBeVisible();
+
+  // Ștergerea cere confirmare; Anulează păstrează contul.
+  await page.getByRole("button", { name: "Delete account" }).click();
+  await expect(page.getByText(/Delete account U-\d+\?/)).toBeVisible();
+  await page.getByRole("button", { name: "Cancel", exact: true }).click();
+  await expect(page.locator(".request-table tbody tr")).toHaveCount(4);
+
+  await page.getByRole("button", { name: "Delete account" }).click();
+  await page.getByRole("button", { name: "Delete", exact: true }).click();
+  await expect(page.locator(".request-table tbody tr")).toHaveCount(3);
+  await expect(page.getByText(/was removed from this demo list/))
+    .toBeVisible();
+});
+
+// Verificări pentru matricea de compatibilitate: antete, legendă și
+// evidențierea grupei selectate.
+test("admin compatibility matrix highlights the selected group", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "admin");
+  });
+  await page.goto("/#/admin-compatibility");
+  await expect(
+    page.getByRole("heading", { name: "Blood group compatibility" }),
+  ).toBeVisible();
+  await expect(page.locator(".compat-matrix tbody tr")).toHaveCount(8);
+  await expect(page.locator(".compat-matrix thead th")).toHaveCount(9);
+  await expect(page.getByText("Checkmark = can donate to")).toBeVisible();
+
+  // Selectarea A+ evidențiază rândul și coloana și arată rezumatul.
+  await page.locator(".compat-matrix tbody th", { hasText: "A+" }).click();
+  await expect(page.getByText("Selected group: A+")).toBeVisible();
+  await expect(
+    page.locator(".compat-matrix tbody th.selected"),
+  ).toHaveText("A+");
+  await expect(
+    page.locator(".compat-matrix thead th.selected"),
+  ).toHaveText("A+");
+
+  await page.getByRole("button", { name: "Clear selection" }).click();
+  await expect(page.getByText(/Selected group:/)).toHaveCount(0);
+});
+
+// Verificări pentru protecția rutelor noi de admin.
+test("admin users and compatibility routes require an admin session", async ({
+  page,
+}) => {
+  await page.goto("/#/admin-users");
+  await expect(page).toHaveURL(/#\/admin-login$/);
+  await page.goto("/#/admin-compatibility");
+  await expect(page).toHaveURL(/#\/admin-login$/);
 });
 
 test("patient and donor mockups fit phone and desktop widths", async ({
@@ -478,12 +653,15 @@ test("patient creates a request that appears for donor and admin", async ({
   });
   await page.goto("/#/patient/requests");
   await page.getByRole("button", { name: "Create request" }).click();
-  await page.getByLabel("Patient initials").fill("Ion P.");
-  await page.getByLabel("Blood group").selectOption("0+");
-  await page.getByLabel("Hospital").fill("Spitalul Municipal");
-  await page.getByLabel("Units needed").fill("3");
+  await page.getByLabel("Required blood group").selectOption("0+");
+  await page.getByLabel("Hospital / medical center").fill("Spitalul Municipal");
+  await page.getByLabel("Number of units").fill("3");
+  await page.getByLabel("Needed by").fill("2026-12-01");
   await expect(page.getByText("3 × 450 ml = 1350 ml")).toBeVisible();
-  await page.getByRole("button", { name: "Send request" }).click();
+  await page
+    .getByLabel("I confirm I have consent to publish this request.")
+    .check();
+  await page.getByRole("button", { name: "Publish request" }).click();
   await expect(page.getByText("Active request · 0+")).toBeVisible();
   await expect(page.getByText("3 units needed · Urgent")).toBeVisible();
 
@@ -494,10 +672,10 @@ test("patient creates a request that appears for donor and admin", async ({
     sessionStorage.setItem("redpulse_auth", "donator");
   });
   await page.goto("/#/donor/requests");
-  await expect(page.getByText("Patient: Ion P.")).toBeVisible();
+  await expect(page.getByText("Patient: AP")).toBeVisible();
   await expect(
     page
-      .locator(".matched-request-card", { hasText: "Ion P." })
+      .locator(".matched-request-card", { hasText: "Patient: AP" })
       .locator(".urgency-badge"),
   ).toHaveText("Urgent");
 
@@ -505,7 +683,7 @@ test("patient creates a request that appears for donor and admin", async ({
     sessionStorage.setItem("redpulse_auth", "admin");
   });
   await page.goto("/#/admin-requests");
-  await expect(page.getByRole("cell", { name: "Ion P." })).toBeVisible();
+  await expect(page.getByRole("cell", { name: "AP" })).toBeVisible();
 
   await page.goto("/#/admin-home");
   await expect(page.locator(".admin-home-stat > strong")).toHaveText([
@@ -514,7 +692,7 @@ test("patient creates a request that appears for donor and admin", async ({
     "1",
     "4",
   ]);
-  await expect(page.getByText("Ion P. · 0+")).toBeVisible();
+  await expect(page.getByText("AP · 0+")).toBeVisible();
 });
 
 test("a one-unit request is not marked urgent", async ({ page }) => {
@@ -523,10 +701,14 @@ test("a one-unit request is not marked urgent", async ({ page }) => {
   });
   await page.goto("/#/patient/requests");
   await page.getByRole("button", { name: "Create request" }).click();
-  await page.getByLabel("Patient initials").fill("Ana M.");
-  await page.getByLabel("Blood group").selectOption("0+");
-  await page.getByLabel("Hospital").fill("Spitalul Municipal");
-  await page.getByRole("button", { name: "Send request" }).click();
+  await page.getByLabel("Required blood group").selectOption("0+");
+  await page.getByLabel("Hospital / medical center").fill("Spitalul Municipal");
+  await page.getByLabel("Number of units").fill("1");
+  await page.getByLabel("Needed by").fill("2026-12-01");
+  await page
+    .getByLabel("I confirm I have consent to publish this request.")
+    .check();
+  await page.getByRole("button", { name: "Publish request" }).click();
   await expect(page.getByText("Active request · 0+")).toBeVisible();
   const newCard = page
     .locator(".patient-request-card")
@@ -540,8 +722,9 @@ test("a one-unit request is not marked urgent", async ({ page }) => {
     sessionStorage.setItem("redpulse_auth", "donator");
   });
   await page.goto("/#/donor/requests");
-  const anaCard = page.locator(".matched-request-card", { hasText: "Ana M." });
-  await expect(anaCard.getByText("Patient: Ana M.")).toBeVisible();
+  const anaCard = page
+    .locator(".matched-request-card", { hasText: "Patient: AP" });
+  await expect(anaCard.getByText("Patient: AP")).toBeVisible();
   await expect(anaCard.locator(".urgency-badge")).toHaveCount(0);
   await expect(anaCard.locator(".distance-badge")).toBeVisible();
 });
@@ -554,17 +737,20 @@ test("a request created by a relative carries the relative tag", async ({
   });
   await page.goto("/#/relative/requests");
   await page.getByRole("button", { name: "Create request" }).click();
-  await page.getByLabel("Patient initials").fill("Elena R.");
-  await page.getByLabel("Blood group").selectOption("AB+");
-  await page.getByLabel("Hospital").fill("Spitalul Județean");
-  await page.getByRole("button", { name: "Send request" }).click();
+  await page.getByLabel("Required blood group").selectOption("AB+");
+  await page.getByLabel("Hospital / medical center").fill("Spitalul Județean");
+  await page.getByLabel("Needed by").fill("2026-12-01");
+  await page
+    .getByLabel("I confirm I have consent to publish this request.")
+    .check();
+  await page.getByRole("button", { name: "Publish request" }).click();
   await expect(page.getByText("Active request · AB+")).toBeVisible();
 
   await page.evaluate(() => {
     sessionStorage.setItem("redpulse_auth", "donator");
   });
   await page.goto("/#/donor/requests");
-  await expect(page.getByText("Patient: Elena R.")).toBeVisible();
+  await expect(page.getByText("Patient: AP")).toBeVisible();
   await expect(page.getByText("Created by a relative")).toBeVisible();
 
   await page.evaluate(() => {

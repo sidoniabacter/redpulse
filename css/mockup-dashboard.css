@@ -1161,3 +1161,471 @@
     padding-inline: 7px;
   }
 }
+
+/* Pagina de creare a cererii (pacient/aparținător). */
+
+.create-request-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.95fr);
+  align-items: start;
+  gap: 26px;
+}
+
+.create-request-form,
+.create-request-side-card,
+.blood-group-card,
+.profile-card,
+.notifications-item {
+  padding: 22px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.create-request-form h2,
+.create-request-side-card h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.create-request-privacy {
+  margin: 6px 0 18px;
+  color: var(--color-ink-muted);
+  font-size: 0.78rem;
+}
+
+.create-request-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.create-request-note {
+  margin: 12px 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.76rem;
+}
+
+.create-request-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 18px 0 0;
+  font-size: 0.82rem;
+}
+
+.create-request-consent input {
+  margin-top: 3px;
+}
+
+.create-request-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.create-request-side-card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.create-request-side-card p {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.create-request-side-note {
+  padding: 12px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--color-brand-light) 12%, white);
+  color: var(--color-brand-dark) !important;
+  font-size: 0.76rem;
+}
+
+/* Pagina de notificări. */
+
+.notifications-filter {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.notifications-list {
+  display: grid;
+  gap: 14px;
+}
+
+.notifications-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.notifications-item h2 {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.notifications-item p {
+  margin: 5px 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.78rem;
+}
+
+.notifications-item-read {
+  opacity: 0.75;
+}
+
+.notifications-empty-hint {
+  margin: 6px 0 0;
+  font-size: 0.76rem;
+}
+
+/* Pagina grupei de sânge. */
+
+.blood-group-card {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  max-width: 560px;
+}
+
+.blood-group-value {
+  margin: 6px 0;
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.blood-group-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.blood-group-details {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 0.8rem;
+}
+
+.blood-group-form .mockup-field {
+  width: 100%;
+}
+
+/* Pagina de profil. */
+
+.profile-card {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  max-width: 640px;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.profile-avatar {
+  display: grid;
+  width: 64px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-brand-light) 20%, white);
+  color: var(--color-brand-dark);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+}
+
+.profile-header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.profile-header p {
+  margin: 4px 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.78rem;
+}
+
+.profile-fields {
+  display: grid;
+  width: 100%;
+  gap: 12px;
+  margin: 0;
+}
+
+.profile-field {
+  display: grid;
+  grid-template-columns: minmax(120px, 180px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 9px;
+}
+
+.profile-field dt {
+  color: var(--color-ink-muted);
+  font-size: 0.78rem;
+}
+
+.profile-field dd {
+  margin: 0;
+  font-size: 0.86rem;
+}
+
+.profile-field input {
+  min-height: 34px;
+  width: 100%;
+  padding: 0 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 0.84rem;
+}
+
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.profile-note {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 0.76rem;
+}
+
+@media (max-width: 900px) {
+  .create-request-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .create-request-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .create-request-actions .mockup-button,
+  .blood-group-actions .mockup-button,
+  .profile-actions .mockup-button,
+  .notifications-filter .mockup-button,
+  .notifications-item .mockup-button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .notifications-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .profile-field {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+/* Detaliile cererii donatorului. */
+
+.request-details-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.95fr);
+  align-items: start;
+  gap: 26px;
+}
+
+.request-details-card,
+.request-details-side-card,
+.center-card {
+  padding: 22px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.request-details-card {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+
+.request-details-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+}
+
+.request-details-heading h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.request-details-heading p {
+  margin: 6px 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.78rem;
+}
+
+.request-details-fields {
+  display: grid;
+  width: 100%;
+  gap: 12px;
+  margin: 0;
+}
+
+.request-details-field {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 9px;
+  background: var(--color-paper);
+}
+
+.request-details-field dt {
+  color: var(--color-ink-muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.request-details-field dd {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.request-details-strong {
+  color: var(--color-ink);
+}
+
+.request-details-note {
+  margin: 0;
+  color: var(--color-brand-dark);
+  font-size: 0.78rem;
+}
+
+.request-details-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.request-details-side-card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.request-details-side-card h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.request-details-side-card p {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.request-details-state {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 12px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--color-brand-light) 12%, white);
+}
+
+.request-details-state-label {
+  color: var(--color-brand-dark) !important;
+  font-size: 0.66rem !important;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.request-details-state p {
+  color: var(--color-ink-muted);
+}
+
+/* Pagina centrelor de donare. */
+
+.centers-list {
+  display: grid;
+  gap: 16px;
+  max-width: 720px;
+}
+
+.center-card {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.center-card-heading h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.center-card-heading p {
+  margin: 5px 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.82rem;
+}
+
+.center-card-details {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--color-paper);
+  color: var(--color-ink-muted);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 900px) {
+  .request-details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .request-details-actions .mockup-button,
+  .center-card .mockup-button {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+/* Danger button variant, used by the admin confirmations. */
+.mockup-button.danger {
+  border-color: #c0392b;
+  color: #c0392b;
+}
+
+.mockup-button.danger:hover {
+  background: #fdecea;
+}

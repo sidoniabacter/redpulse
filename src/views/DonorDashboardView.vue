@@ -4,6 +4,7 @@
 // stocul partajat de cereri și nu arată niciodată cererile Închise —
 // acelea sunt istoric, doar pentru admin.
 import { computed, ref } from "vue";
+import { useRouter } from "vue-router";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
 import RequestCard from "../components/RequestCard.vue";
 import { clearAuth } from "../lib/app-config.js";
@@ -11,14 +12,13 @@ import { requests } from "../lib/request-store.js";
 import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
+const router = useRouter();
 // Selectorii din formular și valorile efectiv aplicate listei sunt ținuți
 // separat, ca lista să refiltreze doar când rulează "Aplică filtrele".
 const selectedGroup = ref("all");
 const selectedDistance = ref("any");
 const appliedGroup = ref("all");
 const appliedDistance = ref("any");
-// Id-ul cardului de cerere extins acum ("Vezi cererea"); unul singur odată.
-const expandedRequest = ref(null);
 const showAllCenters = ref(false);
 
 // Filtru live peste stoc: niciodată Închise, și corespunzătoare ambelor
@@ -31,7 +31,12 @@ const matchedRequests = computed(() =>
       appliedDistance.value === "any" ||
       request.distanceKm <= Number(appliedDistance.value);
 
-    return request.status !== "Closed" && matchesGroup && matchesDistance;
+    return (
+      request.status !== "Closed" &&
+      request.status !== "Draft" &&
+      matchesGroup &&
+      matchesDistance
+    );
   }),
 );
 // Numără cererile deschise pentru rezumatul de deasupra listei de potriviri.
@@ -41,19 +46,15 @@ const newRequestCount = computed(
 
 document.title = t("dashboard.donorTitle");
 
-// Copiază selectorii în valorile aplicate, refiltrând lista de carduri;
-// restrânge și orice cerere extinsă, ca lista să se redeschidă de la
-// început.
+// Copiază selectorii în valorile aplicate, refiltrând lista de carduri.
 function applyFilters() {
   appliedGroup.value = selectedGroup.value;
   appliedDistance.value = selectedDistance.value;
-  expandedRequest.value = null;
 }
 
-// "Vezi cererea" comută blocul de detalii din interiorul cardului; un nou
-// clic pe același card îl restrânge.
-function toggleRequest(id) {
-  expandedRequest.value = expandedRequest.value === id ? null : id;
+// "Vezi cererea" deschide pagina dedicată de detalii a cererii.
+function openRequest(id) {
+  router.push(`/donor/requests/${id}`);
 }
 </script>
 
@@ -102,19 +103,8 @@ function toggleRequest(id) {
             v-for="request of matchedRequests"
             :key="request.id"
             :request="request"
-            @view="toggleRequest"
+            @view="openRequest"
           >
-            <p
-              v-if="expandedRequest === request.id"
-              class="matched-request-details"
-            >
-              {{ request.hospital }} ·
-              {{
-                t("dashboard.distanceKm", {
-                  distance: request.distanceKm,
-                })
-              }}
-            </p>
           </RequestCard>
         </template>
         <p v-else class="mockup-empty-state">
