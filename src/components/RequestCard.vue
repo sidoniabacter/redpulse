@@ -1,15 +1,21 @@
 <script setup>
-// Un card de cerere potrivită pe pagina de cereri a donatorului. Pur de
-// prezentare: primește o cerere din stoc, îi arată câmpurile și transmite
-// clickul "Vezi cererea" părintelui prin evenimentul `view`.
+// Card de cerere potrivită pe pagina de cereri a donatorului. Afișează
+// detalii limitate ale cererii, compatibilitatea cu grupa donatorului și
+// avertismentul de expirare dacă termenul a trecut.
+import { computed } from "vue";
 import { useLanguage } from "../lib/language.js";
+import { isRequestExpired } from "../lib/request-store.js";
 
-defineProps({
+const props = defineProps({
   request: { type: Object, required: true },
+  donorGroup: { type: String, default: "" },
+  isCompatibleMatch: { type: Boolean, default: false },
 });
 
-const emit = defineEmits(["view"]); // Evenimentul este declanșat când utilizatorul dă click pe butonul "Vezi cererea".
-const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului în limba selectată.
+const emit = defineEmits(["view"]);
+const { t } = useLanguage();
+const expired = computed(() => isRequestExpired(props.request));
+const displayCity = computed(() => props.request.city || t("dashboard.city"));
 </script>
 
 <template>
@@ -18,8 +24,8 @@ const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului 
       <div>
         <h2>{{ t("dashboard.requestFor", { group: request.bloodGroup }) }}</h2>
         <p>
-          {{ request.hospital }} · {{ t("dashboard.city") }} ·
-          {{ request.updated }}
+          {{ request.hospital }} · {{ displayCity }} ·
+          {{ request.updated || "just now" }}
         </p>
       </div>
       <span v-if="request.urgent" class="urgency-badge">
@@ -32,9 +38,15 @@ const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului 
     <p v-if="request.createdBy === 'apartinator'" class="relative-tag">
       {{ t("dashboard.createdByRelative") }}
     </p>
+    <p v-if="isCompatibleMatch && donorGroup" class="compat-tag">
+      {{ t("dashboard.compatibleBadge", { group: donorGroup }) }}
+    </p>
     <p class="matched-request-summary">
       {{ t("dashboard.patient") }}: {{ request.patient }} ·
       {{ t("dashboard.unitsNeeded", { count: request.units }) }}
+    </p>
+    <p v-if="expired" class="request-expired-note">
+      {{ t("status.Expired") }} · {{ request.neededBy }}
     </p>
     <p class="matched-request-note">
       {{ request.note || t("dashboard.preliminaryMatch") }}

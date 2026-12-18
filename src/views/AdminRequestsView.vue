@@ -69,6 +69,7 @@ watchEffect(() => {
             <option value="All">{{ t("adminRequests.allStatuses") }}</option>
             <option value="Open">{{ t("status.Open") }}</option>
             <option value="Matched">{{ t("status.Matched") }}</option>
+            <option value="Fulfilled">{{ t("status.Fulfilled") }}</option>
             <option value="Closed">{{ t("status.Closed") }}</option>
           </select>
         </label>

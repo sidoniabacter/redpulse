@@ -1,32 +1,43 @@
 <script setup>
-// Pagina de cereri a donatorului (#/donor/requests): cardurile de cereri
-// potrivite plus cardul aproximativ al centrelor din apropiere. Citește
-// stocul partajat de cereri și nu arată niciodată cererile Închise —
-// acelea sunt istoric, doar pentru admin.
+// Pagina de cereri a donatorului (#/donor/requests): toate cele 8 grupe de
+// sânge, normalizare 0/O, filtrare opțională după compatibilitate ABO/Rh cu
+// grupa donatorului și cardul centrelor apropiate cu link real la director.
 import { computed, ref } from "vue";
-import { useRouter } from "vue-router";
+import { RouterLink, useRouter } from "vue-router";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
 import RequestCard from "../components/RequestCard.vue";
 import { clearAuth } from "../lib/app-config.js";
+import {
+  BLOOD_GROUPS,
+  canDonateTo,
+  isSameBloodGroup,
+} from "../lib/blood-compatibility.js";
+import { getProfileForRole } from "../lib/demo-account.js";
 import { requests } from "../lib/request-store.js";
 import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
 const router = useRouter();
-// Selectorii din formular și valorile efectiv aplicate listei sunt ținuți
-// separat, ca lista să refiltreze doar când rulează "Aplică filtrele".
+const donorProfile = getProfileForRole("donator");
+
 const selectedGroup = ref("all");
 const selectedDistance = ref("any");
+const compatibleOnly = ref(false);
 const appliedGroup = ref("all");
 const appliedDistance = ref("any");
+const appliedCompatibleOnly = ref(false);
 const showAllCenters = ref(false);
 
-// Filtru live peste stoc: niciodată Închise, și corespunzătoare ambelor
-// filtre aplicate (grupa de sânge și distanța maximă).
+const donorGroup = computed(() => donorProfile.value.bloodGroup);
+
 const matchedRequests = computed(() =>
   requests.value.filter((request) => {
     const matchesGroup =
-      appliedGroup.value === "all" || request.bloodGroup === appliedGroup.value;
+      appliedGroup.value === "all" ||
+      isSameBloodGroup(request.bloodGroup, appliedGroup.value);
+    const matchesCompatible =
+      !appliedCompatibleOnly.value ||
+      canDonateTo(donorGroup.value, request.bloodGroup);
     const matchesDistance =
       appliedDistance.value === "any" ||
       request.distanceKm <= Number(appliedDistance.value);
@@ -34,25 +45,26 @@ const matchedRequests = computed(() =>
     return (
       request.status !== "Closed" &&
       request.status !== "Draft" &&
+      request.status !== "Fulfilled" &&
       matchesGroup &&
+      matchesCompatible &&
       matchesDistance
     );
   }),
 );
-// Numără cererile deschise pentru rezumatul de deasupra listei de potriviri.
+
 const newRequestCount = computed(
   () => requests.value.filter((request) => request.status === "Open").length,
 );
 
 document.title = t("dashboard.donorTitle");
 
-// Copiază selectorii în valorile aplicate, refiltrând lista de carduri.
 function applyFilters() {
   appliedGroup.value = selectedGroup.value;
   appliedDistance.value = selectedDistance.value;
+  appliedCompatibleOnly.value = compatibleOnly.value;
 }
 
-// "Vezi cererea" deschide pagina dedicată de detalii a cererii.
 function openRequest(id) {
   router.push(`/donor/requests/${id}`);
 }
@@ -70,10 +82,9 @@ function openRequest(id) {
         {{ t("dashboard.group") }}
         <select v-model="selectedGroup" @change="applyFilters">
           <option value="all">{{ t("dashboard.allGroups") }}</option>
-          <option value="A+">A+</option>
-          <option value="A-">A-</option>
-          <option value="B+">B+</option>
-          <option value="0-">0-</option>
+          <option v-for="group of BLOOD_GROUPS" :key="group" :value="group">
+            {{ group }}
+          </option>
         </select>
       </label>
       <label class="mockup-field donor-filter-distance">
@@ -83,6 +94,14 @@ function openRequest(id) {
           <option value="5">5 km</option>
           <option value="10">10 km</option>
         </select>
+      </label>
+      <label class="donor-compat-toggle">
+        <input
+          v-model="compatibleOnly"
+          type="checkbox"
+          @change="applyFilters"
+        />
+        <span>{{ t("dashboard.compatibleOnly", { group: donorGroup }) }}</span>
       </label>
       <button class="mockup-button" type="submit">
         {{ t("dashboard.applyFilters") }}
@@ -103,6 +122,8 @@ function openRequest(id) {
             v-for="request of matchedRequests"
             :key="request.id"
             :request="request"
+            :donor-group="donorGroup"
+            :is-compatible-match="canDonateTo(donorGroup, request.bloodGroup)"
             @view="openRequest"
           >
           </RequestCard>
@@ -136,13 +157,18 @@ function openRequest(id) {
         <p v-if="showAllCenters" class="center-distance">
           {{ t("dashboard.secondCenter") }}
         </p>
-        <button
-          class="mockup-button"
-          type="button"
-          @click="showAllCenters = !showAllCenters"
-        >
-          {{ t("dashboard.viewCenters") }}
-        </button>
+        <div class="nearby-center-actions">
+          <button
+            class="mockup-button"
+            type="button"
+            @click="showAllCenters = !showAllCenters"
+          >
+            {{ t("dashboard.viewCenters") }}
+          </button>
+          <RouterLink class="mockup-button" to="/donor/centers">
+            {{ t("dashboard.openCentersDirectory") }}
+          </RouterLink>
+        </div>
       </section>
     </div>
   </AppDashboardShell>

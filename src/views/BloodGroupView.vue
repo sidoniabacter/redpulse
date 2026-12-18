@@ -1,16 +1,19 @@
 <script setup>
 // Pagina grupei de sânge pentru toate rolurile (#/donor/blood-group,
-// #/patient/blood-group, #/relative/blood-group), potrivită machetelor
-// „Vizualizare/Schimbare grupa de sange”: un card mare roz cu grupa,
-// un card de editare pe dreapta și căutarea „Grupe de sânge – Căutare”.
-// Grupa se salvează în contul demonstrativ din localStorage; nimic nu e
-// trimis. Macheta donatorului este identică cu cea a pacientului.
-import { computed, reactive, ref, watchEffect } from "vue";
+// #/patient/blood-group, #/relative/blood-group). Grupa este salvată pe
+// profilul rolului curent, cu căutare, resetare și informații orientative
+// de compatibilitate din tabelul comun.
+import { computed, reactive, ref, watch, watchEffect } from "vue";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
 import { clearAuth } from "../lib/app-config.js";
 import {
+  BLOOD_GROUPS,
+  getCompatibleDonors,
+  getCompatibleRecipients,
+} from "../lib/blood-compatibility.js";
+import {
   demoEmailForRole,
-  demoProfile,
+  getProfileForRole,
   updateDemoProfile,
 } from "../lib/demo-account.js";
 import { useLanguage } from "../lib/language.js";
@@ -21,29 +24,29 @@ const props = defineProps({
 });
 
 const { t } = useLanguage();
+const roleProfile = getProfileForRole(() => props.role);
 
-// Modul cardului de editare: „view”, „change” sau „reset” (după o
-// salvare care a schimbat grupa, cu oferta de revenire la cea veche).
 const mode = ref("view");
-// Nota „Vezi detalii” din cardul de editare.
 const detailsExpanded = ref(false);
-// Textul căutării; filtrează opțiunile selectului în modul de schimbare.
 const search = ref("");
-// Grupa de la intrarea în pagină; „Resetează” revine la ea.
-const originalGroup = demoProfile.value.bloodGroup;
+const originalGroup = ref(roleProfile.value.bloodGroup);
 
-// Bufferul selectului; se aplică în stoc doar la salvare.
+watch(
+  () => props.role,
+  () => {
+    mode.value = "view";
+    detailsExpanded.value = false;
+    originalGroup.value = roleProfile.value.bloodGroup;
+  },
+);
+
 const changeForm = reactive({
-  bloodGroup: demoProfile.value.bloodGroup,
+  bloodGroup: roleProfile.value.bloodGroup,
 });
 
-// Grupele disponibile, în ordinea din machetă.
-const bloodGroups = ["O-", "O+", "A-", "A+", "B-", "B+", "AB-", "AB+"];
+const bloodGroups = BLOOD_GROUPS;
+const demoEmail = computed(() => demoEmailForRole(props.role));
 
-// Adresa demonstrativă a rolului; doar afișată, niciodată trimisă.
-const demoEmail = demoEmailForRole(props.role);
-
-// Opțiunile selectului, filtrate live de câmpul de căutare.
 const visibleGroups = computed(() => {
   const query = search.value.trim().toLowerCase();
   if (!query) return bloodGroups;
@@ -52,39 +55,38 @@ const visibleGroups = computed(() => {
   );
 });
 
-// Grupa afișată în cardul mare: cea salvată în contul demonstrativ.
-const displayedGroup = computed(() => demoProfile.value.bloodGroup);
+const displayedGroup = computed(() => roleProfile.value.bloodGroup);
+const compatibleRecipients = computed(() =>
+  getCompatibleRecipients(displayedGroup.value).join(", "),
+);
+const compatibleDonors = computed(() =>
+  getCompatibleDonors(displayedGroup.value).join(", "),
+);
 
-// Macheta arată „Resetează” doar dacă grupa curentă diferă de cea
-// de la intrarea în pagină.
 const showReset = computed(
   () =>
     mode.value !== "change" &&
-    displayedGroup.value !== originalGroup,
+    displayedGroup.value !== originalGroup.value,
 );
 
 watchEffect(() => {
   document.title = t("title.bloodGroup");
 });
 
-// Deschide formularul de schimbare precompletat cu valoarea salvată.
 function openChange() {
-  changeForm.bloodGroup = demoProfile.value.bloodGroup;
+  changeForm.bloodGroup = roleProfile.value.bloodGroup;
   mode.value = "change";
 }
 
-// Salvează grupa aleasă în contul demonstrativ; dacă grupa s-a schimbat
-// față de cea originală, cardul oferă „Resetează”.
 function saveGroup() {
-  updateDemoProfile({ bloodGroup: changeForm.bloodGroup });
+  updateDemoProfile({ bloodGroup: changeForm.bloodGroup }, props.role);
   mode.value = "view";
   detailsExpanded.value = false;
 }
 
-// Revine la grupa de la intrarea în pagină, fără să mai întrebe.
 function resetGroup() {
-  updateDemoProfile({ bloodGroup: originalGroup });
-  changeForm.bloodGroup = originalGroup;
+  updateDemoProfile({ bloodGroup: originalGroup.value }, props.role);
+  changeForm.bloodGroup = originalGroup.value;
   mode.value = "view";
 }
 </script>
@@ -93,7 +95,7 @@ function resetGroup() {
   <AppDashboardShell :role="props.role" @sign-out="clearAuth">
     <header class="mockup-page-heading">
       <h1>{{ t("dashboard.bloodGroupTitle") }}</h1>
-      <p>{{ t("dashboard.bloodGroupSubtitle") }}</p>
+      <p>{{ t(`role.${props.role}`) }} · {{ t("dashboard.bloodGroupSubtitle") }}</p>
     </header>
 
     <form class="pr-bg-search" @submit.prevent>
@@ -162,9 +164,17 @@ function resetGroup() {
           >
             {{ t("dashboard.seeDetails") }}
           </button>
-          <p v-if="detailsExpanded" class="pr-bg-note">
-            {{ t("dashboard.groupDetailsNote") }}
-          </p>
+          <div v-if="detailsExpanded" class="pr-bg-note">
+            <p>
+              <strong>{{ t("adminCompat.canDonateLabel") }}:</strong>
+              {{ compatibleRecipients }}
+            </p>
+            <p>
+              <strong>{{ t("adminCompat.canReceiveLabel") }}:</strong>
+              {{ compatibleDonors }}
+            </p>
+            <p>{{ t("dashboard.groupDetailsNote") }}</p>
+          </div>
           <button
             type="button"
             class="mockup-button danger"

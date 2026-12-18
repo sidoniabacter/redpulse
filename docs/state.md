@@ -16,27 +16,28 @@ history.
   request routes where applicable. Patient and relative share Home and
   request-management implementations.
 - Demo requests are shared reactively in the browser and persisted in
-  localStorage. Created, edited, matched, and closed requests update their
-  activity timestamps. Patient/relative and donor lists hide Closed requests;
-  the admin list retains them as history.
-- Requests with at least two units are marked urgent. Patient/relative can
-  create (dedicated page with draft support), edit, and close requests; the
-  closed state on Home offers "Publish again". Donors can filter requests,
-  open a per-request details page with demo seen/interested actions, and
-  browse a donation-centers page. Admins can filter requests (closing asks
-  for confirmation), delete them, manage a demo user list with role change,
-  suspend, and confirmed deletion, and view the blood-group compatibility
-  matrix with group highlighting.
-- Notifications, blood-group selection, and profile screens exist for the
-  donor, patient, and relative roles with client-side demo data. The demo
-  profile (name, blood group, city) is stored in localStorage. Donor,
-  patient, relative, and admin share one blood-group component and one
-  profile component (donor and admin show a Role row instead of the phone
-  row), both matching the mockup pictures. The donor centers page shows a
-  demo map placeholder next to the center cards and a yellow staff note.
-  The admin compatibility matrix highlights the selected group and opens
-  a side detail card with "Can donate to" / "Can receive from"; the admin
-  has a profile route at #/admin/profile.
+  localStorage. Created, edited, published-draft, seen, matched/interested,
+  fulfilled, and closed requests update their activity timestamps and emit
+  role-scoped notifications persisted in localStorage. Patient/relative and
+  donor lists hide Closed and Fulfilled requests; the admin list retains
+  them as history.
+- Requests with at least two units or raised urgency are marked urgent.
+  Patient/relative can create (dedicated page with draft support), publish
+  drafts, edit (including city and needed-by date), mark fulfilled, and
+  close requests; the closed state on Home offers "Publish again".
+- Donors can filter requests across all 8 blood groups with `0`/`O`
+  normalization and optional ABO/Rh compatibility matching, mark requests as
+  seen/interested with persisted cross-role updates, complete an advisory
+  INTS/WHO eligibility self-check and donation cooldown tracker on Donor
+  Home, and browse structured donation centers with opt-in geolocation.
+- Admins can filter requests (including Fulfilled, with close confirmation),
+  delete them, manage a persisted demo user list with role change, suspend,
+  and confirmed deletion, and view the shared blood-group compatibility
+  matrix.
+- Notifications (role-scoped, with topbar unread badge and live search),
+  blood-group selection, and per-role isolated profile screens exist for
+  donor, patient, relative, and admin (with "Reset password" linking to
+  `#/recovery` and topbar Help dialog).
 - Demo authentication is client-side only. The selected role is saved in
   localStorage; the current demo-auth gate uses sessionStorage. This is not
   production authentication or a shared server-backed service.
@@ -46,10 +47,8 @@ history.
 
 ## Verification
 
-- Last recorded before this documentation update: production build, all 56
-  Playwright tests, and `bin/check` passed (green, with six existing
-  documentation warnings). This documentation update has not rerun those
-  checks.
+- Production build (`yarn build`), all 60 Playwright tests (`yarn test` in
+  Docker), and `bin/check` verified after final edits.
 
 ## Open questions
 

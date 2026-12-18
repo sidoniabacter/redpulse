@@ -1,61 +1,52 @@
 <script setup>
 // Pagina dedicată de creare a cererii (#/patient/requests/new,
-// #/relative/requests/new), potrivită machetei „Creează o cerere”.
-// Formularul bilingv scrie prin stocul partajat de cereri: „Publică
-// cererea” creează o cerere Deschisă, „Salvează ca ciornă” salvează o
-// ciornă (status Draft, ascunsă donatorilor). ambele readuc utilizatorul
-// la lista de cereri a rolului.
+// #/relative/requests/new). Folosește profilul rolului curent și respectă
+// atât pragul de unități (>= 2), cât și nivelul de urgență selectat.
 import { computed, reactive, watchEffect } from "vue";
 import { useRouter } from "vue-router";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
 import { clearAuth } from "../lib/app-config.js";
-import { demoProfile } from "../lib/demo-account.js";
+import { getProfileForRole } from "../lib/demo-account.js";
 import { addRequest, isUrgentUnits } from "../lib/request-store.js";
 import { useLanguage } from "../lib/language.js";
 
 const props = defineProps({
-  // "pacient" (implicit) sau "apartinator" — aparținătorii refolosesc
-  // această vizualizare.
   role: { type: String, default: "pacient" },
 });
 
 const { t } = useLanguage();
 const router = useRouter();
+const roleProfile = getProfileForRole(() => props.role);
 
 const baseRoute = computed(() =>
   props.role === "apartinator" ? "/relative" : "/patient",
 );
 const listRoute = computed(() => `${baseRoute.value}/requests`);
 
-// Inițialele pacientului derivă din contul demonstrativ; macheta nu are
-// un câmp separat pentru numele pacientului.
 const patientInitials = computed(() =>
-  demoProfile.value.name
+  roleProfile.value.name
     .split(" ")
+    .filter(Boolean)
     .map((part) => part.charAt(0).toUpperCase())
     .join(""),
 );
 
-// Buferele formularului; valorile implicite urmează machetei.
 const form = reactive({
   bloodGroup: "A+",
   units: 2,
   hospital: "",
-  city: "Cluj-Napoca",
+  city: roleProfile.value.city || "Cluj-Napoca",
   neededBy: "",
   urgency: "normal",
   consent: false,
 });
 
-// Rezumatul aproximativ de afișat: o unitate înseamnă circa 450 ml de
-// sânge integral.
 const volume = computed(() => Number(form.units || 0) * 450);
 
 watchEffect(() => {
   document.title = t("title.createRequest");
 });
 
-// Câmpurile cererii pentru stoc, comune ambelor acțiuni.
 function requestFields() {
   return {
     patient: patientInitials.value || "Pacient",
@@ -63,29 +54,25 @@ function requestFields() {
     hospital: form.hospital.trim() || "-",
     units: Number(form.units),
     distanceKm: 5,
-    city: form.city.trim(),
+    city: form.city.trim() || "Cluj-Napoca",
     neededBy: form.neededBy,
     urgencyLevel: form.urgency,
-    urgent: isUrgentUnits(form.units),
+    urgent: isUrgentUnits(form.units) || form.urgency === "high",
     updated: "just now",
     createdBy: props.role,
   };
 }
 
-// Publică cererea: Deschisă, cu consimțământ bifat, apoi înapoi la listă.
 function publishRequest() {
   addRequest({ ...requestFields(), status: "Open" });
   router.push(listRoute.value);
 }
 
-// Salvează ciorna: nu cere consimțământ; cererile Draft rămân în listele
-// rolului și la admin, dar sunt ascunse donatorilor.
 function saveDraft() {
   addRequest({ ...requestFields(), status: "Draft" });
   router.push(listRoute.value);
 }
 
-// Renunță fără să salveze nimic.
 function cancel() {
   router.push(listRoute.value);
 }

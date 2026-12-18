@@ -1,28 +1,20 @@
 import { ref } from "vue";
+import { pushNotification } from "./notification-store.js";
 
-// Stoc reactiv pentru cererile de sânge, partajat de fiecare panou (donator,
-// pacient, aparținător, administrator) prin aceeași instanță de modul Vue.
-// Toate mutațiile sunt salvate în localStorage sub REQUESTS_STORAGE_KEY, ca
-// starea demonstrativă să supraviețuiască unei reîncărcări a paginii;
-// datele salvate înlocuiesc setul demonstrativ la încărcare. Acesta este un
-// stoc demonstrativ local, în browser: cererile nu sunt partajate între
-// vizitatori sau dispozitive (ar fi nevoie de un server).
+// Shared reactive blood-request store persisted in localStorage.
+// Mutations (create, edit, publish draft, seen, interested/match, fulfill,
+// close, reopen, delete) sync across Donor, Patient, Relative, and Admin
+// dashboards and emit role-scoped notifications.
 
 const REQUESTS_STORAGE_KEY = "redpulse_requests";
 
-// O cerere care are nevoie de cel puțin atâtea unități este urgentă.
+// Requests needing at least two units are automatically urgent.
 export const URGENT_UNITS_THRESHOLD = 2;
 
-// Adevărat când numărul de unități al cererii atinge pragul de urgență;
-// folosit la creare și la fiecare editare, ca insigna de urgență să
-// urmărească unitățile.
 export function isUrgentUnits(units) {
   return Number(units) >= URGENT_UNITS_THRESHOLD;
 }
 
-// Momentele de timp ale setului demonstrativ sunt relative la încărcarea
-// paginii, ca ordinea inițială a listei să corespundă etichetelor
-// „updated" („2 hours ago", „yesterday").
 const seedBaseTime = Date.now();
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
@@ -35,11 +27,17 @@ const demoRequests = [
     patient: "A.M.",
     bloodGroup: "A+",
     hospital: "Spitalul Județean",
+    city: "Cluj-Napoca",
     units: 2,
     status: "Open",
     distanceKm: 3.2,
     urgent: true,
     updated: "2 hours ago",
+    neededBy: "2026-12-28",
+    seenCount: 2,
+    donorSeen: false,
+    donorInterested: false,
+    responses: [],
   },
   {
     id: 2,
@@ -48,12 +46,18 @@ const demoRequests = [
     patient: "M.D.",
     bloodGroup: "0-",
     hospital: "Spitalul Municipal",
+    city: "Cluj-Napoca",
     units: 1,
     status: "Open",
     distanceKm: 8,
     urgent: false,
     updated: "yesterday",
+    neededBy: "2026-12-30",
     note: "A similar request was already marked as seen.",
+    seenCount: 1,
+    donorSeen: false,
+    donorInterested: false,
+    responses: [],
   },
   {
     id: 3,
@@ -62,48 +66,55 @@ const demoRequests = [
     patient: "Elena Dumitru",
     bloodGroup: "B+",
     hospital: "Spitalul Județean",
+    city: "Cluj-Napoca",
     units: 1,
     status: "Closed",
+    seenCount: 2,
+    donorSeen: false,
+    donorInterested: false,
+    responses: [],
   },
 ];
 
-// Citește lista salvată din localStorage; revine la setul demonstrativ
-// când nimic nu este salvat, datele sunt incorecte sau stocarea nu este
-// disponibilă.
 function loadRequests() {
   try {
     const saved = window.localStorage.getItem(REQUESTS_STORAGE_KEY);
     if (!saved) {
-      return demoRequests;
+      return demoRequests.map((item) => ({ ...item, responses: [] }));
     }
     const parsed = JSON.parse(saved);
-    return Array.isArray(parsed) ? parsed : demoRequests;
+    return Array.isArray(parsed)
+      ? parsed
+      : demoRequests.map((item) => ({ ...item, responses: [] }));
   } catch (error) {
     console.error("Could not read the saved requests.", error);
-    return demoRequests;
+    return demoRequests.map((item) => ({ ...item, responses: [] }));
   }
 }
 
-// Lista unică reactivă a cererilor. Fiecare panou importă acest ref, deci
-// o mutație aici se reflectă peste tot în aceeași sesiune.
 export const requests = ref(loadRequests());
 
-// Timpul ultimei activități, folosit pentru sortarea cererilor de la cele
-// mai noi. Cererile stocate înainte de introducerea momentelor de timp
-// revin la 0 și păstrează ordinea după id.
 export function requestRecency(request) {
   return request.updatedAt ?? request.createdAt ?? 0;
 }
 
-// Id-ul pe care îl primește următoarea cerere creată; derivat din lista
-// încărcată, ca id-urile să crească și între reîncărcări, fără să se
-// suprapună cu id-urile din setul demonstrativ.
+/**
+ * Returns true if an active request's neededBy date is strictly before today.
+ */
+export function isRequestExpired(request) {
+  if (!request?.neededBy) return false;
+  if (request.status === "Closed" || request.status === "Fulfilled") {
+    return false;
+  }
+  const target = new Date(`${request.neededBy}T23:59:59`);
+  if (Number.isNaN(target.getTime())) return false;
+  return target.getTime() < Date.now();
+}
+
 let nextRequestId =
   requests.value.reduce((max, request) => Math.max(max, request.id || 0), 0) +
   1;
 
-// Scrie lista curentă înapoi în localStorage; o scriere eșuată lasă starea
-// din memorie intactă și doar consemnează eroarea.
 function saveRequests() {
   try {
     window.localStorage.setItem(
@@ -115,52 +126,184 @@ function saveRequests() {
   }
 }
 
-// Creează o cerere la începutul listei (cele mai noi primele) și pune
-// ambele momente de timp; apelanții trimit câmpurile completate de
-// utilizator prin `request`.
+function ownerTargets(request) {
+  if (request.createdBy === "apartinator") return ["apartinator"];
+  if (request.createdBy === "pacient") return ["pacient"];
+  return ["pacient", "apartinator"];
+}
+
 export function addRequest(request) {
   const timestamp = Date.now();
-  requests.value.unshift({
+  const entry = {
     id: nextRequestId++,
     createdAt: timestamp,
     updatedAt: timestamp,
+    seenCount: 0,
+    donorSeen: false,
+    donorInterested: false,
+    responses: [],
     ...request,
-  });
+    urgent:
+      request.urgent ??
+      (isUrgentUnits(request.units) || request.urgencyLevel === "high"),
+  };
+  requests.value.unshift(entry);
   saveRequests();
+
+  if (entry.status === "Open") {
+    pushNotification({
+      targetRole: ["donator", "admin"],
+      titleKey: "dashboard.notifDonorNewTitle",
+      detailKey: "dashboard.notifDonorNewDetail",
+      detailParams: { group: entry.bloodGroup, hospital: entry.hospital },
+      route: `/donor/requests/${entry.id}`,
+    });
+  }
 }
 
-// Elimină o cerere de peste tot (cardurile donatorului, lista pacientului,
-// tabelul de administrare).
+export function publishDraft(id) {
+  const request = requests.value.find((item) => item.id === id);
+  if (request && request.status === "Draft") {
+    request.status = "Open";
+    request.updatedAt = Date.now();
+    request.updated = "just now";
+    saveRequests();
+    pushNotification({
+      targetRole: ["donator", "admin"],
+      titleKey: "dashboard.notifDonorNewTitle",
+      detailKey: "dashboard.notifDonorNewDetail",
+      detailParams: { group: request.bloodGroup, hospital: request.hospital },
+      route: `/donor/requests/${request.id}`,
+    });
+  }
+}
+
 export function removeRequest(id) {
   requests.value = requests.value.filter((request) => request.id !== id);
   saveRequests();
 }
 
-// Acțiunea donatorului: marchează cererea ca Potrivită.
-export function acceptRequest(id) {
+export function markRequestSeen(id) {
   const request = requests.value.find((item) => item.id === id);
-  if (request) {
-    request.status = "Matched";
-    request.updatedAt = Date.now();
+  if (!request) return;
+  if (!request.donorSeen) {
+    request.donorSeen = true;
+    request.seenCount = (request.seenCount ?? 0) + 1;
     saveRequests();
+    pushNotification({
+      targetRole: ownerTargets(request),
+      titleKey: "dashboard.notifSeenTitle",
+      detailKey: "dashboard.notifDynamicDetail",
+      detailParams: {
+        group: request.bloodGroup,
+        hospital: request.hospital,
+      },
+      route: "/patient/requests",
+    });
   }
 }
 
-// Acțiunea pacientului/aparținătorului: marchează cererea ca Închisă.
-// Cererile închise rămân în stoc pentru ca administratorul să le păstreze
-// ca istoric; paginile de rol le filtrează.
+export function acceptRequest(id, donorInfo = {}) {
+  const request = requests.value.find((item) => item.id === id);
+  if (!request) return;
+
+  if (!request.donorSeen) {
+    request.donorSeen = true;
+    request.seenCount = (request.seenCount ?? 0) + 1;
+  }
+
+  const alreadyInterested = Boolean(request.donorInterested);
+  request.donorInterested = true;
+  if (request.status === "Open") {
+    request.status = "Matched";
+  }
+  if (!Array.isArray(request.responses)) {
+    request.responses = [];
+  }
+  if (!alreadyInterested) {
+    request.responses.unshift({
+      id: Date.now(),
+      bloodGroup: donorInfo.bloodGroup || request.bloodGroup,
+      city: donorInfo.city || request.city || "Cluj-Napoca",
+      createdAt: Date.now(),
+    });
+  }
+  request.updatedAt = Date.now();
+  request.updated = "just now";
+  saveRequests();
+
+  if (!alreadyInterested) {
+    pushNotification({
+      targetRole: ownerTargets(request),
+      titleKey: "dashboard.notifInterestTitle",
+      detailKey: "dashboard.notifDynamicDetail",
+      detailParams: {
+        group: request.bloodGroup,
+        hospital: request.hospital,
+      },
+      route: "/patient/requests",
+    });
+    pushNotification({
+      targetRole: "admin",
+      titleKey: "dashboard.notifAdminMatchedTitle",
+      detailKey: "dashboard.notifDynamicDetail",
+      detailParams: {
+        group: request.bloodGroup,
+        hospital: request.hospital,
+      },
+      route: "/admin-requests",
+    });
+    pushNotification({
+      targetRole: "donator",
+      titleKey: "dashboard.notifDonorResponseSavedTitle",
+      detailKey: "dashboard.notifDynamicDetail",
+      detailParams: {
+        group: request.bloodGroup,
+        hospital: request.hospital,
+      },
+      route: `/donor/requests/${request.id}`,
+    });
+  }
+}
+
+export function fulfillRequest(id) {
+  const request = requests.value.find((item) => item.id === id);
+  if (request) {
+    request.status = "Fulfilled";
+    request.updatedAt = Date.now();
+    saveRequests();
+    pushNotification({
+      targetRole: [...ownerTargets(request), "admin"],
+      titleKey: "dashboard.notifFulfilledTitle",
+      detailKey: "dashboard.notifDynamicDetail",
+      detailParams: {
+        group: request.bloodGroup,
+        hospital: request.hospital,
+      },
+      route: "/admin-requests",
+    });
+  }
+}
+
 export function closeRequest(id) {
   const request = requests.value.find((item) => item.id === id);
   if (request) {
     request.status = "Closed";
     request.updatedAt = Date.now();
     saveRequests();
+    pushNotification({
+      targetRole: ownerTargets(request),
+      titleKey: "dashboard.notifClosedTitle",
+      detailKey: "dashboard.notifDynamicDetail",
+      detailParams: {
+        group: request.bloodGroup,
+        hospital: request.hospital,
+      },
+      route: "/patient/requests",
+    });
   }
 }
 
-// Acțiunea „Publică din nou”: readuce o cerere Închisă la starea Deschisă
-// și îi reîmprospătează momentul de activitate, ca să reapară în listele
-// de rol și la donatori.
 export function reopenRequest(id) {
   const request = requests.value.find((item) => item.id === id);
   if (request) {
@@ -170,9 +313,6 @@ export function reopenRequest(id) {
   }
 }
 
-// Aplică modificări arbitrare de câmpuri (dialogul de editare) și
-// actualizează updatedAt, ca cererea să revină sus în listele ordonate
-// după ultima activitate.
 export function updateRequest(id, changes) {
   const request = requests.value.find((item) => item.id === id);
   if (request) {

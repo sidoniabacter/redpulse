@@ -1,7 +1,7 @@
 <script setup>
 // Rezumatul Acasă partajat pentru rolurile pacient (#/patient) și
-// aparținător (#/relative) — același aranjament, text și legături pe rol.
-// Arată starea live a cererii curente, din stoc.
+// aparținător (#/relative): afișează starea live, numărul real de
+// vizualizări și legături directe către cereri și notificări.
 import { computed, watchEffect } from "vue";
 import { RouterLink } from "vue-router";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
@@ -10,14 +10,18 @@ import { requests, reopenRequest } from "../lib/request-store.js";
 import { useLanguage } from "../lib/language.js";
 
 const props = defineProps({
-  // "pacient" sau "apartinator"; alege textul și ruta cererilor.
   role: { type: String, required: true },
 });
 
 const { t } = useLanguage();
-// Alege ruta și textul localizat al paginii Acasă pentru rolul curent.
+
 const requestRoute = computed(() =>
   props.role === "apartinator" ? "/relative/requests" : "/patient/requests",
+);
+const notificationsRoute = computed(() =>
+  props.role === "apartinator"
+    ? "/relative/notifications"
+    : "/patient/notifications",
 );
 const homeTitle = computed(() =>
   t(
@@ -33,9 +37,7 @@ const homeIntro = computed(() =>
       : "dashboard.patientHomeIntro",
   ),
 );
-// Cererea afișată pe cardul Acasă: cea mai nouă creată de acest rol;
-// revine la cererea din setul demonstrativ (id 1), ca pagina să aibă
-// conținut înainte ca acest browser să fi creat ceva.
+
 const activeRequest = computed(() => {
   const own = requests.value.filter(
     (request) => request.createdBy === props.role,
@@ -43,15 +45,14 @@ const activeRequest = computed(() => {
   return own[0] ?? requests.value.find((request) => request.id === 1) ?? null;
 });
 
-// Starea finală din machetă: cererea închisă arată progresul complet și
-// oferă acțiunea „Publică din nou”.
+const activeSeenCount = computed(() => activeRequest.value?.seenCount ?? 2);
+
 function publishAgain() {
   if (activeRequest.value) {
     reopenRequest(activeRequest.value.id);
   }
 }
 
-// Păstrează titlul browserului sincronizat cu titlul paginii pe rol.
 watchEffect(() => {
   document.title = `${homeTitle.value} | RedPulse`;
 });
@@ -100,7 +101,7 @@ watchEffect(() => {
             </h2>
             <p class="patient-home-request-location">
               {{ activeRequest.hospital }} ·
-              {{ t("dashboard.createdToday") }}
+              {{ activeRequest.city || t("dashboard.createdToday") }}
             </p>
             <p class="patient-home-request-summary">
               {{ t("dashboard.unitsNeeded", { count: activeRequest.units }) }}
@@ -121,7 +122,7 @@ watchEffect(() => {
               </p>
               <div class="request-progress">
                 <span>{{ t("dashboard.published") }}</span>
-                <span>{{ t("dashboard.seenBy", { count: 2 }) }}</span>
+                <span>{{ t("dashboard.seenBy", { count: activeSeenCount }) }}</span>
                 <span>{{ t("status.Closed") }}</span>
               </div>
               <p class="request-closed-note">
@@ -171,8 +172,8 @@ watchEffect(() => {
           <p class="patient-home-activity-time">
             {{ t("dashboard.activityAbout") }}
           </p>
-          <RouterLink class="mockup-button" :to="requestRoute">
-            {{ t("dashboard.viewMyRequest") }}
+          <RouterLink class="mockup-button" :to="notificationsRoute">
+            {{ t("dashboard.notifications") }}
           </RouterLink>
         </section>
       </div>

@@ -1,16 +1,23 @@
 <script setup>
-// Un card din lista de cereri a pacientului/aparținătorului. Pur de
-// prezentare: arată starea, unitățile și progresul unei cereri și
-// transmite clicurile Editează/Închide vizualizării care îl deține;
-// aceasta deschide dialogul sau închide cererea în stoc.
+// Un card din lista de cereri a pacientului/aparținătorului. Arată starea,
+// unitățile, vizualizările reale și acțiunile de publicare/editare/îndeplinire/închidere.
+import { computed } from "vue";
 import { useLanguage } from "../lib/language.js";
+import { isRequestExpired } from "../lib/request-store.js";
 
-defineProps({
+const props = defineProps({
   request: { type: Object, required: true },
 });
 
-const emit = defineEmits(["edit", "close"]); // Evenimentele sunt declanșate când utilizatorul dă click pe butoanele "Editează" sau "Închide".
-const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului în limba selectată.
+const emit = defineEmits(["edit", "close", "publish", "fulfill"]);
+const { t } = useLanguage();
+const expired = computed(() => isRequestExpired(props.request));
+const seenCount = computed(() => props.request.seenCount ?? 0);
+const locationSubtitle = computed(() =>
+  props.request.city
+    ? `${props.request.hospital} · ${props.request.city}`
+    : `${props.request.hospital} · ${t("dashboard.createdToday")}`,
+);
 </script>
 
 <template>
@@ -23,13 +30,10 @@ const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului 
               ? t("dashboard.requestActive", {
                   group: request.bloodGroup,
                 })
-              : t(`status.${request.status}`)
+              : `${t(`status.${request.status}`)} · ${request.bloodGroup}`
           }}
         </h2>
-        <p>
-          {{ request.hospital }} ·
-          {{ t("dashboard.createdToday") }}
-        </p>
+        <p>{{ locationSubtitle }}</p>
       </div>
       <span class="request-status-badge">
         {{
@@ -45,22 +49,42 @@ const { t } = useLanguage(); // Funcția de traducere pentru afișarea textului 
       <template v-if="request.urgent"> · {{ t("dashboard.urgent") }} </template>
     </p>
 
+    <p v-if="expired" class="request-expired-note">
+      {{ t("dashboard.expiredHint", { date: request.neededBy }) }}
+    </p>
+
     <p class="request-progress-label">
       {{ t("dashboard.progress") }}
     </p>
     <div class="request-progress">
       <span>{{ t("dashboard.published") }}</span>
-      <span>{{ t("dashboard.seenBy", { count: 2 }) }}</span>
+      <span>{{ t("dashboard.seenBy", { count: seenCount }) }}</span>
       <span>{{ t("dashboard.responses") }}</span>
     </div>
 
     <div class="patient-actions">
+      <button
+        v-if="request.status === 'Draft'"
+        type="button"
+        class="mockup-button primary"
+        @click="emit('publish', request)"
+      >
+        {{ t("dashboard.publishDraft") }}
+      </button>
       <button
         type="button"
         class="mockup-button"
         @click="emit('edit', request)"
       >
         {{ t("dashboard.editRequest") }}
+      </button>
+      <button
+        v-if="request.status === 'Matched'"
+        type="button"
+        class="mockup-button"
+        @click="emit('fulfill', request)"
+      >
+        {{ t("dashboard.markFulfilled") }}
       </button>
       <button
         type="button"

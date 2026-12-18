@@ -1,57 +1,70 @@
 <script setup>
-// Pagina centrelor de donare (#/donor/centers), potrivită machetei
-// „Centre și hartă”: un substitut de hartă cu puncte pe stânga și
-// cardurile centrelor cu nota galbenă pe dreapta. Centrele sunt date
-// demonstrative fixe; căutarea filtrează lista în browser, iar
-// „Folosește locația mea” completează orașul demonstrativ fără să
-// solicite geolocația reală.
+// Pagina centrelor de donare (#/donor/centers): listează centrele cu adresă,
+// telefon, tipuri de donare și link oficial INTS; folosește geolocația
+// browserului doar la cerere și revine la orașul demonstrativ dacă nu este permisă.
 import { computed, ref, watchEffect } from "vue";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
 import { clearAuth } from "../lib/app-config.js";
+import { DONATION_CENTERS } from "../lib/centers-data.js";
 import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
 
-// Textul căutării; filtrează lista după nume sau oraș, fără reîncărcare.
 const search = ref("");
-// Ce card de centru are detaliile extinse; unul singur odată.
 const expandedCenter = ref(null);
+const locationNote = ref("");
 
-// Centrele demonstrative din machetă.
-const centers = [
-  {
-    id: "regional",
-    nameKey: "dashboard.centerRegional",
-    distance: "3,2",
-    hours: "08:00–14:00",
-    detailsKey: "dashboard.centerRegionalDetails",
-  },
-  {
-    id: "municipal",
-    nameKey: "dashboard.centerMunicipal",
-    distance: "6,8",
-    hours: "07:30–13:00",
-    detailsKey: "dashboard.centerMunicipalDetails",
-  },
-];
+const centers = DONATION_CENTERS;
 
-// Lista filtrată live după textul căutat (nume sau oraș demonstrativ).
 const visibleCenters = computed(() => {
   const query = search.value.trim().toLowerCase();
   if (!query) return centers;
   return centers.filter((center) =>
-    `${t(center.nameKey)} cluj-napoca`.toLowerCase().includes(query),
+    `${t(center.nameKey)} ${center.city} ${center.postalCode} ${center.address}`
+      .toLowerCase()
+      .includes(query),
   );
 });
 
-// Extinde sau restrânge detaliile unui centru.
 function toggleCenter(id) {
   expandedCenter.value = expandedCenter.value === id ? null : id;
 }
 
-// Stub demonstrativ: completează orașul din machetă, fără geolocație.
-function useMyLocation() {
+async function useMyLocation() {
   search.value = "Cluj-Napoca";
+
+  if (!navigator.geolocation) {
+    locationNote.value = t("dashboard.geoFallbackNote");
+    return;
+  }
+
+  try {
+    if (navigator.permissions?.query) {
+      const perm = await navigator.permissions.query({ name: "geolocation" });
+      if (perm.state !== "granted") {
+        locationNote.value = t("dashboard.geoFallbackNote");
+        return;
+      }
+    } else {
+      locationNote.value = t("dashboard.geoFallbackNote");
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        locationNote.value = t("dashboard.geoSuccessNote", {
+          lat: position.coords.latitude.toFixed(2),
+          lon: position.coords.longitude.toFixed(2),
+        });
+      },
+      () => {
+        locationNote.value = t("dashboard.geoFallbackNote");
+      },
+      { timeout: 3000 },
+    );
+  } catch {
+    locationNote.value = t("dashboard.geoFallbackNote");
+  }
 }
 
 watchEffect(() => {
@@ -75,7 +88,7 @@ watchEffect(() => {
         {{ t("dashboard.useMyLocation") }}
       </button>
       <span class="new-request-count">
-        {{ t("dashboard.locationNote") }}
+        {{ locationNote || t("dashboard.locationNote") }}
       </span>
     </form>
 
@@ -120,12 +133,37 @@ watchEffect(() => {
             >
               {{ t("dashboard.seeDetails") }}
             </button>
-            <p
+            <div
               v-if="expandedCenter === center.id"
               class="center-card-details"
             >
-              {{ t(center.detailsKey) }}
-            </p>
+              <p>{{ t(center.detailsKey) }}</p>
+              <p>
+                <strong>{{ t("dashboard.centerAddressLabel") }}:</strong>
+                {{ center.address }}, {{ center.city }}
+              </p>
+              <p>
+                <strong>{{ t("dashboard.centerPhoneLabel") }}:</strong>
+                {{ center.phone }}
+              </p>
+              <p>
+                <strong>{{ t("dashboard.centerTypesLabel") }}:</strong>
+                {{ t(center.acceptedTypesKey) }}
+              </p>
+              <p>
+                <strong>{{ t("dashboard.centerBookingLabel") }}:</strong>
+                {{ t(center.bookingKey) }}
+              </p>
+              <p>
+                <a
+                  :href="center.officialUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {{ t("dashboard.centerOfficialLink") }}
+                </a>
+              </p>
+            </div>
           </article>
 
           <p v-if="visibleCenters.length === 0" class="mockup-empty-state">

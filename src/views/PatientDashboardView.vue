@@ -1,12 +1,8 @@
 <script setup>
 // Pagina de cereri a pacientului/aparținătorului (#/patient/requests,
-// #/relative/requests): o listă cu toate cererile active, sortate după
-// ultima activitate, fiecare card cu propriile butoane Editează și
-// Închide, plus „Creează cerere” în antetul paginii, care duce la pagina
-// dedicată de creare (#/patient/requests/new, #/relative/requests/new).
-// Dialogul de mai jos (editare) este formularul bilingve al acestei
-// vizualizări; el scrie prin stocul partajat de cereri, care se salvează
-// în localStorage și hrănește paginile donatorului și ale adminului.
+// #/relative/requests): listează cererile active/ciornă, permite publicarea
+// ciornelor, editarea (inclusiv oraș și dată), marcarea ca îndeplinită sau
+// închiderea și afișează răspunsurile reale ale donatorilor din stoc.
 import { computed, reactive, ref, watchEffect } from "vue";
 import { useRouter } from "vue-router";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
@@ -14,7 +10,9 @@ import PatientRequestCard from "../components/PatientRequestCard.vue";
 import { clearAuth } from "../lib/app-config.js";
 import {
   closeRequest,
+  fulfillRequest,
   isUrgentUnits,
+  publishDraft,
   requestRecency,
   requests,
   updateRequest,
@@ -22,25 +20,20 @@ import {
 import { useLanguage } from "../lib/language.js";
 
 const props = defineProps({
-  // "pacient" (implicit) sau "apartinator" — aparținătorii refolosesc
-  // această vizualizare.
   role: { type: String, default: "pacient" },
 });
 
 const { t } = useLanguage();
 const router = useRouter();
-// Id-ul cererii aflate în dialogul de editare, null când dialogul este
-// închis.
 const editingId = ref(null);
 const responseExpanded = ref(false);
 
-// Toate cererile active, cele mai recent activitate primele. Cererile
-// închise dispar din paginile pacientului și ale donatorului, dar rămân
-// vizibile adminului. Ciornele (Draft) rămân aici, ca să poată fi
-// finalizaate din același loc.
 const visibleRequests = computed(() =>
   requests.value
-    .filter((request) => request.status !== "Closed")
+    .filter(
+      (request) =>
+        request.status !== "Closed" && request.status !== "Fulfilled",
+    )
     .slice()
     .sort((a, b) => {
       const diff = requestRecency(b) - requestRecency(a);
@@ -48,62 +41,82 @@ const visibleRequests = computed(() =>
     }),
 );
 
-// Cererea la care este legat dialogul de editare, căutată după id.
+// Răspunsurile reale înregistrate de donatori în acest browser.
+const liveResponses = computed(() =>
+  requests.value.flatMap((request) =>
+    (request.responses || []).map((resp) => ({
+      ...resp,
+      requestId: request.id,
+      requestGroup: request.bloodGroup,
+      hospital: request.hospital,
+    })),
+  ),
+);
+
+const newestSeenRequest = computed(() =>
+  visibleRequests.value.find((request) => (request.seenCount ?? 0) > 0) ?? null,
+);
+
 const editingRequest = computed(() =>
   requests.value.find((request) => request.id === editingId.value) ?? null,
 );
 
-// Buferele de câmpuri ale dialogului: copii editate ale unei cereri,
-// transmise stocului doar la salvare.
 const editForm = reactive({
   patient: "",
   bloodGroup: "",
   hospital: "",
+  city: "",
+  neededBy: "",
   units: 1,
 });
-// Rezumate aproximative de afișat: o unitate înseamnă circa 450 ml de
-// sânge integral.
+
 const volume = computed(() => Number(editForm.units || 0) * 450);
 
-// Actualizează titlul browserului când se schimbă limba selectată.
 watchEffect(() => {
   document.title = `${t("dashboard.patientTitle")} | RedPulse`;
 });
 
-// Deschide dialogul de editare precompletat cu valorile curente ale
-// cardului.
 function openEditor(request) {
-  if (request.status === "Closed") return;
+  if (request.status === "Closed" || request.status === "Fulfilled") return;
   editingId.value = request.id;
   Object.assign(editForm, {
     patient: request.patient,
     bloodGroup: request.bloodGroup,
     hospital: request.hospital,
+    city: request.city || "Cluj-Napoca",
+    neededBy: request.neededBy || "",
     units: request.units,
   });
 }
 
-// Salvează dialogul în stoc. Urgența se derivează din numărul de unități
-// (2 sau mai multe), nu este aleasă de utilizator.
 function saveRequest() {
   if (!editingRequest.value) return;
   updateRequest(editingRequest.value.id, {
     patient: editForm.patient.trim(),
     bloodGroup: editForm.bloodGroup,
     hospital: editForm.hospital.trim(),
+    city: editForm.city.trim() || "Cluj-Napoca",
+    neededBy: editForm.neededBy,
     units: Number(editForm.units),
-    urgent: isUrgentUnits(editForm.units),
+    urgent:
+      isUrgentUnits(editForm.units) ||
+      editingRequest.value.urgencyLevel === "high",
   });
   editingId.value = null;
 }
 
-// Închide cererea căreia îi aparține un card; cardul dispare din această
-// listă, în timp ce adminul o păstrează ca istoric Închis.
+function publishCurrentDraft(request) {
+  publishDraft(request.id);
+}
+
+function fulfillCurrentRequest(request) {
+  fulfillRequest(request.id);
+}
+
 function closeCurrentRequest(request) {
   closeRequest(request.id);
 }
 
-// Deschide pagina dedicată de creare a cererii pentru rolul curent.
 function openCreator() {
   router.push(
     props.role === "apartinator"
@@ -134,6 +147,8 @@ function openCreator() {
           :key="request.id"
           :request="request"
           @edit="openEditor"
+          @publish="publishCurrentDraft"
+          @fulfill="fulfillCurrentRequest"
           @close="closeCurrentRequest"
         />
         <div v-if="visibleRequests.length === 0" class="mockup-empty-state">
@@ -145,7 +160,12 @@ function openCreator() {
         <h2>{{ t("dashboard.recentActivity") }}</h2>
         <p>{{ t("dashboard.activityAbout") }}</p>
         <div class="activity-highlight">
-          <span>{{ t("dashboard.donorSawRequest") }}</span>
+          <span v-if="newestSeenRequest">
+            {{ t("dashboard.donorSawRequest") }} ({{
+              newestSeenRequest.bloodGroup
+            }})
+          </span>
+          <span v-else>{{ t("dashboard.donorSawRequest") }}</span>
           <small>{{ t("dashboard.todayTime") }}</small>
         </div>
       </aside>
@@ -153,7 +173,31 @@ function openCreator() {
       <section class="donor-response-card">
         <h2>{{ t("dashboard.responsesDonors") }}</h2>
         <p>{{ t("dashboard.privacyNote") }}</p>
-        <div class="donor-response-content">
+
+        <div v-if="liveResponses.length" class="live-responses-list">
+          <div
+            v-for="resp of liveResponses"
+            :key="resp.id"
+            class="donor-response-content"
+          >
+            <div>
+              <strong>{{ t("dashboard.interestedDonor") }}</strong>
+              <span>
+                {{
+                  t("dashboard.liveResponseSummary", {
+                    group: resp.bloodGroup,
+                    city: resp.city,
+                  })
+                }}
+              </span>
+            </div>
+            <p class="response-details">
+              {{ t("dashboard.responseDetails") }}
+            </p>
+          </div>
+        </div>
+
+        <div v-else class="donor-response-content">
           <div>
             <strong>{{ t("dashboard.interestedDonor") }}</strong>
             <span>
@@ -173,6 +217,7 @@ function openCreator() {
             {{ t("dashboard.responseDetails") }}
           </p>
         </div>
+
         <p id="center-info" class="medical-note">
           {{ t("dashboard.medicalNote") }}
         </p>
@@ -213,6 +258,14 @@ function openCreator() {
           <label class="mockup-field">
             {{ t("dashboard.hospital") }}
             <input v-model.trim="editForm.hospital" required />
+          </label>
+          <label class="mockup-field">
+            {{ t("dashboard.cityLabel") }}
+            <input v-model.trim="editForm.city" required />
+          </label>
+          <label class="mockup-field">
+            {{ t("dashboard.neededBy") }}
+            <input v-model="editForm.neededBy" type="date" />
           </label>
           <label class="mockup-field">
             {{ t("dashboard.units") }}

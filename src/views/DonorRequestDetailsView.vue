@@ -1,42 +1,64 @@
 <script setup>
-// Detaliile unei cereri potrivite pentru donator
-// (#/donor/requests/:id), potrivite machetei „Detalii și vizualizare”.
-// Informarea pacientului este limitată din principiu: doar inițialele.
-// „Marchează ca văzută” și „Sunt interesat(ă)” sunt stări demonstrative
-// ținute doar în pagină — nu se salvează și nu se trimite nimic.
-import { computed, ref, watchEffect } from "vue";
-import { useRoute } from "vue-router";
+// Detaliile unei cereri potrivite pentru donator (#/donor/requests/:id).
+// „Marchează ca văzută” și „Sunt interesat(ă)” persistă în stocul partajat,
+// actualizează statusul cererii și trimit notificări pacientului/adminului.
+import { computed, watchEffect } from "vue";
+import { RouterLink, useRoute } from "vue-router";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
 import { clearAuth } from "../lib/app-config.js";
-import { requests } from "../lib/request-store.js";
+import { canDonateTo } from "../lib/blood-compatibility.js";
+import { getProfileForRole } from "../lib/demo-account.js";
+import {
+  acceptRequest,
+  markRequestSeen,
+  requests,
+} from "../lib/request-store.js";
 import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
 const route = useRoute();
+const donorProfile = getProfileForRole("donator");
 
-// Cererea din stoc, căutată după id-ul din rută; cererile Draft și Închise
-// nu sunt accesibile donatorului.
 const request = computed(() => {
   const found = requests.value.find(
     (item) => item.id === Number(route.params.id),
   );
-  return found && found.status !== "Draft" && found.status !== "Closed"
+  return found &&
+    found.status !== "Draft" &&
+    found.status !== "Closed" &&
+    found.status !== "Fulfilled"
     ? found
     : null;
 });
 
-// Stările demonstrative ale paginii; un singur panou de stare după acțiune.
-const seen = ref(false);
-const interested = ref(false);
+const seen = computed(() => Boolean(request.value?.donorSeen));
+const interested = computed(() => Boolean(request.value?.donorInterested));
+const isCompatible = computed(() =>
+  request.value
+    ? canDonateTo(donorProfile.value.bloodGroup, request.value.bloodGroup)
+    : false,
+);
+const displayCity = computed(
+  () => request.value?.city || t("dashboard.city"),
+);
 
-// Rolul care a publicat cererea; cererile din setul demonstrativ fără
-// creator cunoscut se afișează ca publicate de pacient.
 const publisherRole = computed(() =>
   t(`role.${request.value?.createdBy ?? "pacient"}`),
 );
 
-// Data necesară afișată ca text simplu (demo).
 const neededBy = computed(() => request.value?.neededBy ?? "");
+
+function handleMarkSeen() {
+  if (request.value) {
+    markRequestSeen(request.value.id);
+  }
+}
+
+function handleInterested() {
+  if (request.value) {
+    acceptRequest(request.value.id, donorProfile.value);
+  }
+}
 
 watchEffect(() => {
   document.title = `${t("dashboard.requestDetails")} | RedPulse`;
@@ -79,6 +101,14 @@ watchEffect(() => {
             </span>
           </header>
 
+          <p v-if="isCompatible" class="compat-tag">
+            {{
+              t("dashboard.compatibleBadge", {
+                group: donorProfile.bloodGroup,
+              })
+            }}
+          </p>
+
           <dl class="request-details-fields">
             <div class="request-details-field">
               <dt>{{ t("dashboard.patient") }}</dt>
@@ -91,7 +121,7 @@ watchEffect(() => {
             <div class="request-details-field">
               <dt>{{ t("dashboard.locationLabel") }}</dt>
               <dd class="request-details-strong">
-                {{ request.hospital }} · {{ t("dashboard.city") }}
+                {{ request.hospital }} · {{ displayCity }}
               </dd>
             </div>
             <div class="request-details-field">
@@ -115,16 +145,22 @@ watchEffect(() => {
             <button
               type="button"
               class="mockup-button"
-              @click="seen = true"
+              :disabled="seen"
+              @click="handleMarkSeen"
             >
-              {{ t("dashboard.markSeen") }}
+              {{ seen ? t("dashboard.seenStatusDone") : t("dashboard.markSeen") }}
             </button>
             <button
               type="button"
               class="mockup-button primary"
-              @click="interested = true"
+              :disabled="interested"
+              @click="handleInterested"
             >
-              {{ t("dashboard.imInterested") }}
+              {{
+                interested
+                  ? t("dashboard.interestedStatusDone")
+                  : t("dashboard.imInterested")
+              }}
             </button>
           </div>
         </section>

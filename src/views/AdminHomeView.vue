@@ -40,7 +40,13 @@ const summaryStats = computed(() => [
 
 // Tonul de culoare pe stare în lista recentă, și cele mai noi trei cereri
 // din stoc (stocul le păstrează pe cele mai noi primele).
-const statusTones = { Open: "new", Matched: "active", Closed: "closed" };
+const statusTones = {
+  Open: "new",
+  Matched: "active",
+  Fulfilled: "closed",
+  Closed: "closed",
+  Draft: "review",
+};
 const recentRequests = computed(() => requests.value.slice(0, 3));
 
 // Păstrează titlul browserului aliniat cu limba curentă.

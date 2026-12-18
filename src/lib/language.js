@@ -456,7 +456,7 @@ const messages = {
     "dashboard.roleField": "Role",
     "dashboard.locality": "City",
     "dashboard.editProfile": "Edit profile",
-    "dashboard.changePassword": "Change password",
+    "dashboard.changePassword": "Reset password",
     "dashboard.changePasswordNote":
       "Demo prototype: the password is not changed and nothing is sent.",
     "dashboard.saveProfile": "Save",
@@ -471,6 +471,102 @@ const messages = {
     "dashboard.cancelChanges": "Cancel changes",
     "dashboard.profileDemoNote":
       "The data is fictional · used only in this mockup.",
+    "dashboard.compatibleOnly": "Compatible with my group ({group})",
+    "dashboard.compatibleBadge": "Compatible with {group}",
+    "dashboard.donorFilterNote":
+      "Exact or ABO/Rh compatible · final cross-match happens at the center.",
+    "dashboard.notifDonorNewTitle": "New blood request available",
+    "dashboard.notifDonorNewDetail": "{group} · {hospital} · review details",
+    "dashboard.notifDonorUrgentTitle": "Urgent request nearby",
+    "dashboard.notifDonorUrgentDetail":
+      "{group} · {hospital} · check eligibility",
+    "dashboard.notifDonorCenterTitle": "Donation center schedule",
+    "dashboard.notifDonorCenterDetail": "Regional Center · 08:00–14:00",
+    "dashboard.notifCenterGuideTitle": "Coordination at the transfusion center",
+    "dashboard.notifCenterGuideDetail":
+      "Medical staff confirm compatibility and appointment.",
+    "dashboard.notifAdminOpenTitle": "Open requests awaiting matches",
+    "dashboard.notifAdminOpenDetail":
+      "Review active requests in the moderation panel.",
+    "dashboard.notifAdminSystemTitle": "Demo moderation workspace",
+    "dashboard.notifAdminSystemDetail":
+      "All actions stay local in this browser.",
+    "dashboard.notifDynamicDetail": "{group} · {hospital} · just now",
+    "dashboard.notifAdminMatchedTitle":
+      "A donor expressed interest in a request",
+    "dashboard.notifDonorResponseSavedTitle": "Interest recorded for request",
+    "dashboard.notifFulfilledTitle": "Request marked as fulfilled",
+    "dashboard.notifClosedTitle": "Request closed",
+    "dashboard.markAllRead": "Mark all as read",
+    "dashboard.openRelated": "Open",
+    "dashboard.helpTitle": "How RedPulse works",
+    "dashboard.helpStep1":
+      "Patients and relatives publish minimal request details without exposing full medical records.",
+    "dashboard.helpStep2":
+      "Donors browse compatible requests, review the advisory eligibility self-check, and express interest.",
+    "dashboard.helpStep3":
+      "Only the blood transfusion center confirms medical eligibility, compatibility, and the actual donation.",
+    "dashboard.helpDemoNote":
+      "Demo mode: changes are stored locally in this browser. For medical emergencies, contact 112 or the nearest transfusion center.",
+    "dashboard.closeHelp": "Close",
+    "dashboard.searchResultsEmpty": "No matching requests or centers found.",
+    "dashboard.searchJumpRequests": "View in Requests",
+    "dashboard.searchJumpCenters": "View in Centers",
+    "dashboard.resetPasswordNote":
+      "Opens the password recovery page for this account.",
+    "dashboard.backToProfile": "Back to profile",
+    "dashboard.categoryLabel": "Account category",
+    "status.Fulfilled": "Fulfilled",
+    "status.Expired": "Expired",
+    "dashboard.publishDraft": "Publish request",
+    "dashboard.markFulfilled": "Mark fulfilled",
+    "dashboard.reopenRequest": "Reopen",
+    "dashboard.expiredHint":
+      "Target date ({date}) has passed — update the date or close if no longer needed.",
+    "dashboard.liveResponseSummary":
+      "Interested donor ({group}, {city}) · recorded in this browser",
+    "dashboard.noLiveResponsesYet":
+      "No live donor responses recorded yet for your requests.",
+    "dashboard.seenStatusDone": "Marked as seen",
+    "dashboard.interestedStatusDone":
+      "Interest recorded & request status updated",
+    "dashboard.eligibilityTitle": "Donor eligibility self-check",
+    "dashboard.eligibilitySubtitle":
+      "Advisory pre-check based on INTS Romania & WHO intervals. Final clearance is decided only at the center.",
+    "dashboard.eligibilityAge": "Age between 18 and 65 years",
+    "dashboard.eligibilityWeight": "Body weight over 50 kg",
+    "dashboard.eligibilityHealthy":
+      "Feeling healthy today (no fever, infection, or recent antibiotics)",
+    "dashboard.eligibilityProcedure":
+      "No tattoos, piercings, acupuncture, or major surgery in the last 6 months",
+    "dashboard.donationTypeLabel": "Last donation type",
+    "dashboard.donationWholeBlood": "Whole blood (56-day interval)",
+    "dashboard.donationPlatelets": "Platelets (28-day interval)",
+    "dashboard.donationPlasma": "Plasma (14-day interval)",
+    "dashboard.lastDonationLabel": "Last donation date (optional)",
+    "dashboard.eligibilityStatusEligible":
+      "Self-check OK: you may schedule a medical screening at a center.",
+    "dashboard.eligibilityStatusCooldown":
+      "Waiting period active: {days} days remaining (next eligible date: {date}).",
+    "dashboard.eligibilityStatusDeferred":
+      "Temporary pause recommended: consult center medical staff before traveling.",
+    "dashboard.resetEligibility": "Reset self-check",
+    "dashboard.centerAddressLabel": "Address",
+    "dashboard.centerPhoneLabel": "Phone",
+    "dashboard.centerTypesLabel": "Accepted donations",
+    "dashboard.centerBookingLabel": "Appointments",
+    "dashboard.centerOfficialLink": "Official INTS guidelines",
+    "dashboard.centerTypesAll": "Whole blood, platelets, plasma",
+    "dashboard.centerTypesWholeBlood": "Whole blood",
+    "dashboard.centerBookingWalkIn":
+      "Walk-in or phone booking during collection hours",
+    "dashboard.centerBookingPhone":
+      "Phone confirmation recommended before travel",
+    "dashboard.geoFallbackNote":
+      "Location permission not granted; showing demo city Cluj-Napoca.",
+    "dashboard.geoSuccessNote":
+      "Location detected ({lat}, {lon}); showing centers for Cluj-Napoca.",
+    "dashboard.openCentersDirectory": "Open centers directory",
   },
   ro: {
     "title.landing": "RedPulse | Donează sânge. Oferă viață.",
@@ -912,7 +1008,7 @@ const messages = {
     "dashboard.roleField": "Rol",
     "dashboard.locality": "Localitate",
     "dashboard.editProfile": "Editează profilul",
-    "dashboard.changePassword": "Schimbă parola",
+    "dashboard.changePassword": "Resetează parola",
     "dashboard.changePasswordNote":
       "Prototip demonstrativ: parola nu se schimbă și nu se trimite nimic.",
     "dashboard.saveProfile": "Salvează",
@@ -927,6 +1023,102 @@ const messages = {
     "dashboard.cancelChanges": "Anulează modificările",
     "dashboard.profileDemoNote":
       "Datele sunt fictive · folosite doar în această machetă.",
+    "dashboard.compatibleOnly": "Compatibile cu grupa mea ({group})",
+    "dashboard.compatibleBadge": "Compatibilă cu {group}",
+    "dashboard.donorFilterNote":
+      "Potrivire exactă sau compatibilă ABO/Rh · testarea finală se face la centru.",
+    "dashboard.notifDonorNewTitle": "Cerere nouă de sânge disponibilă",
+    "dashboard.notifDonorNewDetail": "{group} · {hospital} · vezi detaliile",
+    "dashboard.notifDonorUrgentTitle": "Cerere urgentă în apropiere",
+    "dashboard.notifDonorUrgentDetail":
+      "{group} · {hospital} · verifică eligibilitatea",
+    "dashboard.notifDonorCenterTitle": "Programul centrelor de donare",
+    "dashboard.notifDonorCenterDetail": "Centrul Regional · 08:00–14:00",
+    "dashboard.notifCenterGuideTitle": "Coordonare cu centrul de transfuzie",
+    "dashboard.notifCenterGuideDetail":
+      "Personalul medical confirmă compatibilitatea și programarea.",
+    "dashboard.notifAdminOpenTitle": "Cereri deschise care așteaptă potriviri",
+    "dashboard.notifAdminOpenDetail":
+      "Verifică cererile active în panoul de moderare.",
+    "dashboard.notifAdminSystemTitle": "Spațiu demonstrativ de moderare",
+    "dashboard.notifAdminSystemDetail":
+      "Toate acțiunile rămân locale în acest browser.",
+    "dashboard.notifDynamicDetail": "{group} · {hospital} · chiar acum",
+    "dashboard.notifAdminMatchedTitle":
+      "Un donator și-a exprimat interesul pentru o cerere",
+    "dashboard.notifDonorResponseSavedTitle": "Interes înregistrat pentru cerere",
+    "dashboard.notifFulfilledTitle": "Cerere marcată ca îndeplinită",
+    "dashboard.notifClosedTitle": "Cerere închisă",
+    "dashboard.markAllRead": "Marchează tot ca citit",
+    "dashboard.openRelated": "Deschide",
+    "dashboard.helpTitle": "Cum funcționează RedPulse",
+    "dashboard.helpStep1":
+      "Pacienții și aparținătorii publică detalii minime despre cerere, fără dosare medicale complete.",
+    "dashboard.helpStep2":
+      "Donatorii consultă cererile compatibile, parcurg autoevaluarea orientativă și își exprimă interesul.",
+    "dashboard.helpStep3":
+      "Doar centrul de transfuzie confirmă eligibilitatea medicală, compatibilitatea și donarea efectivă.",
+    "dashboard.helpDemoNote":
+      "Mod demonstrativ: modificările sunt salvate local în acest browser. Pentru urgențe medicale, sună la 112 sau contactează centrul de transfuzie.",
+    "dashboard.closeHelp": "Închide",
+    "dashboard.searchResultsEmpty": "Nu s-au găsit cereri sau centre potrivite.",
+    "dashboard.searchJumpRequests": "Vezi în Cereri",
+    "dashboard.searchJumpCenters": "Vezi în Centre",
+    "dashboard.resetPasswordNote":
+      "Deschide pagina de recuperare a parolei pentru acest cont.",
+    "dashboard.backToProfile": "Înapoi la profil",
+    "dashboard.categoryLabel": "Categorie cont",
+    "status.Fulfilled": "Îndeplinită",
+    "status.Expired": "Expirată",
+    "dashboard.publishDraft": "Publică cererea",
+    "dashboard.markFulfilled": "Marchează îndeplinită",
+    "dashboard.reopenRequest": "Redeschide",
+    "dashboard.expiredHint":
+      "Data țintă ({date}) a trecut — actualizează data sau închide cererea.",
+    "dashboard.liveResponseSummary":
+      "Donator interesat ({group}, {city}) · înregistrat în acest browser",
+    "dashboard.noLiveResponsesYet":
+      "Încă nu există răspunsuri înregistrate pentru cererile tale.",
+    "dashboard.seenStatusDone": "Marcată ca văzută",
+    "dashboard.interestedStatusDone":
+      "Interes înregistrat și status actualizat",
+    "dashboard.eligibilityTitle": "Autoevaluare orientativă donator",
+    "dashboard.eligibilitySubtitle":
+      "Verificare preliminară conform intervalelor INTS România și OMS. Decizia finală aparține centrului de transfuzie.",
+    "dashboard.eligibilityAge": "Vârstă între 18 și 65 de ani",
+    "dashboard.eligibilityWeight": "Greutate corporală peste 50 kg",
+    "dashboard.eligibilityHealthy":
+      "Stare bună de sănătate azi (fără febră, infecții sau antibiotice recente)",
+    "dashboard.eligibilityProcedure":
+      "Fără tatuaje, piercinguri, acupunctură sau intervenții majore în ultimele 6 luni",
+    "dashboard.donationTypeLabel": "Tipul ultimei donări",
+    "dashboard.donationWholeBlood": "Sânge total (interval 56 de zile)",
+    "dashboard.donationPlatelets": "Trombocite (interval 28 de zile)",
+    "dashboard.donationPlasma": "Plasmă (interval 14 zile)",
+    "dashboard.lastDonationLabel": "Data ultimei donări (opțional)",
+    "dashboard.eligibilityStatusEligible":
+      "Autoevaluare OK: te poți programa pentru evaluarea medicală la centru.",
+    "dashboard.eligibilityStatusCooldown":
+      "Perioadă de așteptare activă: mai sunt {days} zile (următoarea dată eligibilă: {date}).",
+    "dashboard.eligibilityStatusDeferred":
+      "Amânare recomandată: consultă personalul medical al centrului înainte de deplasare.",
+    "dashboard.resetEligibility": "Resetează evaluarea",
+    "dashboard.centerAddressLabel": "Adresă",
+    "dashboard.centerPhoneLabel": "Telefon",
+    "dashboard.centerTypesLabel": "Tipuri de donare",
+    "dashboard.centerBookingLabel": "Programări",
+    "dashboard.centerOfficialLink": "Ghid oficial INTS",
+    "dashboard.centerTypesAll": "Sânge total, trombocite, plasmă",
+    "dashboard.centerTypesWholeBlood": "Sânge total",
+    "dashboard.centerBookingWalkIn":
+      "Prezentare directă sau programare telefonică în orele de recoltare",
+    "dashboard.centerBookingPhone":
+      "Recomandată confirmarea telefonică înainte de deplasare",
+    "dashboard.geoFallbackNote":
+      "Permisiunea de locație nu a fost acordată; se afișează orașul demonstrativ Cluj-Napoca.",
+    "dashboard.geoSuccessNote":
+      "Locație detectată ({lat}, {lon}); se afișează centrele din Cluj-Napoca.",
+    "dashboard.openCentersDirectory": "Deschide lista centrelor",
   },
 };
 

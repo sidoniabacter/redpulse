@@ -1,17 +1,15 @@
 <script setup>
 // Pagina de profil pentru toate rolurile (#/donor/profile,
-// #/patient/profile, #/relative/profile, #/admin/profile), potrivită
-// machetelor „Profil”: card cu avatar, câmpurile din machetă și
-// butoanele roșii „Salvează modificările” / „Anulează modificările”
-// în modul de editare. Machetele donatorului și administratorului arată
-// rândul „Rol” în locul telefonului. Datele vin din contul demonstrativ;
-// nimic nu e trimis.
-import { computed, reactive, ref, watchEffect } from "vue";
+// #/patient/profile, #/relative/profile, #/admin/profile). Fiecare rol are
+// propriul profil separat în stocarea locală, categoria afișată corespunde
+// ecranului curent, iar butonul „Resetează parola” deschide ruta #/recovery.
+import { computed, reactive, ref, watch, watchEffect } from "vue";
+import { useRouter } from "vue-router";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
 import { clearAuth } from "../lib/app-config.js";
 import {
   demoEmailForRole,
-  demoProfile,
+  getProfileForRole,
   updateDemoProfile,
 } from "../lib/demo-account.js";
 import { useLanguage } from "../lib/language.js";
@@ -22,41 +20,44 @@ const props = defineProps({
 });
 
 const { t } = useLanguage();
-
-// Modul paginii: „view” (implicit) sau „edit” (câmpuri editabile).
+const router = useRouter();
+const roleProfile = getProfileForRole(() => props.role);
 const mode = ref("view");
-// Nota demonstrativă de sub „Schimbă parola”.
-const passwordNoteVisible = ref(false);
 
-// Buferele formularului de editare; se aplică în stoc doar la salvare.
+watch(
+  () => props.role,
+  () => {
+    mode.value = "view";
+  },
+);
+
 const editForm = reactive({
-  name: demoProfile.value.name,
-  city: demoProfile.value.city,
+  name: roleProfile.value.name,
+  city: roleProfile.value.city,
+  phone: roleProfile.value.phone || "",
 });
 
-// Datele afișate, derivate din contul demonstrativ și din rol.
 const initials = computed(() =>
-  demoProfile.value.name
+  roleProfile.value.name
     .split(" ")
+    .filter(Boolean)
     .map((part) => part.charAt(0).toUpperCase())
-    .join(""),
+    .join("") || "RP",
 );
-const demoEmail = demoEmailForRole(props.role);
+const demoEmail = computed(() => demoEmailForRole(props.role));
 
-// Machetele arată rândul „Rol” pentru donator și administrator, fără
-// telefon; pacientul și aparținătorul văd telefonul demonstrativ și
-// fără rândul de rol. Ordinea câmpurilor urmează macheta fiecărui rol.
+// Câmpurile afișate pe rol: donatorul și adminul au rândul „Rol” fără
+// telefon; pacientul și aparținătorul au telefonul plus categoria contului.
 const profileFields = computed(() => {
   if (props.role === "donator") {
     return ["name", "email", "bloodGroup", "role", "locality"];
   }
   if (props.role === "admin") {
-    return ["name", "email", "bloodGroup", "locality", "role"];
+    return ["name", "email", "locality", "role"];
   }
-  return ["name", "email", "phone", "locality", "bloodGroup"];
+  return ["name", "email", "phone", "locality", "bloodGroup", "category"];
 });
 
-// Eticheta localizată a unui câmp din profil.
 function profileFieldLabel(field) {
   const labels = {
     name: "dashboard.fullName",
@@ -64,44 +65,57 @@ function profileFieldLabel(field) {
     phone: "dashboard.phoneLabel",
     bloodGroup: "dashboard.bloodGroupTitle",
     role: "dashboard.roleField",
+    category: "dashboard.categoryLabel",
     locality: "dashboard.locality",
   };
   return labels[field];
 }
 
-// Valoarea afișată a unui câmp neteditabil din profil.
 function profileFieldValue(field) {
-  if (field === "name") return demoProfile.value.name;
-  if (field === "email") return demoEmail;
-  if (field === "phone") return t("dashboard.phoneUnavailable");
-  if (field === "bloodGroup") return demoProfile.value.bloodGroup;
-  if (field === "role") return t(`role.${props.role}`);
-  return demoProfile.value.city;
+  if (field === "name") return roleProfile.value.name;
+  if (field === "email") return demoEmail.value;
+  if (field === "phone") {
+    return roleProfile.value.phone || t("dashboard.phoneUnavailable");
+  }
+  if (field === "bloodGroup") return roleProfile.value.bloodGroup;
+  if (field === "role" || field === "category") return t(`role.${props.role}`);
+  return roleProfile.value.city;
 }
 
 watchEffect(() => {
-  document.title = t("title.profile");
+  document.title = `${t("dashboard.profileTitle")} · ${t(`role.${props.role}`)} | RedPulse`;
 });
 
-// Deschide formularul de editare precompletat cu valorile salvate.
 function openEditor() {
-  editForm.name = demoProfile.value.name;
-  editForm.city = demoProfile.value.city;
+  editForm.name = roleProfile.value.name;
+  editForm.city = roleProfile.value.city;
+  editForm.phone = roleProfile.value.phone || "";
   mode.value = "edit";
 }
 
-// Salvează numele și localitatea în contul demonstrativ.
 function saveProfile() {
-  updateDemoProfile({
-    name: editForm.name.trim() || demoProfile.value.name,
-    city: editForm.city.trim() || demoProfile.value.city,
-  });
+  const updates = {
+    name: editForm.name.trim() || roleProfile.value.name,
+    city: editForm.city.trim() || roleProfile.value.city,
+  };
+  if (props.role === "pacient" || props.role === "apartinator") {
+    updates.phone = editForm.phone.trim();
+  }
+  updateDemoProfile(updates, props.role);
   mode.value = "view";
 }
 
-// Renunță la modificări fără să salveze.
 function cancelEdit() {
   mode.value = "view";
+}
+
+function goToResetPassword() {
+  router.push({ path: "/recovery", query: { email: demoEmail.value } });
+}
+
+function signOut() {
+  clearAuth();
+  router.push("/login");
 }
 </script>
 
@@ -109,14 +123,14 @@ function cancelEdit() {
   <AppDashboardShell :role="props.role" @sign-out="clearAuth">
     <header class="mockup-page-heading">
       <h1>{{ t("dashboard.profileTitle") }}</h1>
-      <p>{{ t("dashboard.profileSubtitle") }}</p>
+      <p>{{ t(`role.${props.role}`) }} · {{ t("dashboard.profileSubtitle") }}</p>
     </header>
 
     <section class="pr-profile-card">
       <div class="profile-header">
         <span class="profile-avatar" aria-hidden="true">{{ initials }}</span>
         <div>
-          <h2>{{ demoProfile.name }}</h2>
+          <h2>{{ roleProfile.name }}</h2>
           <p>
             {{ t(`role.${role}`) }} · {{ t("dashboard.memberSince") }}
           </p>
@@ -143,6 +157,14 @@ function cancelEdit() {
                 v-model.trim="editForm.city"
                 required
                 :aria-label="t('dashboard.locality')"
+              />
+            </template>
+            <template v-else-if="field === 'phone' && mode === 'edit'">
+              <input
+                v-model.trim="editForm.phone"
+                type="tel"
+                :placeholder="t('dashboard.phoneUnavailable')"
+                :aria-label="t('dashboard.phoneLabel')"
               />
             </template>
             <template v-else>{{ profileFieldValue(field) }}</template>
@@ -182,15 +204,19 @@ function cancelEdit() {
           <button
             type="button"
             class="mockup-button"
-            @click="passwordNoteVisible = !passwordNoteVisible"
+            @click="goToResetPassword"
           >
             {{ t("dashboard.changePassword") }}
           </button>
+          <button
+            type="button"
+            class="mockup-button"
+            @click="signOut"
+          >
+            {{ t("dashboard.logout") }}
+          </button>
         </template>
       </div>
-      <p v-if="passwordNoteVisible" class="pr-profile-note">
-        {{ t("dashboard.changePasswordNote") }}
-      </p>
     </section>
   </AppDashboardShell>
 </template>

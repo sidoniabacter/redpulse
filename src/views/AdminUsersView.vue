@@ -1,36 +1,55 @@
 <script setup>
-// Gestionarea utilizatorilor de către admin (#/admin-users), potrivită
-// machetei „Utilizatori (panou de acțiuni)”. Conturile sunt date
-// demonstrative fixe, cu e-mailuri mascate; rolul, suspendarea și
-// ștergerea trăiesc doar în pagina curentă — nimic nu se salvează.
+// Gestionarea utilizatorilor de către admin (#/admin-users), cu persistență
+// în localStorage pentru rol, suspendare și ștergere demonstrativă.
 import "../../css/dashboard.css";
 import { computed, ref, watchEffect } from "vue";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
 import { clearAuth } from "../lib/app-config.js";
 import { useLanguage } from "../lib/language.js";
 
-const { t } = useLanguage();
-
-// Conturile demonstrative din machetă, cu e-mailurile mascate ca acolo.
-const accounts = ref([
+const USERS_STORAGE_KEY = "redpulse_admin_users";
+const defaultAccounts = [
   { id: "U-201", name: "S.T.", email: "s***@mail.ro", role: "donator" },
   { id: "U-202", name: "I.P.", email: "i***@mail.ro", role: "pacient" },
   { id: "U-203", name: "M.D.", email: "m***@mail.ro", role: "apartinator" },
   { id: "U-204", name: "A.M.", email: "a***@mail.ro", role: "donator" },
-]);
+];
+
+function loadAccounts() {
+  try {
+    const saved = window.localStorage.getItem(USERS_STORAGE_KEY);
+    if (!saved) return defaultAccounts.map((item) => ({ ...item }));
+    const parsed = JSON.parse(saved);
+    return Array.isArray(parsed)
+      ? parsed
+      : defaultAccounts.map((item) => ({ ...item }));
+  } catch {
+    return defaultAccounts.map((item) => ({ ...item }));
+  }
+}
+
+const { t } = useLanguage();
+const accounts = ref(loadAccounts());
+
+function saveAccounts() {
+  try {
+    window.localStorage.setItem(
+      USERS_STORAGE_KEY,
+      JSON.stringify(accounts.value),
+    );
+  } catch {
+    // Ignore storage quota errors in demo mode.
+  }
+}
 
 const search = ref("");
 const roleFilter = ref("all");
-// Contul căruia îi este deschis panoul de acțiuni; unul singur odată.
 const openAccountId = ref(null);
-// Confirmarea ștergerii este vizibilă doar după ce a fost cerută.
 const deleteConfirmId = ref(null);
-// Ultima ștergere, afișată ca notă demonstrativă.
 const deletedNote = ref(null);
 
 const roles = ["donator", "pacient", "apartinator", "admin"];
 
-// Lista filtrată live după text și rol, fără reîncărcare.
 const visibleAccounts = computed(() => {
   const query = search.value.trim().toLowerCase();
   return accounts.value.filter((account) => {
@@ -45,7 +64,6 @@ const visibleAccounts = computed(() => {
   });
 });
 
-// Contul deschis în panoul de acțiuni.
 const openAccount = computed(() =>
   accounts.value.find((account) => account.id === openAccountId.value) ??
   null,
@@ -56,18 +74,22 @@ function toggleActions(id) {
   deleteConfirmId.value = null;
 }
 
-// Schimbarea rolului se reflectă imediat în tabel (doar în pagină).
 function changeRole(id, event) {
   const account = accounts.value.find((item) => item.id === id);
-  if (account) account.role = event.target.value;
+  if (account) {
+    account.role = event.target.value;
+    saveAccounts();
+  }
 }
 
 function suspendAccount(id) {
   const account = accounts.value.find((item) => item.id === id);
-  if (account) account.state = "Suspended";
+  if (account) {
+    account.state = "Suspended";
+    saveAccounts();
+  }
 }
 
-// Ștergerea cere confirmare; abia butonul din confirmare o aplică.
 function askDelete(id) {
   deleteConfirmId.value = id;
 }
@@ -81,6 +103,7 @@ function applyDelete(id) {
   openAccountId.value = null;
   deleteConfirmId.value = null;
   deletedNote.value = id;
+  saveAccounts();
 }
 
 watchEffect(() => {

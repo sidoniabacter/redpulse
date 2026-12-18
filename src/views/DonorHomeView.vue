@@ -1,21 +1,40 @@
 <script setup>
-// Pagina de intrare a donatorului (#/donor): secțiunea principală, un
-// contor live al cererilor Deschise din stoc și cardul centrelor din
-// apropiere. Fluxul complet al cererilor potrivite stă la
-// #/donor/requests.
+// Pagina de intrare a donatorului (#/donor): contor live al cererilor Deschise,
+// link real către centrele de donare și autoevaluarea orientativă de
+// eligibilitate și interval între donări (INTS România / OMS).
 import { computed } from "vue";
 import { RouterLink } from "vue-router";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
 import { clearAuth } from "../lib/app-config.js";
+import {
+  donorEligibility,
+  resetDonorEligibility,
+  updateDonorEligibility,
+  useEligibilitySummary,
+} from "../lib/donor-eligibility.js";
 import { requests } from "../lib/request-store.js";
 import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
-// Cifră live: se actualizează automat pe măsură ce cererile sunt create,
-// potrivite sau închise în alte părți ale aplicației.
+const eligibilitySummary = useEligibilitySummary();
+
 const openRequestCount = computed(
   () => requests.value.filter((request) => request.status === "Open").length,
 );
+
+const statusBanner = computed(() => {
+  const s = eligibilitySummary.value;
+  if (s.status === "deferred") {
+    return t("dashboard.eligibilityStatusDeferred");
+  }
+  if (s.status === "cooldown") {
+    return t("dashboard.eligibilityStatusCooldown", {
+      days: s.daysRemaining,
+      date: s.nextEligibleDate,
+    });
+  }
+  return t("dashboard.eligibilityStatusEligible");
+});
 
 document.title = t("dashboard.donorHomeTitle");
 </script>
@@ -81,11 +100,120 @@ document.title = t("dashboard.donorHomeTitle");
           <p class="dashboard-home-card-copy">
             {{ t("dashboard.chooseCenter") }}
           </p>
-          <RouterLink class="mockup-button" to="/donor/requests">
+          <RouterLink class="mockup-button" to="/donor/centers">
             {{ t("dashboard.viewCenters") }}
           </RouterLink>
         </section>
       </div>
+
+      <section
+        class="dashboard-home-card eligibility-card"
+        aria-labelledby="eligibility-check-title"
+      >
+        <div class="eligibility-header">
+          <div>
+            <h2 id="eligibility-check-title">
+              {{ t("dashboard.eligibilityTitle") }}
+            </h2>
+            <p class="dashboard-home-card-copy">
+              {{ t("dashboard.eligibilitySubtitle") }}
+            </p>
+          </div>
+          <button
+            type="button"
+            class="mockup-button"
+            @click="resetDonorEligibility"
+          >
+            {{ t("dashboard.resetEligibility") }}
+          </button>
+        </div>
+
+        <div class="eligibility-checklist">
+          <label class="eligibility-item">
+            <input
+              type="checkbox"
+              :checked="donorEligibility.ageOk"
+              @change="updateDonorEligibility({ ageOk: $event.target.checked })"
+            />
+            <span>{{ t("dashboard.eligibilityAge") }}</span>
+          </label>
+          <label class="eligibility-item">
+            <input
+              type="checkbox"
+              :checked="donorEligibility.weightOk"
+              @change="
+                updateDonorEligibility({ weightOk: $event.target.checked })
+              "
+            />
+            <span>{{ t("dashboard.eligibilityWeight") }}</span>
+          </label>
+          <label class="eligibility-item">
+            <input
+              type="checkbox"
+              :checked="donorEligibility.healthyToday"
+              @change="
+                updateDonorEligibility({ healthyToday: $event.target.checked })
+              "
+            />
+            <span>{{ t("dashboard.eligibilityHealthy") }}</span>
+          </label>
+          <label class="eligibility-item">
+            <input
+              type="checkbox"
+              :checked="donorEligibility.noRecentProcedure"
+              @change="
+                updateDonorEligibility({
+                  noRecentProcedure: $event.target.checked,
+                })
+              "
+            />
+            <span>{{ t("dashboard.eligibilityProcedure") }}</span>
+          </label>
+        </div>
+
+        <div class="eligibility-cooldown-row">
+          <label class="mockup-field">
+            {{ t("dashboard.donationTypeLabel") }}
+            <select
+              :value="donorEligibility.donationType"
+              @change="
+                updateDonorEligibility({ donationType: $event.target.value })
+              "
+            >
+              <option value="wholeBlood">
+                {{ t("dashboard.donationWholeBlood") }}
+              </option>
+              <option value="platelets">
+                {{ t("dashboard.donationPlatelets") }}
+              </option>
+              <option value="plasma">
+                {{ t("dashboard.donationPlasma") }}
+              </option>
+            </select>
+          </label>
+          <label class="mockup-field">
+            {{ t("dashboard.lastDonationLabel") }}
+            <input
+              type="date"
+              :value="donorEligibility.lastDonationDate"
+              @input="
+                updateDonorEligibility({
+                  lastDonationDate: $event.target.value,
+                })
+              "
+            />
+          </label>
+        </div>
+
+        <p
+          class="eligibility-result"
+          :class="`eligibility-${eligibilitySummary.status}`"
+          role="status"
+        >
+          {{ statusBanner }}
+        </p>
+      </section>
+
       <aside class="dashboard-home-note">
         <i class="bi bi-heart-pulse" aria-hidden="true"></i>
         <div>

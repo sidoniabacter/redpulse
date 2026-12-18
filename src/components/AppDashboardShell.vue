@@ -1,18 +1,16 @@
 <script setup>
-// Cadrul comun al panourilor post-autentificare potrivite machetelor:
-// bara de sus (căutare, ajutor, notificări, selector de limbă), navigarea
-// laterală pe rol, navigarea mobilă de jos și slotul paginii. Fiecare
-// vizualizare de rol își înfășoară conținutul în acest înveliș; învelișul
-// deține navigarea și evidențierea elementului activ, iar vizualizările
-// afișează doar conținutul în slot.
+// Cadrul comun al panourilor post-autentificare: bara de sus (căutare live,
+// modal ajutor, clopoțel notificări cu contor real, selector de limbă),
+// navigarea laterală pe rol, navigarea mobilă de jos și slotul paginii.
 import "../../css/mockup-dashboard.css";
 import { computed, ref, watch } from "vue";
 import { RouterLink, useRoute, useRouter } from "vue-router";
 import { useLanguage } from "../lib/language.js";
+import { unreadCountForRole } from "../lib/notification-store.js";
+import { requests } from "../lib/request-store.js";
+import { DONATION_CENTERS } from "../lib/centers-data.js";
 
 const props = defineProps({
-  // Ce panou este afișat: "admin", "donator", "pacient" sau
-  // "apartinator"; alege elementele de navigare și ruta principală a mărcii.
   role: { type: String, required: true },
 });
 
@@ -20,21 +18,35 @@ const emit = defineEmits(["sign-out"]);
 const route = useRoute();
 const router = useRouter();
 const { language, setLanguage, t } = useLanguage();
-// Ancora din pagină pe care a dat click ultima dată utilizatorul (de ex.
-// "#notifications"); o valoare non-null înseamnă că evidențierea urmează
-// clickul, nu ruta. Adica dacă utilizatorul dă click pe o ancoră (buton evidentiat),
-//  aceasta rămâne evidențiată până la următoarea navigare, chiar dacă ruta nu se schimbă.
 const activeAnchor = ref(null);
-// Ruta către care punctează marca și elementul "Acasă" pentru acest rol.
+const helpOpen = ref(false);
+const searchText = ref("");
+const searchFocused = ref(false);
+
+const unreadCount = unreadCountForRole(() => props.role);
+
 const baseRoute = computed(() => {
   if (props.role === "admin") return "/admin-home";
   if (props.role === "donator") return "/donor";
   if (props.role === "apartinator") return "/relative";
   return "/patient";
 });
-// Elementele barei laterale pe rol. Elementele cu href: null (Utilizatori,
-// Grupe de sânge la admin) sunt doar pentru afișare: desenate gri și
-// fără click.
+
+const profileRoute = computed(() =>
+  props.role === "admin" ? "/admin/profile" : `${baseRoute.value}/profile`,
+);
+
+const notificationsRoute = computed(() =>
+  props.role === "admin"
+    ? "/admin/notifications"
+    : `${baseRoute.value}/notifications`,
+);
+
+const requestsRoute = computed(() => {
+  if (props.role === "admin") return "/admin-requests";
+  return `${baseRoute.value}/requests`;
+});
+
 const navItems = computed(() => {
   if (props.role === "admin") {
     return [
@@ -127,10 +139,7 @@ const navItems = computed(() => {
     },
   ];
 });
-// Elementele barei de jos pentru telefoane: notificările nu au loc acolo,
-// iar pacientul/aparținătorul primește în schimb ancora centrelor (pagina
-// lor Acasă are secțiunea de centre; harta donatorului stă pe pagina de
-// cereri).
+
 const mobileNavItems = computed(() => {
   const items = navItems.value.filter(
     (item) => item.key !== "notifications" && item.href,
@@ -146,9 +155,53 @@ const mobileNavItems = computed(() => {
   return items;
 });
 
-// Exact un element de navigare este evidențiat odată: pagina rutei
-// curente sau ancora din pagină pe care s-a dat clic (ancora câștigă până
-// la următoarea navigare). Legăturile fără href nu sunt niciodată active.
+// Rezultate rapide pentru bara de căutare din antet: cereri și centre.
+const searchResults = computed(() => {
+  const query = searchText.value.trim().toLowerCase();
+  if (!query) return [];
+
+  const matches = [];
+  for (const req of requests.value) {
+    if (
+      props.role === "donator" &&
+      (req.status === "Closed" ||
+        req.status === "Draft" ||
+        req.status === "Fulfilled")
+    ) {
+      continue;
+    }
+    const text = `${req.bloodGroup} ${req.hospital} ${req.city || ""} ${req.patient}`.toLowerCase();
+    if (text.includes(query)) {
+      const target =
+        props.role === "donator"
+          ? `/donor/requests/${req.id}`
+          : requestsRoute.value;
+      matches.push({
+        id: `req-${req.id}`,
+        label: `${req.bloodGroup} · ${req.hospital}`,
+        sub: `${req.patient} · ${t(`status.${req.status}`)}`,
+        route: target,
+      });
+    }
+  }
+
+  if (props.role === "donator") {
+    for (const center of DONATION_CENTERS) {
+      const name = t(center.nameKey);
+      if (`${name} ${center.city} ${center.address}`.toLowerCase().includes(query)) {
+        matches.push({
+          id: `center-${center.id}`,
+          label: name,
+          sub: `${center.city} · ${center.hours}`,
+          route: "/donor/centers",
+        });
+      }
+    }
+  }
+
+  return matches.slice(0, 5);
+});
+
 function isActive(item) {
   if (!item.href) return false;
   return item.href.startsWith("#")
@@ -156,9 +209,6 @@ function isActive(item) {
     : route.path === item.href && activeAnchor.value === null;
 }
 
-// Interceptează clickurile din navigare: elementele-ancoră derulează lin
-// și se aprind fără să schimbe ruta; elementele de pagină resetează
-// evidențierea ancorei și navighează.
 function handleNavigation(event, href) {
   if (!href) {
     event.preventDefault();
@@ -168,23 +218,47 @@ function handleNavigation(event, href) {
   if (href.startsWith("#")) {
     event.preventDefault();
     activeAnchor.value = href;
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" }); // Derulează lin la ancora din pagină și evidențiază elementul.
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
     return;
   }
 
-  event.preventDefault(); // Navigarea pe pagină resetează evidențierea ancorei.
+  event.preventDefault();
   activeAnchor.value = null;
   router.push(href);
 }
 
-// Orice schimbare de rută șterge evidențierea unei ancore, ca o ancoră să
-// nu rămână aprinsă după plecarea printr-o legătură care ocolește
-// handlerul de click de mai sus (de ex. un RouterLink).
-// Adică dacă utilizatorul navighează printr-un RouterLink, evidențierea ancorei se resetează.
+function openNotifications() {
+  activeAnchor.value = null;
+  router.push(notificationsRoute.value);
+}
+
+function selectSearchResult(targetRoute) {
+  searchText.value = "";
+  searchFocused.value = false;
+  router.push(targetRoute);
+}
+
+function submitSearch() {
+  if (searchResults.value.length > 0) {
+    selectSearchResult(searchResults.value[0].route);
+  } else {
+    searchFocused.value = false;
+    router.push(requestsRoute.value);
+  }
+}
+
+function closeSearchSoon() {
+  setTimeout(() => {
+    searchFocused.value = false;
+  }, 160);
+}
+
 watch(
   () => route.fullPath,
   () => {
     activeAnchor.value = null;
+    helpOpen.value = false;
+    searchFocused.value = false;
   },
 );
 </script>
@@ -199,13 +273,46 @@ watch(
         <span class="mockup-brand-mark" aria-hidden="true"></span>
         RedPulse
       </RouterLink>
-      <label class="mockup-search">
-        <span class="visually-hidden">{{ t("dashboard.search") }}</span>
-        <i class="bi bi-search" aria-hidden="true"></i>
-        <input type="search" :placeholder="t('dashboard.search')" />
-      </label>
+      <div class="mockup-search-wrap">
+        <form class="mockup-search" @submit.prevent="submitSearch">
+          <span class="visually-hidden">{{ t("dashboard.search") }}</span>
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <input
+            v-model="searchText"
+            type="search"
+            :placeholder="t('dashboard.search')"
+            :aria-label="t('dashboard.search')"
+            @focus="searchFocused = true"
+            @blur="closeSearchSoon"
+          />
+        </form>
+        <div
+          v-if="searchFocused && searchText.trim()"
+          class="mockup-search-dropdown"
+          role="listbox"
+        >
+          <button
+            v-for="item of searchResults"
+            :key="item.id"
+            type="button"
+            class="mockup-search-result"
+            @mousedown.prevent="selectSearchResult(item.route)"
+          >
+            <strong>{{ item.label }}</strong>
+            <span>{{ item.sub }}</span>
+          </button>
+          <p v-if="searchResults.length === 0" class="mockup-search-empty">
+            {{ t("dashboard.searchResultsEmpty") }}
+          </p>
+        </div>
+      </div>
       <div class="mockup-top-actions">
-        <button class="mockup-help" type="button">
+        <button
+          class="mockup-help"
+          type="button"
+          :aria-expanded="String(helpOpen)"
+          @click="helpOpen = true"
+        >
           {{ t("dashboard.help") }}
         </button>
         <button
@@ -213,9 +320,12 @@ watch(
           type="button"
           id="notifications"
           :aria-label="t('dashboard.notifications')"
+          @click="openNotifications"
         >
           <i class="bi bi-bell" aria-hidden="true"></i>
-          <span class="notification-count">2</span>
+          <span v-if="unreadCount > 0" class="notification-count">
+            {{ unreadCount }}
+          </span>
         </button>
         <label class="mockup-language">
           <span class="visually-hidden">{{ t("language.label") }}</span>
@@ -259,8 +369,8 @@ watch(
           </span>
           <div v-if="props.role === 'admin'" class="mockup-profile-links">
             <a
-              href="/admin/profile"
-              @click="handleNavigation($event, '/admin/profile')"
+              :href="profileRoute"
+              @click="handleNavigation($event, profileRoute)"
             >
               {{ t("dashboard.profile") }}
             </a>
@@ -271,8 +381,8 @@ watch(
           </div>
           <template v-else>
             <a
-              :href="`${baseRoute}/profile`"
-              @click="handleNavigation($event, `${baseRoute}/profile`)"
+              :href="profileRoute"
+              @click="handleNavigation($event, profileRoute)"
             >
               {{ t(`role.${role}`) }} · {{ t("dashboard.profile") }}
             </a>
@@ -299,10 +409,44 @@ watch(
         <i class="bi" :class="item.icon" aria-hidden="true"></i>
         <span>{{ item.label }}</span>
       </a>
-      <RouterLink to="/login" @click="emit('sign-out')">
+      <a
+        :href="profileRoute"
+        :class="{ active: route.path === profileRoute }"
+        @click="handleNavigation($event, profileRoute)"
+      >
         <i class="bi bi-person" aria-hidden="true"></i>
         <span>{{ t("dashboard.profile") }}</span>
-      </RouterLink>
+      </a>
     </nav>
+
+    <div
+      v-if="helpOpen"
+      class="request-edit-overlay"
+      @click.self="helpOpen = false"
+    >
+      <section
+        class="request-edit-dialog help-dialog"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="t('dashboard.helpTitle')"
+      >
+        <h2>{{ t("dashboard.helpTitle") }}</h2>
+        <ol class="help-steps">
+          <li>{{ t("dashboard.helpStep1") }}</li>
+          <li>{{ t("dashboard.helpStep2") }}</li>
+          <li>{{ t("dashboard.helpStep3") }}</li>
+        </ol>
+        <p class="help-demo-note">{{ t("dashboard.helpDemoNote") }}</p>
+        <div class="request-edit-actions">
+          <button
+            type="button"
+            class="mockup-button primary"
+            @click="helpOpen = false"
+          >
+            {{ t("dashboard.closeHelp") }}
+          </button>
+        </div>
+      </section>
+    </div>
   </div>
 </template>

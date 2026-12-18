@@ -905,3 +905,156 @@ test("a request created by a relative carries the relative tag", async ({
   await page.goto("/#/admin-requests");
   await expect(page.getByText("Created by a relative")).toBeVisible();
 });
+
+test("donor filter supports all 8 groups, 0/O normalization, and compatibility mode", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "donator");
+  });
+  await page.goto("/#/donor/requests");
+
+  // Filter select includes all 8 blood groups plus All groups.
+  await expect(page.getByLabel("Blood group").locator("option")).toHaveCount(
+    9,
+  );
+
+  // Selecting O- matches the seeded 0- request via internal normalization.
+  await page.getByLabel("Blood group").selectOption("O-");
+  await expect(page.locator(".matched-request-card")).toHaveCount(1);
+  await expect(page.locator(".matched-request-card").first()).toContainText(
+    "0-",
+  );
+
+  // Reset group filter and enable compatibility toggle for A+ donor (A+ or AB+).
+  await page.getByLabel("Blood group").selectOption("all");
+  await page.getByLabel(/Compatible with my group/).check();
+  await expect(page.locator(".matched-request-card")).toHaveCount(1);
+  await expect(page.locator(".matched-request-card").first()).toContainText(
+    "A+",
+  );
+});
+
+test("donor interest persists cross-role to patient responses and role-scoped notifications", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "donator");
+  });
+
+  // Donor notifications only show donor-relevant alerts.
+  await page.goto("/#/donor/notifications");
+  await expect(page.getByText("A donor viewed your request")).toHaveCount(0);
+  await expect(page.getByText("New blood request available")).toBeVisible();
+
+  await page.goto("/#/donor/requests/1");
+  await page.getByRole("button", { name: "Mark as seen" }).click();
+  await page.getByRole("button", { name: "I'm interested" }).click();
+  await expect(
+    page.getByRole("button", { name: "Interest recorded & request status updated" }),
+  ).toBeDisabled();
+
+  await page.reload();
+  await expect(
+    page.getByText(/Your demo response was recorded/),
+  ).toBeVisible();
+
+  // Patient sees live response and unread notification.
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "pacient");
+  });
+  await page.goto("/#/patient/requests");
+  await expect(
+    page.getByText(/Interested donor \(A\+, Cluj-Napoca\)/),
+  ).toBeVisible();
+
+  await page.goto("/#/patient/notifications");
+  await expect(
+    page.getByRole("heading", { name: "A donor expressed interest" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Mark all as read" }).click();
+  await expect(page.locator(".notification-count")).toHaveCount(0);
+});
+
+test("profiles stay isolated by role, Reset password opens recovery, and navigation links match", async ({
+  page,
+}) => {
+  // Edit patient profile and verify donor profile remains isolated.
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "pacient");
+  });
+  await page.goto("/#/patient/profile");
+  await page.getByRole("button", { name: "Edit profile" }).click();
+  await page.getByLabel("Full name").fill("Ion Patient");
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(page.getByText("Ion Patient").first()).toBeVisible();
+
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "donator");
+  });
+  await page.goto("/#/donor/profile");
+  await expect(page.getByText("Andrei Popescu").first()).toBeVisible();
+
+  // Reset password opens recovery with donor email prefilled.
+  await page.getByRole("button", { name: "Reset password" }).click();
+  await expect(page).toHaveURL(/#\/recovery\?email=donor(@|%40)redpulse\.test$/);
+  await expect(page.getByLabel("E-mail address")).toHaveValue(
+    "donor@redpulse.test",
+  );
+
+  // Mobile bottom nav Profile opens donor profile instead of signing out.
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/#/donor");
+  await page.locator(".mockup-bottom-nav").getByRole("link", { name: "Profile" }).click();
+  await expect(page).toHaveURL(/#\/donor\/profile$/);
+
+  // Admin sidebar Profile opens #/admin/profile.
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "admin");
+  });
+  await page.goto("/#/admin-home");
+  await page.locator(".mockup-profile").getByRole("link", { name: "Profile" }).click();
+  await expect(page).toHaveURL(/#\/admin\/profile$/);
+});
+
+test("donor Home centers link, eligibility check, help dialog, and draft publish work end to end", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "donator");
+  });
+  await page.goto("/#/donor");
+
+  // Help modal opens and closes.
+  await page.getByRole("button", { name: "Help" }).click();
+  await expect(page.getByRole("dialog", { name: "How RedPulse works" })).toBeVisible();
+  await page.getByRole("button", { name: "Close" }).click();
+
+  // Eligibility self-check detects deferral and cooldown.
+  await page.getByLabel("Feeling healthy today (no fever, infection, or recent antibiotics)").uncheck();
+  await expect(page.getByText(/Temporary pause recommended/)).toBeVisible();
+  await page.getByLabel("Feeling healthy today (no fever, infection, or recent antibiotics)").check();
+  const today = new Date().toISOString().slice(0, 10);
+  await page.getByLabel("Last donation date (optional)").fill(today);
+  await expect(page.getByText(/Waiting period active: 56 days remaining/)).toBeVisible();
+
+  // Donor Home centers button goes to #/donor/centers.
+  await page.getByRole("link", { name: "View all centers" }).click();
+  await expect(page).toHaveURL(/#\/donor\/centers$/);
+
+  // Patient saves a draft, then publishes it so donor can see it.
+  await page.evaluate(() => {
+    sessionStorage.setItem("redpulse_auth", "pacient");
+  });
+  await page.goto("/#/patient/requests/new");
+  await page.getByLabel("Required blood group").selectOption("AB-");
+  await page.getByLabel("Hospital / medical center").fill("Spitalul Draft");
+  await page.getByLabel("Needed by").fill("2026-12-29");
+  await page.getByRole("button", { name: "Save as draft" }).click();
+  await expect(page).toHaveURL(/#\/patient\/requests$/);
+  const draftCard = page.locator(".patient-request-card", { hasText: "Spitalul Draft" });
+  await expect(draftCard).toContainText("Draft");
+  await draftCard.getByRole("button", { name: "Publish request" }).click();
+  await expect(draftCard).toContainText("Waiting");
+});

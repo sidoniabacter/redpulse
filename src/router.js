@@ -115,6 +115,11 @@ const router = createRouter({
     { path: "/admin-users", component: AdminUsersView },
     { path: "/admin-compatibility", component: AdminCompatibilityView },
     {
+      path: "/admin/notifications",
+      component: NotificationsView,
+      props: { role: "admin" },
+    },
+    {
       path: "/admin/profile",
       component: ProfileView,
       props: { role: "admin" },
@@ -158,6 +163,7 @@ router.beforeEach((to) => {
       "/admin-requests",
       "/admin-users",
       "/admin-compatibility",
+      "/admin/notifications",
       "/admin/profile",
     ].includes(to.path) &&
     getAuth() !== "admin"

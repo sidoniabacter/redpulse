@@ -1,53 +1,32 @@
 <script setup>
-// Matricea de compatibilitate a grupelor de sânge (#/admin-compatibility),
-// potrivită machetelor „Compatibilitate grupe de sange (matrice)” și
-// „(grupa A+ selectată)”: tabelul 8x8 este tabela standard de
-// compatibilitate la donare, hard-codată; selectarea unei grupe
-// evidențiază rândul și coloana ei și deschide cardul lateral cu
-// „Poate dona către” / „Poate primi de la”.
+// Matricea de compatibilitate a grupelor de sânge (#/admin-compatibility).
+// Reutilizează tabela și funcțiile partajate din src/lib/blood-compatibility.js.
 import "../../css/dashboard.css";
 import { computed, ref, watchEffect } from "vue";
 import AppDashboardShell from "../components/AppDashboardShell.vue";
 import { clearAuth } from "../lib/app-config.js";
+import {
+  BLOOD_GROUPS,
+  canDonateTo,
+  getCompatibleDonors,
+  getCompatibleRecipients,
+} from "../lib/blood-compatibility.js";
 import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
-
-// Axele matricei, în ordinea din machetă.
-const groups = ["O-", "O+", "A-", "A+", "B-", "B+", "AB-", "AB+"];
-
-// Tabela standard de compatibilitate: o grupă poate dona către mai mulți
-// primitori. AB+ poate dona doar către AB+; O- către toată lumea.
-const canDonateTo = {
-  "O-": groups,
-  "O+": ["O+", "A+", "B+", "AB+"],
-  "A-": ["A-", "A+", "AB-", "AB+"],
-  "A+": ["A+", "AB+"],
-  "B-": ["B-", "B+", "AB-", "AB+"],
-  "B+": ["B+", "AB+"],
-  "AB-": ["AB-", "AB+"],
-  "AB+": ["AB+"],
-};
-
-// Grupa selectată pentru evidențierea rândului și coloanei; null = fără.
+const groups = BLOOD_GROUPS;
 const selected = ref(null);
 
-// Cine poate dona către grupa selectată (din tabelă) și de la cine poate
-// primi (inversul tablei), pentru cardul lateral din machetă.
 const selectedCanDonateTo = computed(() =>
-  selected.value ? canDonateTo[selected.value].join(", ") : "",
+  selected.value ? getCompatibleRecipients(selected.value).join(", ") : "",
 );
 
 const selectedCanReceiveFrom = computed(() =>
-  selected.value
-    ? groups
-        .filter((donor) => canDonateTo[donor].includes(selected.value))
-        .join(", ")
-    : "",
+  selected.value ? getCompatibleDonors(selected.value).join(", ") : "",
 );
 
 function isCompatible(donor, recipient) {
-  return canDonateTo[donor].includes(recipient);
+  return canDonateTo(donor, recipient);
 }
 
 function toggleSelection(group) {

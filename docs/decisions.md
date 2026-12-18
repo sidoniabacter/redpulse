@@ -676,3 +676,14 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
   view avoids a fourth copy of the account logic; moving the "Can receive
   from" lists into hard-coded data — they are derivable from the single
   canDonateTo table, and duplicating them invites drift.
+
+## 2026-12-18: Client-side cross-role sync, per-role isolation, and advisory eligibility
+
+- Decision: Complete the end-to-end donor–patient–admin workflow strictly in browser `localStorage` without adding a backend or new dependencies, normalizing `0`/`O` blood-group notation internally (`src/lib/blood-compatibility.js`), isolating profiles (`src/lib/demo-account.js`) and notifications (`src/lib/notification-store.js`) by role, routing all navigation/topbar and password-reset actions to their real views, and keeping the INTS/WHO eligibility check (`src/lib/donor-eligibility.js`) advisory only.
+
+- Why: This fixes disconnected demo controls (donor interest, patient responses, draft publishing, profile category leakage, role-mismatched notifications, and Reset password / mobile Profile / admin Profile / Donor Home centers navigation) while keeping GitHub Pages static compatibility, medical safety boundaries, and all 60 Playwright tests green. The cost is that data remains browser-local rather than shared across devices, and `localStorage` stores additional role-scoped keys.
+
+- Rejected:
+  - Adding a server backend or BaaS SDK now: would enable multi-device sync, but introduces new dependencies, hosting, and GDPR/security scope not requested for the static prototype.
+  - Standardizing UI labels exclusively on `O` or `0`: would conflict with either Romanian patient notation (`0+`/`0-`) or compatibility-matrix notation (`O+`/`O-`), whereas internal normalization supports both transparently.
+  - Presenting app checks as medical clearance: rejected under WHO and INTS guidance because only transfusion center staff confirm eligibility and compatibility.

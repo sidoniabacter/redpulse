@@ -24,6 +24,7 @@ TODO: one line per part: what it is responsible for.
   AdminHomeView (#/admin-home), AdminRequestsView (#/admin-requests),
   AdminUsersView (#/admin-users),
   AdminCompatibilityView (#/admin-compatibility),
+  NotificationsView (#/admin/notifications, plus role /notifications),
   SignupView (#/signup),
   SignupSuccessView (#/signup-success), RecoveryView (#/recovery),
   RecoverySentView (#/recovery-sent), DonorHomeView (#/donor),
@@ -50,13 +51,16 @@ TODO: one line per part: what it is responsible for.
   and `StatusBadge`. Demo requests live in
   `src/lib/request-store.js` as reactive in-memory data.
 - **Shared logic**: src/lib/app-config.js – role labels and local/session
-  storage helpers; src/lib/request-store.js – reactive demo requests and
-  in-memory actions; src/lib/demo-account.js – the shared demo profile
-  (name, blood group, city) saved in localStorage; src/lib/demo-flow.js –
-  the sessionStorage handoff from the sign-up/recovery forms to their
-  success pages (display only; nothing is stored or sent);
-  src/lib/language.js – the shared Romanian/English messages and saved
-  language preference
+  storage helpers; src/lib/blood-compatibility.js – shared ABO/Rh matrix and
+  `0`/`O` normalization; src/lib/request-store.js – reactive demo requests
+  persisted in localStorage; src/lib/notification-store.js – role-scoped
+  notifications persisted in localStorage; src/lib/donor-eligibility.js –
+  advisory INTS/WHO eligibility self-check and cooldown calculation;
+  src/lib/centers-data.js – structured donation center directory;
+  src/lib/demo-account.js – per-role demo profiles saved in localStorage;
+  src/lib/demo-flow.js – the sessionStorage handoff from the sign-up/recovery
+  forms to their success pages; src/lib/language.js – the shared
+  Romanian/English messages and saved language preference
 - **Scripts**: the routed Vue login views own login validation and role
   navigation; `js/` retains the earlier standalone demo scripts
 - **Tests**: tests/ directory – Playwright browser tests

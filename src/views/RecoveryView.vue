@@ -1,23 +1,35 @@
 <!-- Pagina de recuperare a parolei: cere un link de resetare pentru o
-     adresă de e-mail. Nu se trimite nimic nicăieri; trimiterea duce
-     e-mailul introdus la ruta recovery-sent (vezi src/lib/demo-flow.js). -->
+     adresă de e-mail (precompletată dacă utilizatorul vine din Profil). -->
 
 <script setup>
 import "../../css/signup-recovery.css";
-import { ref } from "vue";
+import { computed, ref } from "vue";
+import { useRoute, useRouter } from "vue-router";
 import PageLayout from "../components/PageLayout.vue";
+import { getAuth } from "../lib/app-config.js";
 import { RECOVERY_EMAIL_KEY, saveDemoEmail } from "../lib/demo-flow.js";
 import { useLanguage } from "../lib/language.js";
 
 const { t } = useLanguage();
-const email = ref("");
+const route = useRoute();
+const router = useRouter();
+const email = ref(
+  typeof route.query.email === "string" ? route.query.email : "",
+);
+const activeRole = getAuth();
+const profileRoute = computed(() => {
+  if (activeRole === "admin") return "/admin/profile";
+  if (activeRole === "donator") return "/donor/profile";
+  if (activeRole === "apartinator") return "/relative/profile";
+  if (activeRole === "pacient") return "/patient/profile";
+  return "";
+});
+
 document.title = t("title.recovery");
 
-// Evenimentul de trimitere se declanșează doar după ce validarea nativă a
-// browserului trece.
 function sendLink() {
   saveDemoEmail(RECOVERY_EMAIL_KEY, email.value);
-  window.location.hash = "#/recovery-sent";
+  router.push("/recovery-sent");
 }
 </script>
 
@@ -56,6 +68,9 @@ function sendLink() {
       </button>
     </form>
 
+    <a v-if="profileRoute" class="secondary-link" :href="`#${profileRoute}`">
+      {{ t("dashboard.backToProfile") }}
+    </a>
     <a class="secondary-link" href="#/login">
       {{ t("recovery.back") }}
     </a>
